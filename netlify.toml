@@ -1,3 +1,11 @@
+# Staging/production deploy of apps/web on Netlify (DECISIONS.md D-007: hosting not yet confirmed).
+# Required site environment variables: DATABASE_URL, AUTH_SECRET, AUTH_URL, APP_ENV, SEED_DEMO_PASSWORD (staging only).
 [build]
-  publish = ".next"
-  command = "npm run build"
+  base = "/"
+  command = "pnpm db:migrate && pnpm turbo run build --filter=@twinlease/web"
+  publish = "apps/web/.next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  TURBO_TELEMETRY_DISABLED = "1"
+  NEXT_TELEMETRY_DISABLED = "1"

@@ -18,6 +18,17 @@ _Last updated: M0 (Foundation)._
 - CI workflow: format, lint, typecheck, migrate + seed, migration drift, tests, build, Playwright on
   desktop and mobile with axe audits. All steps pass locally (38 unit/integration tests, 18 E2E).
 
+## Leasing CRM (launch week, D-019)
+
+- Shopper page `/p/<slug>`: homes list with type filters, total monthly price with fee breakdown,
+  tour booking (self-guided, agent, video) from real tour hours, optional pre-qualification answers.
+- Booking creates a lead, a tour and timeline entries; fit flags compare answers with the
+  property's published criteria only.
+- Console: Leads inbox with pipeline stages, lead detail (call, prefilled texts and email, notes,
+  stage moves, tour confirm/complete/no-show/cancel), and an upcoming Tours list.
+- Not yet: automatic emails and reminders, Google Calendar sync, tour-hours editor, 3D on the
+  shopper page.
+
 ## Mocked or sample
 
 - **Harbor Row** is sample data (`is_sample = true`): address, units, prices, fees and concession are

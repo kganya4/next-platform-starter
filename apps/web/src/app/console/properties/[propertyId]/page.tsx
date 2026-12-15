@@ -79,6 +79,15 @@ export default async function PropertyPage({ params }: { params: Promise<{ prope
         <div className="flex flex-wrap items-center gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">{property.name}</h1>
           {isSample ? <SampleDataBadge /> : null}
+          {property.publishedAt ? (
+            <Link
+              href={`/p/${property.slug}`}
+              target="_blank"
+              className="ml-auto inline-flex min-h-[44px] items-center rounded-md border border-border px-1.5 text-sm font-medium"
+            >
+              Open shopper page
+            </Link>
+          ) : null}
         </div>
         <p className="text-sm text-muted">
           {property.address.line1}, {property.address.city}, {property.address.region}{" "}

@@ -43,6 +43,21 @@ export default async function ConsoleLayout({ children }: { children: ReactNode 
             )}
             {org.isSample ? <SampleDataBadge /> : null}
           </div>
+          <nav aria-label="Console" className="flex items-center gap-0.5">
+            {[
+              ["/console", "Properties"],
+              ["/console/leads", "Leads"],
+              ["/console/tours", "Tours"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href!}
+                className="inline-flex min-h-[44px] items-center rounded-md px-1 text-sm font-medium hover:bg-bg"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
           <div className="ml-auto flex items-center gap-1">
             <span className="hidden text-sm text-muted sm:inline">
               {user.name} · <span className="capitalize">{org.role}</span>

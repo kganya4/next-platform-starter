@@ -146,3 +146,18 @@ Zillow tour sheet) without copying either product's look.
   questions. It flags fit for the leasing team; it does not reject people.
 - Adults on the lease change the price only where a fee is billed per adult (water and sewer at
   Harbor Row). The explorer says so next to the control.
+
+## D-019 One product, two sides
+
+Founder asked whether the shopper experience and the owner's CRM should be separate products. They
+are one product with one login, like a Zillow listing plus Zillow Rental Manager: a public shopper
+page per property (`/p/<slug>`) and the owner console (`/console`) with leads, pipeline and tours.
+Selling one thing is simpler, and every tour booked on the shopper page lands in the owner's CRM.
+
+## D-020 Zero running cost for launch week
+
+Founder wants to spend nothing until there are customers. Free choices: Netlify hosting on a
+`*.netlify.app` address, Neon free Postgres, texting from the agent's own phone through prefilled
+`sms:` links (no Twilio bill), email through `mailto:` now and a free email tier later, built-in
+tour hours instead of Calendly, and Blender (free) for photoreal stills. Domains wait until a
+customer is close. See `docs/plans/LAUNCH.md`.

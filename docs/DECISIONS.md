@@ -94,3 +94,28 @@ screen shows "Sample data". Revisit when the prototype is provided.
 ## D-013 Toolchain versions (M0)
 
 TypeScript 6.0 (typescript-eslint does not support 7 yet). ESLint 9 flat config. Node 22.
+
+## D-014 Reference prototype created (supersedes the gap in D-012)
+
+The founder had no prototype, so `reference/building-explorer.html` was written as the interaction
+spec for M1: a single-file three.js scene of Harbor Row (same generator and seed as the database
+seed), with type filters, an "available only" toggle, a floor cutaway, a top-down plan view, a
+"view from this window" camera, a December sun study for Seattle's latitude, a home details sheet
+with the total monthly price including required fees, lease-term and occupant choices, and an
+accessible list view. It is a spec, not code to keep (brief rule 8).
+
+## D-015 Name and domain (pending purchase)
+
+"Twinlease" shows no existing company or product in a web search (not a trademark clearance).
+Closest competitor found: 3D Estate's "3D Twin". `twinlease.com` is a premium domain (about $1,725);
+`twinlease.app` (about $16 first year), `twinlease.co` and `gettwinlease.com` are available at
+normal prices. Recommendation: buy `twinlease.app` and `gettwinlease.com` now, and revisit
+`twinlease.com` after funding. Purchase needs the founder's approval because it spends money.
+
+## D-016 Hosting recommendation (updates D-007)
+
+The founder already has a Netlify account, so the web app stays on Netlify. The database needs to
+be Postgres with PostGIS. Netlify's built-in database requires a credit-based plan; Neon's free
+tier supports PostGIS and works with the existing code unchanged (one `DATABASE_URL`). Connecting
+the GitHub repository to Netlify and creating the Neon account need the founder to sign in once;
+this session cannot create accounts or reach the Netlify API.

@@ -34,6 +34,11 @@ _Last updated: M0 (Foundation)._
 - Rent is not displayed anywhere until the pricing engine exists (M2), so the fee-transparency rule
   cannot be violated in the meantime.
 
+## Reference prototype
+
+`reference/building-explorer.html` (also published privately as "Harbor Row explorer"). It is the
+interaction spec for M1.
+
 ## Next
 
 M1: twin engine v1 (procedural building from structured data, views, sun study, picking, walk mode,

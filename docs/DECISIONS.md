@@ -119,3 +119,30 @@ be Postgres with PostGIS. Netlify's built-in database requires a credit-based pl
 tier supports PostGIS and works with the existing code unchanged (one `DATABASE_URL`). Connecting
 the GitHub repository to Netlify and creating the Neon account need the founder to sign in once;
 this session cannot create accounts or reach the Netlify API.
+
+## D-017 Explorer v2 from founder feedback
+
+Founder testing on a phone found the first explorer hard to use. v2 changes the spec for M1:
+an always-visible homes list beside (desktop) or under (phone) the 3D view; strong unit-type colours
+and large type chips; rotate and zoom buttons; a floor stack; a real floor-plan mode (plan drawings
+on each home, ceilings removed, numbers shown); plan thumbnails on every list card; saved homes;
+"Look out the window" placed inside the home at its real height and facing; and a tour request
+flow. Interaction patterns follow what leasing shoppers already know (3D Estate apartment browser,
+Zillow tour sheet) without copying either product's look.
+
+## D-018 Tours, CRM and pre-qualification (plan for M4/M5)
+
+- Scheduling is an adapter: Google Calendar first (free, most leasing teams already use it), then
+  Calendly and PMS tour calendars. Sample slots until a calendar is connected.
+- A tour request creates a lead in our own CRM tables (`leads`, `tours`) and can sync out to the
+  PMS or a CRM later.
+- Follow-up assistant: confirmation and reminder texts, a reschedule link, and a nudge after the
+  tour. SMS and voice providers (Twilio or similar) cost money per message; choosing one is a
+  founder decision before launch. Calls by an AI voice need clear disclosure and consent (TCPA).
+- Pre-qualification is about the property's published criteria only: move-in date, lease term,
+  household size against occupancy limits, pets, and optional income against the published ratio,
+  with all lawful income sources counted (vouchers and benefits included). It never asks about or
+  infers protected characteristics, never blocks a tour by itself, and every shopper gets the same
+  questions. It flags fit for the leasing team; it does not reject people.
+- Adults on the lease change the price only where a fee is billed per adult (water and sewer at
+  Harbor Row). The explorer says so next to the control.

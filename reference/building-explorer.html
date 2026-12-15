@@ -6,7 +6,7 @@
     <title>Harbor Row explorer</title>
     <meta
       name="claude:search"
-      content="An interactive 3D model of a six-storey apartment building. Cut it away floor by floor, filter homes by bedrooms, tap a home to see its total monthly price with every fee, look out its window, and move the sun through the day. A digital-twin leasing prototype, like a 3D stacking plan or building configurator."
+      content="An interactive 3D model of a six-storey apartment building with a list of homes and floor plans. Filter by bedrooms, cut away floors, view a floor plan from above, tap a home for its total monthly price with every fee, look out its window from inside, save favourites and request a tour. A digital-twin leasing prototype, like a 3D apartment browser or stacking plan."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -18,6 +18,7 @@
         color-scheme: light dark;
         --bg: light-dark(#f7f6f3, #0f0f0e);
         --panel: light-dark(#ffffff, #1a1917);
+        --soft: light-dark(#f1efea, #24231f);
         --ink: light-dark(#1b1a18, #f3f1ec);
         --muted: light-dark(#5c5850, #b3aea4);
         --line: light-dark(#dedad3, #3a3833);
@@ -25,11 +26,12 @@
         --on-accent: light-dark(#fff, #0b2424);
         --sample: light-dark(#fff1c2, #4a3a10);
         --on-sample: light-dark(#5b3c00, #ffe3a1);
-        --studio: light-dark(#4058c8, #8ea2ff);
-        --a1: light-dark(#0b7a70, #5fd1c2);
-        --a2: light-dark(#8a5a0a, #e9b45a);
-        --b1: light-dark(#b13a12, #ff9b73);
-        --c1: light-dark(#7034d6, #c3a2ff);
+        --ok: light-dark(#1d6b3a, #6fd394);
+        --studio: #3b6cff;
+        --a1: #00b39b;
+        --a2: #ffb000;
+        --b1: #ff5a36;
+        --c1: #a855f7;
       }
       :root[data-theme="light"] {
         color-scheme: light;
@@ -40,6 +42,9 @@
       * {
         box-sizing: border-box;
         min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
       }
       html,
       body {
@@ -55,17 +60,26 @@
           sans-serif;
         overflow: hidden;
         display: grid;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
       }
       header {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 8px 16px;
-        padding: 12px 16px;
+        gap: 4px 12px;
+        padding: 10px 16px;
         background: var(--panel);
         border-bottom: 1px solid var(--line);
-        z-index: 3;
       }
       h1 {
         font-size: 20px;
@@ -86,14 +100,15 @@
         font-size: 13px;
         font-weight: 600;
       }
-      .count {
-        margin-left: auto;
-        font-size: 14px;
-        color: var(--muted);
-      }
       main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 420px;
+        min-height: 0;
+      }
+      #stage {
         position: relative;
         min-height: 0;
+        overflow: hidden;
       }
       #scene {
         position: absolute;
@@ -104,50 +119,12 @@
         touch-action: none;
         outline: none;
       }
-      #scene:focus-visible {
-        box-shadow: inset 0 0 0 3px var(--accent);
-      }
-      .tools {
-        position: absolute;
-        left: 12px;
-        top: 12px;
-        right: 12px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        pointer-events: none;
-        z-index: 2;
-      }
-      .tools > * {
-        pointer-events: auto;
-      }
-      .chips {
-        display: flex;
-        gap: 6px;
-        overflow-x: auto;
-        max-width: 100%;
-        padding: 4px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-      }
-      button,
-      select {
-        font: inherit;
-        color: inherit;
-      }
-      .chip {
-        flex: none;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      .chip,
       .btn {
         min-height: 44px;
-        border-radius: 10px;
-        border: 1px solid transparent;
-        background: transparent;
+        min-width: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel);
         padding: 0 12px;
         cursor: pointer;
         white-space: nowrap;
@@ -155,112 +132,339 @@
         font-weight: 500;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 6px;
       }
-      .chip[aria-pressed="true"] {
+      .btn[aria-pressed="true"] {
         background: var(--ink);
         color: var(--bg);
+        border-color: var(--ink);
       }
-      .chip i {
-        width: 10px;
-        height: 10px;
-        border-radius: 3px;
-        display: inline-block;
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
       }
-      .btn {
-        background: var(--panel);
-        border-color: var(--line);
-      }
-      .btn[aria-pressed="true"] {
-        border-color: var(--accent);
-        box-shadow: inset 0 0 0 1px var(--accent);
+      .btn svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
       .primary {
         background: var(--accent);
         color: var(--on-accent);
         border-color: var(--accent);
         width: 100%;
-        justify-content: center;
         font-size: 16px;
         min-height: 52px;
+        font-weight: 600;
       }
-      :focus-visible {
-        outline: 3px solid var(--accent);
-        outline-offset: 2px;
+      .wide {
+        width: 100%;
       }
-      .rail {
+      .bar {
         position: absolute;
-        left: 12px;
-        bottom: 12px;
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .bar > * {
+        pointer-events: auto;
+      }
+      .group {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .group .btn {
+        border-color: transparent;
+      }
+      .floors {
+        position: absolute;
+        right: 10px;
+        top: 72px;
+        bottom: 10px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
         z-index: 2;
-        max-width: calc(100% - 24px);
+        overflow: auto;
+        padding: 4px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        max-height: calc(100% - 82px);
+        height: max-content;
       }
-      .card {
+      .floors .btn {
+        border-color: transparent;
+        font-variant-numeric: tabular-nums;
+      }
+      .sunbox {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 2;
         background: var(--panel);
         border: 1px solid var(--line);
         border-radius: 14px;
-        padding: 10px 12px;
-      }
-      .card label {
+        padding: 6px 12px;
         font-size: 13px;
         color: var(--muted);
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
       }
-      .card output {
+      .sunbox output {
         color: var(--ink);
         font-weight: 600;
       }
       input[type="range"] {
-        width: 220px;
-        max-width: 100%;
+        display: block;
+        width: 180px;
+        max-width: 42vw;
         accent-color: var(--accent);
-        height: 32px;
+        height: 30px;
       }
-      .views {
+      .tag {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 8px;
+        pointer-events: none;
+        z-index: 1;
+        white-space: nowrap;
+      }
+      .tag.small {
+        background: var(--panel);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        transform: translate(-50%, -50%);
+      }
+      #frame {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        border: clamp(18px, 4vw, 40px) solid #2a2622;
+        box-shadow:
+          inset 0 0 0 6px #4a443c,
+          inset 0 0 60px rgba(0, 0, 0, 0.45);
+      }
+      #frame::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 10px;
+        margin-left: -5px;
+        background: #2a2622;
+      }
+      #frame::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 16%;
+        background: linear-gradient(#3d3832, #2a2622);
+      }
+      #frameCap {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        z-index: 2;
+        background: rgba(20, 18, 16, 0.85);
+        color: #f3f1ec;
+        font-size: 13px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        text-align: center;
+        width: max-content;
+        max-width: calc(100% - 40px);
+      }
+      #panel {
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        overflow: auto;
+        min-height: 0;
+        overscroll-behavior: contain;
+      }
+      .phead {
+        position: sticky;
+        top: 0;
+        background: var(--panel);
+        z-index: 2;
+        padding: 12px 16px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      .row {
         display: flex;
-        gap: 6px;
+        align-items: center;
+        gap: 8px;
         flex-wrap: wrap;
       }
-      .legend {
+      .count {
+        font-weight: 700;
+        font-size: 18px;
+        margin-right: auto;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 8px 0 2px;
+        scrollbar-width: none;
+      }
+      .chip {
+        flex: none;
+        min-height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        padding: 0 12px;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .chip i {
+        width: 12px;
+        height: 12px;
+        border-radius: 4px;
+      }
+      .list {
+        list-style: none;
+        margin: 0;
+        padding: 8px 12px 24px;
+        display: grid;
+        gap: 8px;
+      }
+      .card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+      }
+      .card:hover {
+        border-color: var(--ink);
+      }
+      .card[aria-current="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .card b {
+        font-size: 17px;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+      .meta {
         font-size: 13px;
         color: var(--muted);
+        line-height: 1.45;
       }
-      #sheet {
-        position: absolute;
-        right: 12px;
-        top: 72px;
-        bottom: 12px;
-        width: 360px;
-        max-width: calc(100% - 24px);
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 18px;
-        overflow: auto;
-        z-index: 4;
-        transform: translateX(0);
-        transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+      .amt {
+        font-weight: 700;
+        font-size: 15px;
+        margin-top: 2px;
       }
-      #sheet[hidden] {
-        display: block !important;
-        transform: translateX(calc(100% + 24px));
-        visibility: hidden;
+      .card img,
+      .plan img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+        background: var(--soft);
       }
-      #sheet h2 {
-        font-size: 28px;
+      .heart {
+        border: 0;
+        background: transparent;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 10px;
+      }
+      .heart svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+      }
+      .heart[aria-pressed="true"] svg {
+        fill: #e0364b;
+        stroke: #e0364b;
+      }
+      .detail {
+        padding: 8px 16px 28px;
+      }
+      .detail h2 {
+        font-size: 30px;
         line-height: 1.05;
-        margin: 0 0 2px;
+        margin: 4px 0 2px;
         letter-spacing: -0.02em;
       }
       .sub {
         color: var(--muted);
         font-size: 14px;
-        margin: 0 0 14px;
+        margin: 0 0 10px;
+      }
+      .plan {
+        margin: 8px 0 12px;
+        position: relative;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin: 8px 0 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .facts div {
+        background: var(--soft);
+        border-radius: 10px;
+        padding: 8px 10px;
+      }
+      .facts b {
+        display: block;
+        font-size: 15px;
+        color: var(--ink);
       }
       .price {
         font-size: 34px;
@@ -273,108 +477,91 @@
         font-weight: 500;
         color: var(--muted);
       }
+      .terms {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
       .rows {
         list-style: none;
         padding: 0;
-        margin: 10px 0 14px;
+        margin: 8px 0 14px;
         font-size: 14px;
       }
       .rows li {
         display: flex;
         justify-content: space-between;
         gap: 12px;
-        padding: 6px 0;
+        padding: 7px 0;
         border-bottom: 1px solid var(--line);
       }
       .rows li:last-child {
         border: 0;
       }
-      .terms {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-        margin: 8px 0;
-      }
       .deal {
         background: light-dark(#e3f3f1, #123332);
         border-radius: 10px;
-        padding: 8px 10px;
+        padding: 9px 12px;
         font-size: 14px;
         margin: 8px 0;
       }
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        margin: 12px 0;
-        font-size: 14px;
-      }
-      .facts div {
-        background: var(--bg);
-        border-radius: 10px;
-        padding: 8px 10px;
-      }
-      .facts b {
-        display: block;
-        font-size: 16px;
-      }
-      .x {
-        position: absolute;
-        right: 10px;
-        top: 10px;
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        border: 0;
-        background: transparent;
-        font-size: 24px;
-        cursor: pointer;
-      }
-      #note {
-        margin-top: 10px;
-        font-size: 14px;
+      .note {
+        font-size: 13px;
         color: var(--muted);
       }
-      .tag {
-        position: absolute;
-        transform: translate(-50%, -120%);
-        background: var(--ink);
-        color: var(--bg);
+      .stack {
+        display: grid;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      label.f {
+        display: grid;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      label.f span {
+        font-weight: 400;
+        color: var(--muted);
         font-size: 13px;
-        font-weight: 600;
-        padding: 3px 8px;
-        border-radius: 8px;
-        pointer-events: none;
-        z-index: 2;
-        white-space: nowrap;
       }
-      #list {
-        position: absolute;
-        inset: 0;
-        background: var(--bg);
-        overflow: auto;
-        padding: 76px 16px 16px;
-        z-index: 1;
-      }
-      #list[hidden] {
-        display: none;
-      }
-      table {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 15px;
+      input.i,
+      select.i {
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
         background: var(--panel);
+        padding: 0 12px;
+        font-size: 16px;
+        width: 100%;
+      }
+      .slots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .days {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .days .btn {
+        flex: none;
+        flex-direction: column;
+        min-height: 56px;
+        line-height: 1.2;
+      }
+      .days .btn small {
+        font-weight: 400;
+        font-size: 12px;
+      }
+      .summary {
+        background: var(--soft);
         border-radius: 12px;
-        overflow: hidden;
-      }
-      th,
-      td {
-        text-align: left;
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--line);
-      }
-      td button {
-        min-height: 44px;
+        padding: 12px 14px;
+        font-size: 14px;
       }
       #loading {
         position: absolute;
@@ -385,37 +572,36 @@
         z-index: 5;
         background: var(--bg);
       }
-      #fallback {
-        display: none;
-      }
-      @media (max-width: 720px) {
-        #sheet {
-          top: auto;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          width: auto;
-          max-width: none;
-          max-height: 72%;
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(300px, 52%) minmax(0, 1fr);
+        }
+        #panel {
+          border-left: 0;
+          border-top: 1px solid var(--line);
           border-radius: 18px 18px 0 0;
-          border-bottom: 0;
+          margin-top: -14px;
+          position: relative;
+          z-index: 3;
+          box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
         }
-        #sheet[hidden] {
-          transform: translateY(100%);
+        .phead {
+          border-radius: 18px 18px 0 0;
         }
-        .rail {
-          bottom: 12px;
-        }
-        input[type="range"] {
-          width: 160px;
-        }
-        .count {
+        .addr {
           display: none;
+        }
+        .sunbox {
+          display: none;
+        }
+        .card {
+          grid-template-columns: minmax(0, 1fr) 112px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #sheet {
-          transition: none;
+        * {
+          transition: none !important;
         }
       }
     </style>
@@ -424,69 +610,55 @@
     <header>
       <h1>Harbor Row</h1>
       <span class="addr">100 Harbor Row, Seattle</span>
-      <span class="sample" title="Invented building, prices and fees for this prototype">Sample data</span>
-      <span class="count" id="count" aria-live="polite"></span>
+      <span class="sample" title="The building, prices and fees are invented for this prototype"
+        >Sample data</span
+      >
     </header>
     <main>
-      <canvas
-        id="scene"
-        tabindex="0"
-        aria-label="3D model of Harbor Row. Use the Homes list for a non-3D view of every home."
-      ></canvas>
-      <div id="loading">Loading the 3D building…</div>
-      <div class="tools">
-        <div class="chips" role="group" aria-label="Filter by home type" id="chips"></div>
-        <button class="btn" id="availBtn" aria-pressed="true">Available only</button>
-        <button class="btn" id="listBtn" aria-pressed="false">Homes list</button>
-        <button class="btn" id="reopen" hidden></button>
-      </div>
-      <div class="rail">
-        <div class="card">
-          <label for="floor">Show floors up to <output id="floorOut"></output></label>
-          <input id="floor" type="range" min="1" max="6" step="1" value="6" />
+      <div id="stage">
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="3D model of Harbor Row. Every home is also listed beside the model."
+        ></canvas>
+        <div id="loading">Loading the 3D building…</div>
+        <div class="bar" role="toolbar" aria-label="3D view controls">
+          <div class="group">
+            <button class="btn" id="rotL" aria-label="Rotate left">
+              <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button class="btn" id="rotR" aria-label="Rotate right">
+              <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+            <button class="btn" id="zin" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <button class="btn" id="zout" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+            </button>
+          </div>
+          <div class="group">
+            <button class="btn" id="vBuilding" aria-pressed="true">3D</button>
+            <button class="btn" id="vPlan" aria-pressed="false">Floor plan</button>
+          </div>
+          <div class="group">
+            <button class="btn" id="night" aria-pressed="false" aria-label="Night view">
+              <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" /></svg>
+            </button>
+            <button class="btn" id="ctx" aria-pressed="true" aria-label="Show surroundings">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-3v14M13 21V4l6 4v13" /></svg>
+            </button>
+          </div>
         </div>
-        <div class="card">
-          <label for="sun">Sun, December 21 <output id="sunOut"></output></label>
-          <input id="sun" type="range" min="8" max="16.5" step="0.25" value="13" />
+        <div class="floors" role="group" aria-label="Show floors up to" id="floors"></div>
+        <div class="sunbox">
+          <label for="sun">Sun, December 21 <output id="sunOut"></output></label
+          ><input id="sun" type="range" min="8" max="16.5" step="0.25" value="13" />
         </div>
-        <div class="views" role="group" aria-label="Camera view">
-          <button class="btn" data-view="orbit" aria-pressed="true">Building</button>
-          <button class="btn" data-view="plan" aria-pressed="false">Floor plan</button>
-          <button class="btn" data-view="window" aria-pressed="false" disabled>Window view</button>
-        </div>
+        <div id="frame" hidden></div>
+        <div id="frameCap" hidden></div>
       </div>
-      <section id="list" hidden aria-label="Homes list">
-        <table>
-          <caption class="legend" style="caption-side: bottom; padding: 8px">
-            Totals include required monthly fees for one adult on a 12-month lease. Sample data.
-          </caption>
-          <thead>
-            <tr>
-              <th>Home</th>
-              <th>Type</th>
-              <th>Floor</th>
-              <th>Size</th>
-              <th>Available</th>
-              <th>Total/mo</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </section>
-      <aside id="sheet" hidden aria-labelledby="sheetTitle">
-        <button class="x" id="close" aria-label="Close home details">×</button>
-        <h2 id="sheetTitle"></h2>
-        <p class="sub" id="sheetSub"></p>
-        <div id="sheetBody"></div>
-      </aside>
-      <div
-        id="fallback"
-        class="card"
-        style="position: absolute; left: 16px; right: 16px; top: 80px; z-index: 6"
-      >
-        3D isn't available on this device. Use the Homes list instead.
-      </div>
+      <section id="panel" aria-label="Homes"></section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -495,11 +667,56 @@
       {
         // ---------- Sample data: mirrors packages/db/src/seed/harbor-row.ts (same generator and seed) ----------
         const TYPES = {
-          S1: { name: "Studio", beds: 0, baths: 1, min: 480, max: 520, base: 179500, c: "--studio" },
-          A1: { name: "One bedroom", beds: 1, baths: 1, min: 640, max: 700, base: 219500, c: "--a1" },
-          A2: { name: "One bedroom + den", beds: 1, baths: 1, min: 760, max: 810, base: 249500, c: "--a2" },
-          B1: { name: "Two bedroom", beds: 2, baths: 2, min: 980, max: 1050, base: 319500, c: "--b1" },
-          C1: { name: "Three bedroom", beds: 3, baths: 2, min: 1250, max: 1290, base: 415000, c: "--c1" },
+          S1: {
+            name: "Studio",
+            short: "Studio",
+            beds: 0,
+            baths: 1,
+            min: 480,
+            max: 520,
+            base: 179500,
+            c: "#3b6cff",
+          },
+          A1: {
+            name: "One bedroom",
+            short: "1 bed",
+            beds: 1,
+            baths: 1,
+            min: 640,
+            max: 700,
+            base: 219500,
+            c: "#00b39b",
+          },
+          A2: {
+            name: "One bedroom + den",
+            short: "1 bed + den",
+            beds: 1,
+            baths: 1,
+            min: 760,
+            max: 810,
+            base: 249500,
+            c: "#ffb000",
+          },
+          B1: {
+            name: "Two bedroom",
+            short: "2 bed",
+            beds: 2,
+            baths: 2,
+            min: 980,
+            max: 1050,
+            base: 319500,
+            c: "#ff5a36",
+          },
+          C1: {
+            name: "Three bedroom",
+            short: "3 bed",
+            beds: 3,
+            baths: 2,
+            min: 1250,
+            max: 1290,
+            base: 415000,
+            c: "#a855f7",
+          },
         };
         const STACK = [
           [1, "C1", 0, 14, "s"],
@@ -526,7 +743,7 @@
         const FEES_ONCE = [
           ["Application fee", 5000, "adult"],
           ["Administration fee", 25000, "unit"],
-          ["Security deposit (refundable)", 50000, "unit"],
+          ["Security deposit, refundable", 50000, "unit"],
         ];
         const TERMS = [6, 9, 12, 13, 15];
         function rng(seed) {
@@ -570,7 +787,6 @@
                 ...([1, 4, 5, 8].includes(pos) ? ["Corner home"] : []),
                 ...(r() < 0.3 ? ["Balcony"] : []),
               ];
-              const monthly = t.base + (lv - 2) * 2500 + (side === "s" ? 15000 : 0);
               units.push({
                 num: `${lv}0${pos}`,
                 lv,
@@ -583,11 +799,12 @@
                 status,
                 avail,
                 feats,
-                monthly,
+                monthly: t.base + (lv - 2) * 2500 + (side === "s" ? 15000 : 0),
                 accessible: lv === 2 && (pos === 2 || pos === 7),
               });
             }
         }
+        const leasable = (u) => u.status === "available" || u.status === "notice";
         const rentFor = (u, term) =>
           Math.round((u.monthly * { 6: 1.12, 9: 1.05, 12: 1, 13: 0.99, 15: 0.98 }[term]) / 100) * 100;
         const money = (c) =>
@@ -601,99 +818,326 @@
             new Date(s + "T00:00:00Z"),
           );
         function quote(u, term, adults) {
-          const rent = rentFor(u, term);
-          const fees = FEES_MONTHLY.map(([n, a, b]) => [n, b === "adult" ? a * adults : a]);
-          const total = rent + fees.reduce((s, f) => s + f[1], 0);
-          const once = FEES_ONCE.map(([n, a, b]) => [n, b === "adult" ? a * adults : a]);
-          const free = term >= 13 ? rent : 0,
-            effective = Math.round((total * term - free) / term);
-          return { rent, fees, total, once, free, effective };
+          const rent = rentFor(u, term),
+            fees = FEES_MONTHLY.map(([n, a, b]) => [n, b === "adult" ? a * adults : a, b]);
+          const total = rent + fees.reduce((s, f) => s + f[1], 0),
+            once = FEES_ONCE.map(([n, a, b]) => [n, b === "adult" ? a * adults : a]);
+          const free = term >= 13 ? rent : 0;
+          return { rent, fees, total, once, free, effective: Math.round((total * term - free) / term) };
         }
 
-        // ---------- State and UI ----------
+        // ---------- Procedural floor plans (drawn on canvas; used for list thumbnails, details and the 3D plan view) ----------
+        const ROOMS = {
+          // exterior band rooms (window side) and interior band rooms (corridor side), as width fractions
+          S1: {
+            ext: [["Living and sleeping", 1, "sofa"]],
+            int: [
+              ["Kitchen", 0.5, "kit"],
+              ["Bath", 0.3, "bath"],
+              ["Entry", 0.2, ""],
+            ],
+          },
+          A1: {
+            ext: [
+              ["Living", 0.55, "sofa"],
+              ["Bedroom", 0.45, "bed"],
+            ],
+            int: [
+              ["Kitchen", 0.45, "kit"],
+              ["Entry", 0.2, ""],
+              ["Bath", 0.35, "bath"],
+            ],
+          },
+          A2: {
+            ext: [
+              ["Living", 0.42, "sofa"],
+              ["Den", 0.22, "desk"],
+              ["Bedroom", 0.36, "bed"],
+            ],
+            int: [
+              ["Kitchen", 0.4, "kit"],
+              ["Entry", 0.25, ""],
+              ["Bath", 0.35, "bath"],
+            ],
+          },
+          B1: {
+            ext: [
+              ["Bedroom", 0.3, "bed"],
+              ["Living", 0.4, "sofa"],
+              ["Bedroom", 0.3, "bed"],
+            ],
+            int: [
+              ["Bath", 0.22, "bath"],
+              ["Kitchen", 0.36, "kit"],
+              ["Entry", 0.2, ""],
+              ["Bath", 0.22, "bath"],
+            ],
+          },
+          C1: {
+            ext: [
+              ["Bedroom", 0.24, "bed"],
+              ["Living", 0.34, "sofa"],
+              ["Bedroom", 0.21, "bed"],
+              ["Bedroom", 0.21, "bed"],
+            ],
+            int: [
+              ["Bath", 0.2, "bath"],
+              ["Kitchen", 0.35, "kit"],
+              ["Entry", 0.2, ""],
+              ["Bath", 0.25, "bath"],
+            ],
+          },
+        };
+        function drawPlan(ctx, u, Wpx, Hpx, { labels = true, dark = false } = {}) {
+          const w = u.x1 - u.x0,
+            d = y0,
+            pad = Math.round(Wpx * 0.04),
+            s = Math.min((Wpx - 2 * pad) / w, (Hpx - 2 * pad) / d),
+            ox = (Wpx - w * s) / 2,
+            oy = (Hpx - d * s) / 2;
+          const X = (x) => ox + x * s,
+            Y = (y) => oy + y * s; // y=0 is the window side, drawn at the top
+          ctx.fillStyle = dark ? "#26241f" : "#faf8f4";
+          ctx.fillRect(0, 0, Wpx, Hpx);
+          const ext = 0.6 * d,
+            plan = ROOMS[u.code],
+            tint = u.t.c;
+          const fill = { Bath: "#dfeaf0", Kitchen: "#efe6d8", Entry: "#f1efea" };
+          const rooms = [];
+          let x = 0;
+          for (const [n, f, fx] of plan.ext) {
+            rooms.push([n, x, 0, w * f, ext, fx]);
+            x += w * f;
+          }
+          x = 0;
+          for (const [n, f, fx] of plan.int) {
+            rooms.push([n, x, ext, w * f, d - ext, fx]);
+            x += w * f;
+          }
+          for (const [n, rx, ry, rw, rh, fx] of rooms) {
+            ctx.fillStyle = fill[n] || (dark ? "#3a352c" : "#f6efe2");
+            ctx.fillRect(X(rx), Y(ry), rw * s, rh * s);
+            ctx.strokeStyle = dark ? "#8f887c" : "#9a9388";
+            ctx.lineWidth = Math.max(1, s * 0.05);
+            const cx = X(rx + rw / 2),
+              cy = Y(ry + rh / 2);
+            ctx.fillStyle = dark ? "#6b655b" : "#cfc6b6";
+            if (fx === "bed") {
+              const bw = Math.min(rw * 0.6, 2) * s,
+                bh = Math.min(rh * 0.55, 2.1) * s;
+              ctx.fillRect(cx - bw / 2, Y(ry) + rh * s * 0.18, bw, bh);
+              ctx.fillStyle = dark ? "#8a8476" : "#e8e1d4";
+              ctx.fillRect(cx - bw / 2 + 2, Y(ry) + rh * s * 0.18 + 2, bw - 4, bh * 0.22);
+            }
+            if (fx === "sofa") {
+              const bw = Math.min(rw * 0.55, 2.4) * s;
+              ctx.fillRect(cx - bw / 2, cy + rh * s * 0.12, bw, 0.9 * s);
+              ctx.fillRect(cx - 0.6 * s, cy - rh * s * 0.22, 1.2 * s, 0.8 * s);
+            }
+            if (fx === "desk") {
+              ctx.fillRect(X(rx) + rw * s * 0.15, Y(ry) + rh * s * 0.2, rw * s * 0.7, 0.7 * s);
+            }
+            if (fx === "kit") {
+              ctx.fillRect(X(rx) + 2, Y(ry + rh) - 0.65 * s, rw * s - 4, 0.6 * s);
+              ctx.fillRect(cx - 0.5 * s, cy - 0.5 * s, 1 * s, 0.7 * s);
+            }
+            if (fx === "bath") {
+              ctx.fillRect(X(rx) + 2, Y(ry + rh) - 0.8 * s, Math.min(rw, 1.7) * s, 0.75 * s);
+              ctx.beginPath();
+              ctx.arc(X(rx + rw) - 0.5 * s, Y(ry) + 0.6 * s, 0.3 * s, 0, 7);
+              ctx.fill();
+            }
+            ctx.strokeRect(X(rx), Y(ry), rw * s, rh * s);
+            if (labels && rw * s > 46) {
+              ctx.fillStyle = dark ? "#e8e3d8" : "#4a453d";
+              ctx.font = `600 ${Math.max(10, Math.min(14, s * 0.55))}px Inter,system-ui,sans-serif`;
+              ctx.textAlign = "center";
+              ctx.fillText(n, cx, fx === "bed" ? Y(ry + rh) - 0.35 * s : Y(ry) + 0.75 * s);
+            }
+          }
+          ctx.strokeStyle = dark ? "#efe9dd" : "#2a2622";
+          ctx.lineWidth = Math.max(2, s * 0.18);
+          ctx.strokeRect(X(0), Y(0), w * s, d * s);
+          ctx.strokeStyle = tint;
+          ctx.lineWidth = Math.max(3, s * 0.25); // windows on the exterior wall
+          for (let wx = 1; wx < w - 1.5; wx += 2.6) {
+            ctx.beginPath();
+            ctx.moveTo(X(wx), Y(0));
+            ctx.lineTo(X(wx + 1.8), Y(0));
+            ctx.stroke();
+          }
+          ctx.fillStyle = dark ? "#26241f" : "#faf8f4";
+          const door = X(rooms.find((r) => r[0] === "Entry")[1]) + 0.3 * s;
+          ctx.fillRect(door, Y(d) - s * 0.15, 0.9 * s, s * 0.3); // front door gap
+        }
+        const planCache = new Map();
+        function planImg(u, big = false) {
+          const k = u.num + (big ? "b" : "");
+          if (planCache.has(k)) return planCache.get(k);
+          const c = document.createElement("canvas"),
+            Wp = big ? 720 : 300,
+            Hp = Math.round(Wp * (y0 / (u.x1 - u.x0)) * 1.15 + 20);
+          c.width = Wp;
+          c.height = Math.max(Hp, big ? 300 : 130);
+          drawPlan(c.getContext("2d"), u, c.width, c.height, { labels: big });
+          const url = c.toDataURL();
+          planCache.set(k, url);
+          return url;
+        }
+
+        // ---------- State ----------
+        const $ = (id) => document.getElementById(id);
+        let saved = new Set();
+        try {
+          saved = new Set(JSON.parse(localStorage.getItem("hr-saved") || "[]"));
+        } catch {}
+        const persist = () => {
+          try {
+            localStorage.setItem("hr-saved", JSON.stringify([...saved]));
+          } catch {}
+        };
         const state = {
           type: "all",
           availOnly: true,
+          savedOnly: false,
           maxFloor: 6,
           sel: null,
-          view: "orbit",
+          mode: "building",
           term: 12,
           adults: 1,
           hour: 13,
+          night: false,
+          ctx: true,
+          screen: "list",
+          tour: null,
         };
-        const $ = (id) => document.getElementById(id);
-        // Resolve a CSS custom property (which may use light-dark()) to an rgb() string three.js can read.
-        const probe = document.createElement("i");
-        probe.hidden = true;
-        document.body.appendChild(probe);
-        const css = (v) => {
-          probe.style.color = `var(${v})`;
-          return getComputedStyle(probe).color;
-        };
-        const open = (u) => u.status === "available";
         const matches = (u) =>
-          (state.type === "all" || u.code === state.type) && (!state.availOnly || open(u));
+          (state.type === "all" || u.code === state.type) &&
+          (!state.availOnly || leasable(u)) &&
+          (!state.savedOnly || saved.has(u.num));
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          );
+        const heart = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>`;
 
-        $("chips").innerHTML = [
-          ["all", "All homes", ""],
-          ...Object.entries(TYPES).map(([k, t]) => [k, t.name, t.c]),
-        ]
-          .map(
-            ([k, n, c]) =>
-              `<button class="chip" data-type="${k}" aria-pressed="${k === "all"}">${c ? `<i style="background:var(${c})"></i>` : ""}${n}</button>`,
-          )
-          .join("");
-
-        function renderList() {
-          $("rows").innerHTML =
-            units
+        // ---------- Panel: list, details, tour request ----------
+        function renderPanel() {
+          const p = $("panel");
+          if (state.screen === "list") {
+            const list = units
               .filter(matches)
-              .sort((a, b) => b.lv - a.lv || a.num.localeCompare(b.num))
-              .map(
-                (u) => `<tr>
-    <th scope="row">${u.num}</th><td>${u.t.name}</td><td>${u.lv}</td><td>${u.sqft.toLocaleString("en-US")} sq ft</td>
-    <td>${u.avail ? dateText(u.avail) : "Leased"}</td><td>${open(u) || u.status === "notice" ? money(quote(u, 12, 1).total) + "/mo" : "—"}</td>
-    <td><button class="btn" data-open="${u.num}">Details</button></td></tr>`,
-              )
-              .join("") ||
-            `<tr><td colspan="7">No homes match these filters. Try "All homes" or turn off "Available only".</td></tr>`;
-          const n = units.filter(matches).length;
-          $("count").textContent = `${n} ${n === 1 ? "home matches" : "homes match"}`;
-        }
-
-        const narrow = () => matchMedia("(max-width:720px)").matches;
-        function renderSheet() {
-          const u = state.sel;
-          $("reopen").hidden = true;
-          if (!u) {
-            $("sheet").hidden = true;
+              .sort((a, b) => (a.avail || "9").localeCompare(b.avail || "9") || b.lv - a.lv);
+            p.innerHTML = `<div class="phead">
+      <div class="row"><span class="count" aria-live="polite">${list.length} ${list.length === 1 ? "home" : "homes"}</span>
+        <button class="btn" id="fAvail" aria-pressed="${state.availOnly}">Available</button>
+        <button class="btn" id="fSaved" aria-pressed="${state.savedOnly}" aria-label="Saved homes only">${heart} ${saved.size || ""}</button></div>
+      <div class="chips" role="group" aria-label="Home type">${[["all", "All", "", 0], ...Object.entries(TYPES).map(([k, t]) => [k, t.short, t.c])].map(([k, n, c]) => `<button class="chip" data-type="${k}" aria-pressed="${state.type === k}">${c ? `<i style="background:${c}"></i>` : ""}${n}</button>`).join("")}</div>
+    </div>
+    <ul class="list">${
+      list
+        .map(
+          (
+            u,
+          ) => `<li><div class="card" role="button" tabindex="0" data-open="${u.num}" aria-current="${state.sel === u}">
+      <div><b>${u.num}</b><span class="dot" style="background:${leasable(u) ? "var(--ok)" : "var(--muted)"}" aria-hidden="true"></span>
+        <div class="meta">${u.t.name} · floor ${u.lv}<br>${u.sqft.toLocaleString("en-US")} sq ft · ${u.feats[0]}<br>${u.avail ? `From ${dateText(u.avail)}` : "Leased"}</div>
+        ${leasable(u) ? `<div class="amt">${money(quote(u, 12, 1).total)}/mo total</div>` : ""}
+        <button class="heart" data-save="${u.num}" aria-pressed="${saved.has(u.num)}" aria-label="Save home ${u.num}">${heart}</button></div>
+      <img src="${planImg(u)}" alt="Floor plan of home ${u.num}"></div></li>`,
+        )
+        .join("") ||
+      `<li class="note" style="padding:16px">No homes match. Tap "All" or turn off "Available" to see more.</li>`
+    }</ul>
+    <p class="note" style="padding:0 16px 20px">Totals include required monthly fees for one adult on a 12-month lease. Sample data.</p>`;
             return;
           }
-          $("sheet").hidden = false;
-          $("sheetTitle").textContent = `Home ${u.num}`;
-          $("sheetSub").textContent =
-            `${u.t.name} · ${u.t.baths} bath · floor ${u.lv} · ${u.sqft.toLocaleString("en-US")} sq ft`;
-          const leasable = open(u) || u.status === "notice";
-          let h = `<div class="facts"><div>Available<b>${u.avail ? dateText(u.avail) : "Not available"}</b></div><div>View<b>${u.feats[0]}</b></div></div>`;
-          if (leasable) {
-            const q = quote(u, state.term, state.adults);
-            h += `<div class="price">${money(q.total)}<small>/mo total</small></div>
-      <div class="legend">Rent ${money(q.rent)}/mo plus required monthly fees for ${state.adults} ${state.adults === 1 ? "adult" : "adults"}.</div>
+          const u = state.sel;
+          if (state.screen === "detail") {
+            const q = leasable(u) ? quote(u, state.term, state.adults) : null;
+            p.innerHTML = `<div class="phead"><div class="row"><button class="btn" id="back" aria-label="Back to all homes"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> All homes</button>
+      <span style="margin-left:auto"></span><button class="heart" data-save="${u.num}" aria-pressed="${saved.has(u.num)}" aria-label="Save home ${u.num}">${heart}</button></div></div>
+    <div class="detail">
+      <h2>Home ${u.num}</h2><p class="sub">${u.t.name} · ${u.t.baths} bath · floor ${u.lv}</p>
+      <div class="plan"><img src="${planImg(u, true)}" alt="Floor plan of home ${u.num}. Windows face ${u.side === "s" ? "south over the water" : "north over the city"}."></div>
+      <div class="facts"><div>Size<b>${u.sqft.toLocaleString("en-US")} sq ft</b></div><div>Available<b>${u.avail ? dateText(u.avail).replace(/, \d{4}/, "") : "Leased"}</b></div><div>View<b>${u.feats[0].replace(" view", "")}</b></div></div>
+      <button class="btn wide" id="winBtn">Look out the window</button>
+      ${
+        q
+          ? `<div style="margin-top:16px" class="price">${money(q.total)}<small>/mo total</small></div>
+      <div class="note">Rent ${money(q.rent)}/mo plus required monthly fees.</div>
       <div class="terms" role="group" aria-label="Lease length">${TERMS.map((t) => `<button class="btn" data-term="${t}" aria-pressed="${t === state.term}">${t} mo</button>`).join("")}</div>
-      <label class="legend" for="adults">Adults on the lease
-        <select id="adults" class="btn" style="margin-left:8px">${[1, 2, 3, 4].map((a) => `<option ${a === state.adults ? "selected" : ""}>${a}</option>`).join("")}</select></label>
-      ${q.free ? `<div class="deal"><b>1 month free</b> on 13+ month leases. Effective ${money(q.effective)}/mo over the lease.</div>` : `<div class="deal">Choose 13 months or longer to get 1 month free.</div>`}
-      <ul class="rows"><li><span>Rent</span><span>${money(q.rent)}/mo</span></li>${q.fees.map(([n, a]) => `<li><span>${n}</span><span>${money(a)}/mo</span></li>`).join("")}
-      <li><b>Total monthly</b><b>${money(q.total)}/mo</b></li></ul>
-      <div class="legend">Due at move-in</div>
+      <label class="f">Adults on the lease <span>Water and sewer is billed per adult, so it changes the total.</span>
+        <select id="adults" class="i">${[1, 2, 3, 4].map((a) => `<option value="${a}" ${a === state.adults ? "selected" : ""}>${a} ${a === 1 ? "adult" : "adults"}</option>`).join("")}</select></label>
+      ${q.free ? `<div class="deal"><b>1 month free</b> on leases of 13 months or more. That works out to ${money(q.effective)}/mo over the lease.</div>` : `<div class="deal">Choose 13 months or longer to get 1 month free.</div>`}
+      <ul class="rows"><li><span>Rent</span><span>${money(q.rent)}/mo</span></li>${q.fees.map(([n, a, b]) => `<li><span>${n}${b === "adult" ? ` (${state.adults} × ${money(a / state.adults)})` : ""}</span><span>${money(a)}/mo</span></li>`).join("")}
+        <li><b>Total monthly</b><b>${money(q.total)}/mo</b></li></ul>
+      <div class="note">Due at move-in</div>
       <ul class="rows">${q.once.map(([n, a]) => `<li><span>${n}</span><span>${money(a)}</span></li>`).join("")}</ul>
-      <div class="legend" style="margin-bottom:12px">Optional: pets ${money(5000)}/mo each plus ${money(30000)} once, garage parking ${money(17500)}/mo, storage ${money(4000)}/mo.</div>
-      <button class="btn primary" id="tour">Book a tour</button><p id="note" aria-live="polite"></p>`;
-          } else h += `<p>This home is leased. Turn on "Available only" to see homes you can rent now.</p>`;
-          h += `<button class="btn" id="winBtn" style="width:100%;justify-content:center;margin-top:12px">See the view from this window</button>`;
-          h += `<p class="legend">${[...u.feats.slice(1), ...(u.accessible ? ["Accessible"] : [])].join(" · ")}</p>`;
-          $("sheetBody").innerHTML = h;
-          document.querySelector("[data-view=window]").disabled = false;
+      <p class="note">Optional: pets ${money(5000)}/mo each plus ${money(30000)} once, garage parking ${money(17500)}/mo, storage locker ${money(4000)}/mo.</p>
+      <button class="btn primary" id="tourBtn">Request a tour</button>`
+          : `<p style="margin-top:16px">This home is leased. Similar homes that are available:</p>
+      <div class="stack">${
+        units
+          .filter((x) => x.code === u.code && x.status === "available")
+          .map(
+            (x) =>
+              `<button class="btn wide" data-open="${x.num}">Home ${x.num} · floor ${x.lv} · ${money(quote(x, 12, 1).total)}/mo</button>`,
+          )
+          .join("") ||
+        `<p class="note">None right now. Save this home and we'll show it when it opens up.</p>`
+      }</div>`
+      }
+      <p class="note">${[...u.feats.slice(1), ...(u.accessible ? ["Accessible"] : [])].join(" · ")}</p>
+    </div>`;
+            return;
+          }
+          // Tour request: day and time, then contact details and a few pre-qualifying questions.
+          const t = state.tour,
+            q = quote(u, state.term, state.adults);
+          const days = [...Array(7)].map((_, i) => new Date(today + (i + 1) * 864e5));
+          const slots = ["10:00 AM", "11:00 AM", "1:00 PM", "2:00 PM", "4:00 PM", "5:30 PM"];
+          const fmtDay = (d) =>
+            new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }).format(d);
+          const fmtNum = (d) =>
+            new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(d);
+          if (t.done) {
+            p.innerHTML = `<div class="phead"><div class="row"><button class="btn" id="toDetail"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Home ${u.num}</button></div></div>
+    <div class="detail"><h2>Your request</h2><p class="sub">This is what the leasing team would receive.</p>
+    <div class="summary">${esc(t.name)} · ${esc(t.phone)}${t.email ? ` · ${esc(t.email)}` : ""}<br><b>${t.kind}</b> of home ${u.num}, ${esc(t.dayText)} at ${esc(t.slot)}<br>
+    Move-in ${t.movein ? dateText(t.movein) : "not given"} · ${state.term}-month lease · ${state.adults} ${state.adults === 1 ? "adult" : "adults"}${t.pets === "yes" ? " · has pets" : ""}<br>
+    Quoted ${money(q.total)}/mo total${t.income ? ` · says income covers it: ${esc(t.income)}` : ""}</div>
+    <p class="note" style="margin-top:12px">This prototype doesn't send anything. In the product, the request lands in the leasing team's inbox and CRM, the slot comes from their real calendar, and an assistant confirms by text.</p>
+    <button class="btn wide" id="toList">Keep browsing</button></div>`;
+            return;
+          }
+          p.innerHTML = `<div class="phead"><div class="row"><button class="btn" id="toDetail"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Home ${u.num}</button></div></div>
+  <form class="detail" id="tourForm" novalidate>
+    <h2>Request a tour</h2><p class="sub">Home ${u.num} · ${money(q.total)}/mo total on a ${state.term}-month lease</p>
+    <div class="terms" role="group" aria-label="Tour type">${["Self-guided tour", "Tour with an agent", "Video tour"].map((k) => `<button type="button" class="btn" data-kind="${k}" aria-pressed="${t.kind === k}">${k}</button>`).join("")}</div>
+    <div class="note" style="margin:8px 0 4px">Pick a day</div>
+    <div class="days" role="group" aria-label="Day">${days
+      .map((d) => {
+        const v = d.toISOString().slice(0, 10);
+        return `<button type="button" class="btn" data-day="${v}" data-text="${fmtDay(d)} ${fmtNum(d)}" aria-pressed="${t.day === v}">${fmtDay(d)}<small>${fmtNum(d)}</small></button>`;
+      })
+      .join("")}</div>
+    <div class="note" style="margin:10px 0 4px">Pick a time</div>
+    <div class="slots" role="group" aria-label="Time">${slots.map((s) => `<button type="button" class="btn" data-slot="${s}" aria-pressed="${t.slot === s}">${s}</button>`).join("")}</div>
+    <p class="note">Sample times. The product shows the property's real calendar.</p>
+    <div class="stack">
+      <label class="f">Full name<input class="i" id="tName" autocomplete="name" value="${esc(t.name || "")}" required></label>
+      <label class="f">Mobile number <span>We'll text to confirm.</span><input class="i" id="tPhone" type="tel" autocomplete="tel" value="${esc(t.phone || "")}" required></label>
+      <label class="f">Email <span>Optional.</span><input class="i" id="tEmail" type="email" autocomplete="email" value="${esc(t.email || "")}"></label>
+      <label class="f">When do you want to move in?<input class="i" id="tMove" type="date" value="${t.movein || u.avail || ""}"></label>
+      <label class="f">Any pets?<select class="i" id="tPets"><option value="no">No pets</option><option value="yes" ${t.pets === "yes" ? "selected" : ""}>Yes</option></select></label>
+      <label class="f">Does your household's monthly income cover about 2.5 times ${money(q.total)}? <span>Optional. Income from all sources counts, including vouchers and benefits.</span>
+        <select class="i" id="tIncome"><option value="">Prefer not to say</option><option ${t.income === "Yes" ? "selected" : ""}>Yes</option><option ${t.income === "Not sure" ? "selected" : ""}>Not sure</option><option ${t.income === "No, but I have a guarantor" ? "selected" : ""}>No, but I have a guarantor</option></select></label>
+    </div>
+    <p class="note" id="tErr" role="alert"></p>
+    <button class="btn primary" type="submit">Review request</button>
+  </form>`;
         }
 
         // ---------- 3D ----------
@@ -702,18 +1146,21 @@
           camera,
           controls,
           sun,
+          hemi,
+          ctxGroup,
           unitMeshes = [],
           floorGroups = [],
+          ceilings = [],
+          winMeshes = [],
+          labels = [],
           tag;
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const GHOST = window.THREE ? new THREE.Color("#ece8e1") : null;
         function init3D() {
           const canvas = $("scene");
           try {
             renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
           } catch (e) {
-            $("fallback").style.display = "block";
-            $("loading").remove();
-            showList(true);
             return false;
           }
           renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -721,18 +1168,20 @@
           renderer.shadowMap.type = THREE.PCFSoftShadowMap;
           renderer.outputEncoding = THREE.sRGBEncoding;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.05;
           scene = new THREE.Scene();
-          camera = new THREE.PerspectiveCamera(40, 1, 0.5, 2000);
+          scene.fog = new THREE.Fog(0xbcd3e3, 180, 420);
+          camera = new THREE.PerspectiveCamera(40, 1, 0.3, 2000);
           controls = new THREE.OrbitControls(camera, canvas);
-          controls.enableDamping = true;
-          controls.maxPolarAngle = Math.PI * 0.49;
-          controls.minDistance = 12;
-          controls.maxDistance = 220;
+          Object.assign(controls, {
+            enableDamping: true,
+            maxPolarAngle: Math.PI * 0.495,
+            minDistance: 6,
+            maxDistance: 260,
+            zoomSpeed: 1.2,
+          });
           controls.target.set(0, 9, 0);
-          camera.position.copy(home());
-
-          scene.add(new THREE.HemisphereLight(0xdfeaf5, 0x8a7d6a, 0.55));
+          hemi = new THREE.HemisphereLight(0xdfeaf5, 0x8a7d6a, 0.6);
+          scene.add(hemi);
           sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
           sun.castShadow = true;
           sun.shadow.mapSize.set(2048, 2048);
@@ -740,7 +1189,7 @@
           sun.shadow.bias = -0.0004;
           scene.add(sun, sun.target);
 
-          const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+          const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
           const box = (w, h, d, m, x, y, z, cast = true) => {
             const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
             b.position.set(x, y, z);
@@ -748,162 +1197,257 @@
             b.receiveShadow = true;
             return b;
           };
-          // ground: street to north, promenade and water to south (building +x east, -z south)
-          scene.add(box(400, 0.2, 400, mat(0x8f9a7f), 0, -0.1, 0, false));
+          scene.add(box(600, 0.2, 600, mat(0x9aa486), 0, -0.1, 0, false));
           scene.add(
-            box(400, 0.25, 150, mat(0x2f6f8a, { roughness: 0.15, metalness: 0.1 }), 0, -0.05, -105, false),
+            box(600, 0.25, 240, mat(0x2c6f8f, { roughness: 0.12, metalness: 0.15 }), 0, -0.05, -150, false),
           );
-          scene.add(box(400, 0.3, 22, mat(0xcfc6b6), 0, 0.05, -26, false));
-          scene.add(box(400, 0.3, 14, mat(0x4a4a4a), 0, 0.05, 22, false));
-          // context blocks
+          scene.add(box(600, 0.3, 22, mat(0xd5ccbb), 0, 0.05, -26, false));
+          scene.add(box(600, 0.3, 14, mat(0x55585b), 0, 0.05, 22, false));
+          scene.add(box(W + 16, 0.32, D + 10, mat(0xc9c1b2), 0, 0.06, 0, false));
+          ctxGroup = new THREE.Group();
+          scene.add(ctxGroup);
           [
-            [-70, 0, 24, 30, 20],
-            [70, 0, 30, 26, 16],
-            [-80, 40, 40, 20, 34],
-            [20, 48, 36, 18, 26],
-            [-20, 52, 24, 22, 40],
-          ].forEach(([x, z, w, d, h]) => scene.add(box(w, h, d, mat(0xbdb8ae), x, h / 2, z + 30)));
-          // trees on promenade
-          for (let x = -60; x <= 60; x += 12) {
-            const t = new THREE.Mesh(new THREE.SphereGeometry(2.4, 12, 10), mat(0x5f7d45));
-            t.position.set(x, 4.2, -22);
+            [-74, 0, 26, 30, 22],
+            [74, 0, 30, 26, 16],
+            [-84, 44, 40, 20, 34],
+            [18, 52, 36, 18, 26],
+            [-22, 58, 24, 22, 42],
+            [70, 50, 28, 24, 30],
+          ].forEach(([x, z, w, d, h]) => {
+            const b = box(w, h, d, mat(0xc4beb3), x, h / 2, z + 30);
+            ctxGroup.add(b);
+            for (let yy = 3; yy < h - 1; yy += 3.2)
+              ctxGroup.add(
+                box(w + 0.1, 0.9, d + 0.1, mat(0x7d8a94, { roughness: 0.3 }), x, yy, z + 30, false),
+              );
+          });
+          for (let x = -70; x <= 70; x += 10) {
+            const t = new THREE.Mesh(new THREE.SphereGeometry(2.3, 14, 12), mat(0x5f7d45));
+            t.position.set(x, 4.3, -21);
             t.castShadow = true;
-            scene.add(t);
-            scene.add(box(0.4, 3, 0.4, mat(0x6b4f35), x, 1.5, -22));
+            ctxGroup.add(t);
+            ctxGroup.add(box(0.4, 3, 0.4, mat(0x6b4f35), x, 1.5, -21));
           }
 
-          const toWorld = (x, y) => [x - W / 2, -(y - D / 2)]; // plan y=0 is the south face
-          const slabM = mat(0xe8e2d6),
+          const toWorld = (x, y) => [x - W / 2, y - D / 2];
+          const slabM = mat(0xf2eee6),
             coreM = mat(0x9a948a),
             corM = mat(0xd6d0c4),
-            glassM = mat(0x9fc4d6, { roughness: 0.1, metalness: 0.3, transparent: true, opacity: 0.55 }),
-            winM = mat(0x223240, { roughness: 0.2, metalness: 0.4 });
-          // ground floor: glassy lobby box
+            glassM = mat(0x9fc4d6, { roughness: 0.08, metalness: 0.4, transparent: true, opacity: 0.6 }),
+            frameM = mat(0x3b3631);
           const gf = new THREE.Group();
           gf.add(box(W, G - 0.3, D, glassM, 0, G / 2, 0));
-          gf.add(box(W, 0.3, D, slabM, 0, G - 0.15, 0));
+          gf.add(box(W + 0.8, 0.35, D + 0.8, slabM, 0, G - 0.15, 0));
           floorGroups[1] = gf;
           scene.add(gf);
+          ceilings[1] = gf.children[1];
           for (let lv = 2; lv <= 6; lv++) {
             const g = new THREE.Group(),
               base = G + (lv - 2) * FH;
-            g.add(box(W + 0.6, 0.3, D + 0.6, slabM, 0, base + FH - 0.15, 0));
+            const ceil = box(W + 0.8, 0.35, D + 0.8, slabM, 0, base + FH - 0.17, 0);
+            g.add(ceil);
+            ceilings[lv] = ceil;
             const [cx, cz] = toWorld(W / 2, (y0 + y1) / 2);
-            g.add(box(W, FH - 0.3, COR, corM, cx, base + (FH - 0.3) / 2, cz, false));
+            g.add(box(W, FH - 0.4, COR, corM, cx, base + (FH - 0.4) / 2, cz, false));
             const [kx, kz] = toWorld(24, (y1 + D) / 2);
-            g.add(box(4, FH - 0.3, D - y1, coreM, kx, base + (FH - 0.3) / 2, kz));
+            g.add(box(4, FH - 0.4, D - y1, coreM, kx, base + (FH - 0.4) / 2, kz));
             for (const u of units.filter((u) => u.lv === lv)) {
               const ya = u.side === "s" ? 0 : y1,
                 yb = u.side === "s" ? y0 : D,
                 [x, z] = toWorld((u.x0 + u.x1) / 2, (ya + yb) / 2);
-              const m = new THREE.Mesh(
-                new THREE.BoxGeometry(u.x1 - u.x0 - 0.25, FH - 0.45, yb - ya - 0.25),
-                mat(0xffffff),
-              );
-              m.position.set(x, base + (FH - 0.3) / 2, z);
+              // top face carries the unit's floor plan (seen in plan view); side faces carry the colour
+              const top = new THREE.MeshStandardMaterial({ roughness: 0.9 });
+              const side = new THREE.MeshStandardMaterial({ roughness: 0.6 });
+              const m = new THREE.Mesh(new THREE.BoxGeometry(u.x1 - u.x0 - 0.12, FH - 0.4, yb - ya - 0.12), [
+                side,
+                side,
+                top,
+                side,
+                side,
+                side,
+              ]);
+              m.position.set(x, base + (FH - 0.4) / 2, z);
               m.castShadow = m.receiveShadow = true;
               m.userData.u = u;
               u.mesh = m;
+              u.side3 = side;
+              u.top3 = top;
               g.add(m);
               unitMeshes.push(m);
-              // windows on the exterior face
-              const face = u.side === "s" ? -D / 2 - 0.05 : D / 2 + 0.05;
-              for (let wx = u.x0 + 1.2; wx < u.x1 - 1; wx += 2.6) {
+              const tex = document.createElement("canvas");
+              tex.width = 512;
+              tex.height = Math.round((512 * (yb - ya)) / (u.x1 - u.x0));
+              drawPlan(tex.getContext("2d"), u, tex.width, tex.height, { labels: false });
+              const t = new THREE.CanvasTexture(tex);
+              t.encoding = THREE.sRGBEncoding;
+              if (u.side === "n") {
+                t.center.set(0.5, 0.5);
+                t.rotation = Math.PI;
+              }
+              top.userData.plan = t;
+              const face = u.side === "s" ? -D / 2 - 0.08 : D / 2 + 0.08;
+              u.wins = [];
+              for (let wx = u.x0 + 1; wx < u.x1 - 1.5; wx += 2.6) {
                 const [px] = toWorld(wx + 0.9, 0);
-                g.add(box(1.8, 1.7, 0.1, winM, px, base + 1.45, face, false));
+                const wm = new THREE.Mesh(
+                  new THREE.BoxGeometry(1.8, 1.8, 0.12),
+                  new THREE.MeshStandardMaterial({ color: 0x1e2a33, roughness: 0.15, metalness: 0.5 }),
+                );
+                wm.position.set(px, base + 1.5, face);
+                g.add(wm);
+                u.wins.push(wm);
+                winMeshes.push(wm);
+                g.add(box(1.9, 0.08, 0.3, frameM, px, base + 0.56, face, false));
               }
               u.base = base;
               u.wx = x;
               u.wz = u.side === "s" ? -D / 2 : D / 2;
+              u.center = new THREE.Vector3(x, base + FH / 2, z);
             }
             floorGroups[lv] = g;
             scene.add(g);
           }
-          scene.add(box(W + 1, 0.6, D + 1, mat(0x7c756b), 0, G + 5 * FH + 0.3, 0)); // roof parapet
-          floorGroups.roof = scene.children[scene.children.length - 1];
+          const roof = new THREE.Group();
+          roof.add(box(W + 1, 0.7, D + 1, mat(0x6f6a62), 0, G + 5 * FH + 0.35, 0));
+          roof.add(box(W - 6, 0.25, D - 6, mat(0x6d8f4e), 0, G + 5 * FH + 0.8, 0, false));
+          scene.add(roof);
+          floorGroups.roof = roof;
 
           tag = document.createElement("div");
           tag.className = "tag";
           tag.hidden = true;
-          $("scene").parentElement.appendChild(tag);
+          $("stage").appendChild(tag);
+          for (const u of units) {
+            const l = document.createElement("div");
+            l.className = "tag small";
+            l.textContent = u.num;
+            l.hidden = true;
+            $("stage").appendChild(l);
+            labels.push([u, l]);
+          }
           const ray = new THREE.Raycaster(),
             p = new THREE.Vector2();
           let down = null;
           canvas.addEventListener("pointerdown", (e) => {
             down = [e.clientX, e.clientY];
-            stopTween();
+            tween = null;
           });
           canvas.addEventListener("pointerup", (e) => {
-            if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+            if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8) return;
             const r = canvas.getBoundingClientRect();
             p.set(((e.clientX - r.left) / r.width) * 2 - 1, (-(e.clientY - r.top) / r.height) * 2 + 1);
             ray.setFromCamera(p, camera);
             const hit = ray.intersectObjects(
-              unitMeshes.filter((m) => m.parent.visible),
+              unitMeshes.filter((m) => m.parent.visible && m.visible),
               false,
             )[0];
-            select(hit ? hit.object.userData.u : null);
+            if (hit) open(hit.object.userData.u, true);
           });
-          addEventListener("resize", resize);
+          new ResizeObserver(resize).observe($("stage"));
           resize();
-          $("loading").remove();
+          camera.position.copy(home());
           return true;
         }
         function resize() {
           const c = $("scene"),
             w = c.clientWidth,
             h = c.clientHeight;
+          if (!w || !h) return;
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
         }
+        const home = () => {
+          const c = $("scene"),
+            a = c.clientWidth / Math.max(1, c.clientHeight);
+          return new THREE.Vector3(56, 38, -68).multiplyScalar(a < 1.1 ? Math.min(2, 1.35 / a) : 1);
+        };
 
         function paint() {
           if (!renderer) return;
+          const plan = state.mode === "plan";
           for (const m of unitMeshes) {
             const u = m.userData.u,
-              hit = matches(u);
-            m.material.color.set(hit ? css(u.t.c) : "#e9e4da");
-            m.material.emissive.set(u === state.sel ? 0x333333 : 0x000000);
+              hit = matches(u),
+              c = new THREE.Color(u.t.c).convertSRGBToLinear();
+            const focus = state.sel && !plan && u !== state.sel;
+            const col =
+              hit && !focus
+                ? c
+                : hit
+                  ? c.clone().lerp(GHOST, 0.55)
+                  : (state.type === u.code || state.type === "all") && !state.availOnly
+                    ? c.clone().lerp(GHOST, 0.65)
+                    : GHOST;
+            u.side3.color.copy(col);
+            u.side3.emissive.copy(hit ? c : new THREE.Color(0));
+            u.side3.emissiveIntensity = hit && !focus ? 0.08 : 0;
+            u.top3.map = plan ? u.top3.userData.plan : null;
+            u.top3.color.copy(plan ? new THREE.Color(hit ? "#ffffff" : "#bdb8af") : col);
+            u.top3.emissive.copy(plan && hit ? c : new THREE.Color(0));
+            u.top3.emissiveIntensity = plan && hit ? 0.08 : 0;
+            u.top3.needsUpdate = true;
+            for (const w of u.wins)
+              (w.material.emissive.set(
+                state.night && (u.status === "occupied" || u.status === "model") && (+u.num * 7) % 3
+                  ? 0xffb35c
+                  : 0x000000,
+              ),
+                (w.material.emissiveIntensity = 0.9));
+            if (u === state.sel && !plan) {
+              u.side3.color.copy(c);
+              u.side3.emissive.set(0x000000);
+              u.side3.emissiveIntensity = 0;
+            }
           }
-          for (let lv = 1; lv <= 6; lv++) floorGroups[lv].visible = lv <= state.maxFloor;
-          floorGroups.roof.visible = state.maxFloor === 6;
+          for (let lv = 1; lv <= 6; lv++) {
+            floorGroups[lv].visible = lv <= state.maxFloor;
+            ceilings[lv].visible = !(plan && lv === state.maxFloor);
+          }
+          floorGroups.roof.visible = state.maxFloor === 6 && !plan;
+          ctxGroup.visible = state.ctx;
         }
 
         function setSun() {
-          // Solar position for latitude 47.61°N at the December solstice (declination -23.44°), local solar time.
           const lat = (47.61 * Math.PI) / 180,
             dec = (-23.44 * Math.PI) / 180,
-            ha = ((state.hour - 12) * 15 * Math.PI) / 180;
+            hr = state.night ? 19.5 : state.hour,
+            ha = ((hr - 12) * 15 * Math.PI) / 180;
           const alt = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha));
-          const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat)); // from south, west positive
-          const r = 150;
+          const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat));
+          const r = 150,
+            up = Math.max(alt, 0.05);
           sun.position.set(
-            -r * Math.cos(alt) * Math.sin(az),
-            r * Math.sin(alt),
-            -r * Math.cos(alt) * Math.cos(az),
+            r * Math.cos(up) * Math.sin(az),
+            r * Math.sin(up),
+            -r * Math.cos(up) * Math.cos(az),
           );
-          sun.intensity = Math.max(0.15, 2.4 * Math.sin(Math.max(alt, 0)) + 0.2);
-          const warm = Math.max(0, 1 - alt / 0.45);
-          sun.color.setRGB(1, 1 - 0.25 * warm, 1 - 0.5 * warm);
-          scene.background = new THREE.Color().setHSL(0.58, 0.45, 0.55 + 0.25 * Math.sin(Math.max(alt, 0)));
+          if (state.night) {
+            sun.intensity = 0.12;
+            sun.color.set(0x9fb4ff);
+            hemi.intensity = 0.18;
+            scene.background = new THREE.Color(0x0e1a2b);
+            scene.fog.color.set(0x0e1a2b);
+            renderer.toneMappingExposure = 1.4;
+          } else {
+            sun.intensity = Math.max(0.2, 2.5 * Math.sin(Math.max(alt, 0)) + 0.25);
+            const warm = Math.max(0, 1 - alt / 0.45);
+            sun.color.setRGB(1, 1 - 0.25 * warm, 1 - 0.5 * warm);
+            hemi.intensity = 0.6;
+            const sky = new THREE.Color().setHSL(0.57, 0.5, 0.6 + 0.2 * Math.sin(Math.max(alt, 0)));
+            scene.background = sky;
+            scene.fog.color.copy(sky);
+            renderer.toneMappingExposure = 1.05;
+          }
           const h = Math.floor(state.hour),
             mm = Math.round((state.hour - h) * 60);
           $("sunOut").textContent =
             `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+          paint();
         }
 
-        // camera tweens: eased, under 800 ms, interruptible
+        // Camera moves: eased, under 800 ms, interruptible by any touch.
         let tween = null;
-        // Pull back on tall, narrow screens so the whole building fits.
-        const home = () => {
-          const c = $("scene"),
-            a = c.clientWidth / Math.max(1, c.clientHeight);
-          return new THREE.Vector3(58, 42, 72).multiplyScalar(a < 1 ? Math.min(2.2, 1.25 / a) : 1);
-        };
-        function stopTween() {
-          tween = null;
-        }
         function fly(pos, target, ms = 700) {
           if (reduce) {
             camera.position.copy(pos);
@@ -915,52 +1459,116 @@
             ms,
             p0: camera.position.clone(),
             q0: controls.target.clone(),
-            p1: pos,
-            q1: target,
+            p1: pos.clone(),
+            q1: target.clone(),
           };
         }
-        function setView(v) {
-          state.view = v;
-          document
-            .querySelectorAll("[data-view]")
-            .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === v));
-          const top = G + (state.maxFloor - 2) * FH + FH;
-          controls.enabled = true;
-          if (v === "orbit") fly(home(), new THREE.Vector3(0, 9, 0));
-          if (v === "plan") fly(new THREE.Vector3(0.01, top + 70, 0.01), new THREE.Vector3(0, top, 0));
-          if (v === "window" && state.sel) {
-            const u = state.sel,
-              out = u.side === "s" ? -1 : 1,
-              eye = u.base + 1.6;
-            if (state.maxFloor < u.lv) {
-              state.maxFloor = u.lv;
-              $("floor").value = u.lv;
-              syncFloor();
-            }
+        function orbitBy(angle) {
+          const off = camera.position
+            .clone()
+            .sub(controls.target)
+            .applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+          fly(controls.target.clone().add(off), controls.target, 450);
+        }
+        function zoomBy(k) {
+          const off = camera.position.clone().sub(controls.target).multiplyScalar(k);
+          const len = THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance);
+          fly(controls.target.clone().add(off.setLength(len)), controls.target, 350);
+        }
+        function setMode(m) {
+          state.mode = m;
+          $("vBuilding").setAttribute("aria-pressed", m === "building");
+          $("vPlan").setAttribute("aria-pressed", m === "plan");
+          leaveWindow();
+          paint();
+          if (m === "plan") {
+            if (state.maxFloor === 1) setFloor(2);
+            const top = G + (state.maxFloor - 2) * FH;
+            const c = $("scene"),
+              a = c.clientWidth / c.clientHeight;
+            fly(new THREE.Vector3(0, top + (a < 1 ? 95 : 58), 0.01), new THREE.Vector3(0, top, 0));
+          } else
             fly(
-              new THREE.Vector3(u.wx, eye, u.wz + out * 0.4),
-              new THREE.Vector3(u.wx, eye - 1.5, u.wz + out * 60),
+              state.sel
+                ? state.sel.center
+                    .clone()
+                    .add(
+                      new THREE.Vector3(22, 14, state.sel.side === "s" ? -30 : 30).multiplyScalar(
+                        home().length() / 95,
+                      ),
+                    )
+                : home(),
+              state.sel ? state.sel.center : new THREE.Vector3(0, 9, 0),
             );
-          }
         }
-        function select(u) {
-          state.sel = u;
+        function setFloor(n) {
+          state.maxFloor = n;
+          renderFloors();
           paint();
-          renderSheet();
+          if (state.mode === "plan") setMode("plan");
+        }
+        function renderFloors() {
+          $("floors").innerHTML = [6, 5, 4, 3, 2, 1]
+            .map(
+              (n) =>
+                `<button class="btn" data-floor="${n}" aria-pressed="${state.maxFloor === n}" aria-label="${n === 6 ? "Whole building" : `Show up to floor ${n}`}">${n === 6 ? "All" : n === 1 ? "G" : n}</button>`,
+            )
+            .join("");
+        }
+
+        let inWindow = false;
+        function enterWindow() {
+          const u = state.sel;
+          if (!u || !renderer) return;
+          inWindow = true;
+          if (state.maxFloor < u.lv) setFloor(u.lv);
+          if (state.mode === "plan") {
+            state.mode = "building";
+            $("vBuilding").setAttribute("aria-pressed", true);
+            $("vPlan").setAttribute("aria-pressed", false);
+          }
+          paint();
+          u.mesh.visible = false;
+          u.wins.forEach((w) => (w.visible = false));
+          ceilings[u.lv].visible = true;
+          const out = u.side === "s" ? -1 : 1,
+            eye = u.base + 1.55;
+          controls.enabled = false;
+          camera.position.set(u.wx, eye, u.wz - out * 1.2);
+          controls.target.set(u.wx, eye - 1.2, u.wz + out * 40);
+          tween = null;
+          $("frame").hidden = false;
+          $("frameCap").hidden = false;
+          $("frameCap").innerHTML =
+            `From inside home ${u.num}, floor ${u.lv}, about ${Math.round(eye)} m up, facing ${u.side === "s" ? "south over the water" : "north over the city"}. Simulated view.<br><button class="btn" id="leaveWin" style="margin-top:6px;min-height:40px;background:#f3f1ec;color:#1b1a18">Back to the building</button>`;
+        }
+        function leaveWindow() {
+          if (!inWindow) return;
+          inWindow = false;
+          const u = state.sel;
           if (u) {
-            $("sheet").querySelector("h2").focus?.();
-          } else {
-            document.querySelector("[data-view=window]").disabled = true;
-            if (state.view === "window") setView("orbit");
+            u.mesh.visible = true;
+            u.wins.forEach((w) => (w.visible = true));
           }
-        }
-        function syncFloor() {
-          $("floorOut").textContent = state.maxFloor === 1 ? "ground floor" : `floor ${state.maxFloor}`;
+          controls.enabled = true;
+          $("frame").hidden = true;
+          $("frameCap").hidden = true;
           paint();
         }
-        function showList(on) {
-          $("list").hidden = !on;
-          $("listBtn").setAttribute("aria-pressed", on);
+
+        function open(u, from3D = false) {
+          leaveWindow();
+          state.sel = u;
+          state.screen = "detail";
+          if (u.lv > state.maxFloor) setFloor(u.lv);
+          paint();
+          renderPanel();
+          $("panel").scrollTop = 0;
+          if (renderer && state.mode === "building") {
+            const dir = u.side === "s" ? -1 : 1;
+            fly(u.center.clone().add(new THREE.Vector3(16, 3, dir * 38)), u.center);
+          }
+          if (!from3D) $("panel").querySelector("h2")?.focus();
         }
 
         function loop(t) {
@@ -972,106 +1580,235 @@
             controls.target.lerpVectors(tween.q0, tween.q1, e);
             if (k === 1) tween = null;
           }
-          controls.update();
+          if (controls.enabled) controls.update();
+          else camera.lookAt(controls.target);
           renderer.render(scene, camera);
-          if (state.sel && state.sel.mesh.parent.visible) {
-            const v = state.sel.mesh.position.clone();
+          const c = $("scene"),
+            cw = c.clientWidth,
+            ch = c.clientHeight,
+            v = new THREE.Vector3();
+          const sel = state.sel;
+          if (sel && !inWindow && state.mode === "building" && sel.mesh.parent.visible) {
+            v.copy(sel.center);
             v.y += FH / 2;
             v.project(camera);
-            const c = $("scene");
             tag.hidden = v.z > 1;
-            tag.style.left = ((v.x + 1) / 2) * c.clientWidth + "px";
-            tag.style.top = ((1 - v.y) / 2) * c.clientHeight + "px";
-            tag.textContent = state.sel.num;
+            tag.style.left = ((v.x + 1) / 2) * cw + "px";
+            tag.style.top = ((1 - v.y) / 2) * ch + "px";
+            tag.textContent = `Home ${sel.num}`;
           } else tag.hidden = true;
-        }
-
-        // ---------- events ----------
-        $("chips").addEventListener("click", (e) => {
-          const b = e.target.closest("[data-type]");
-          if (!b) return;
-          state.type = b.dataset.type;
-          document.querySelectorAll("[data-type]").forEach((x) => x.setAttribute("aria-pressed", x === b));
-          paint();
-          renderList();
-        });
-        $("availBtn").addEventListener("click", (e) => {
-          state.availOnly = !state.availOnly;
-          e.currentTarget.setAttribute("aria-pressed", state.availOnly);
-          paint();
-          renderList();
-        });
-        $("listBtn").addEventListener("click", () => showList($("list").hidden));
-        $("floor").addEventListener("input", (e) => {
-          state.maxFloor = +e.target.value;
-          syncFloor();
-          if (state.view === "plan") setView("plan");
-        });
-        $("sun").addEventListener("input", (e) => {
-          state.hour = +e.target.value;
-          setSun();
-        });
-        document
-          .querySelectorAll("[data-view]")
-          .forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
-        $("close").addEventListener("click", () => select(null));
-        $("reopen").addEventListener("click", () => {
-          renderSheet();
-        });
-        $("rows").addEventListener("click", (e) => {
-          const b = e.target.closest("[data-open]");
-          if (!b) return;
-          const u = units.find((x) => x.num === b.dataset.open);
-          showList(false);
-          state.maxFloor = Math.max(state.maxFloor, u.lv);
-          $("floor").value = state.maxFloor;
-          syncFloor();
-          select(u);
-        });
-        $("sheetBody").addEventListener("click", (e) => {
-          const t = e.target.closest("[data-term]");
-          if (t) {
-            state.term = +t.dataset.term;
-            renderSheet();
-          }
-          if (e.target.id === "winBtn") {
-            setView("window");
-            if (narrow()) {
-              $("sheet").hidden = true;
-              const r = $("reopen");
-              r.hidden = false;
-              r.textContent = `Home ${state.sel.num} details`;
+          for (const [u, l] of labels) {
+            const show = state.mode === "plan" && u.lv === state.maxFloor && !inWindow;
+            l.hidden = !show;
+            if (show) {
+              v.copy(u.center);
+              v.y += FH / 2;
+              v.project(camera);
+              l.style.left = ((v.x + 1) / 2) * cw + "px";
+              l.style.top = ((1 - v.y) / 2) * ch + "px";
+              l.style.outline = u === sel ? "2px solid var(--accent)" : "";
             }
           }
-          if (e.target.id === "tour")
-            $("note").textContent =
-              "Tour booking isn't connected in this prototype. In the product, this opens real slots from the property's calendar.";
-        });
-        $("sheetBody").addEventListener("change", (e) => {
-          if (e.target.id === "adults") {
-            state.adults = +e.target.value;
-            renderSheet();
+        }
+
+        // ---------- Events ----------
+        $("panel").addEventListener("click", (e) => {
+          const g = (s) => e.target.closest(s);
+          let b;
+          if ((b = g("[data-save]"))) {
+            e.stopPropagation();
+            const n = b.dataset.save;
+            saved.has(n) ? saved.delete(n) : saved.add(n);
+            persist();
+            renderPanel();
+            return;
+          }
+          if ((b = g("[data-type]"))) {
+            state.type = b.dataset.type;
+            paint();
+            renderPanel();
+            return;
+          }
+          if (g("#fAvail")) {
+            state.availOnly = !state.availOnly;
+            paint();
+            renderPanel();
+            return;
+          }
+          if (g("#fSaved")) {
+            state.savedOnly = !state.savedOnly;
+            paint();
+            renderPanel();
+            return;
+          }
+          if ((b = g("[data-open]"))) {
+            open(units.find((u) => u.num === b.dataset.open));
+            return;
+          }
+          if (g("#back") || g("#toList")) {
+            leaveWindow();
+            state.screen = "list";
+            state.sel = null;
+            paint();
+            renderPanel();
+            setMode(state.mode);
+            return;
+          }
+          if (g("#toDetail")) {
+            state.screen = "detail";
+            renderPanel();
+            return;
+          }
+          if ((b = g("[data-term]"))) {
+            state.term = +b.dataset.term;
+            renderPanel();
+            return;
+          }
+          if (g("#winBtn")) {
+            enterWindow();
+            return;
+          }
+          if (g("#tourBtn")) {
+            state.screen = "tour";
+            state.tour = { kind: "Self-guided tour" };
+            renderPanel();
+            $("panel").scrollTop = 0;
+            return;
+          }
+          if ((b = g("[data-kind]"))) {
+            saveForm();
+            state.tour.kind = b.dataset.kind;
+            renderPanel();
+            return;
+          }
+          if ((b = g("[data-day]"))) {
+            saveForm();
+            state.tour.day = b.dataset.day;
+            state.tour.dayText = b.dataset.text;
+            renderPanel();
+            return;
+          }
+          if ((b = g("[data-slot]"))) {
+            saveForm();
+            state.tour.slot = b.dataset.slot;
+            renderPanel();
+            return;
           }
         });
+        $("panel").addEventListener("keydown", (e) => {
+          if ((e.key === "Enter" || e.key === " ") && e.target.matches(".card")) {
+            e.preventDefault();
+            e.target.click();
+          }
+        });
+        $("panel").addEventListener("change", (e) => {
+          if (e.target.id === "adults") {
+            state.adults = +e.target.value;
+            renderPanel();
+          }
+        });
+        function saveForm() {
+          const v = (id) => $(id)?.value?.trim() ?? "";
+          if (!$("tName")) return;
+          Object.assign(state.tour, {
+            name: v("tName"),
+            phone: v("tPhone"),
+            email: v("tEmail"),
+            movein: v("tMove"),
+            pets: v("tPets"),
+            income: v("tIncome"),
+          });
+        }
+        $("panel").addEventListener("submit", (e) => {
+          e.preventDefault();
+          saveForm();
+          const t = state.tour;
+          const err = !t.day
+            ? "Pick a day for the tour."
+            : !t.slot
+              ? "Pick a time for the tour."
+              : !t.name
+                ? "Enter your full name."
+                : !/\d{7,}/.test(t.phone.replace(/\D/g, ""))
+                  ? "Enter a mobile number we can text."
+                  : "";
+          if (err) {
+            $("tErr").textContent = err;
+            return;
+          }
+          t.done = true;
+          renderPanel();
+          $("panel").scrollTop = 0;
+        });
+        $("stage").addEventListener("click", (e) => {
+          if (e.target.closest("#leaveWin")) {
+            leaveWindow();
+            setMode("building");
+          }
+        });
+        $("floors").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-floor]");
+          if (b) {
+            leaveWindow();
+            setFloor(+b.dataset.floor);
+          }
+        });
+        $("rotL").onclick = () => {
+          leaveWindow();
+          orbitBy(-Math.PI / 4);
+        };
+        $("rotR").onclick = () => {
+          leaveWindow();
+          orbitBy(Math.PI / 4);
+        };
+        $("zin").onclick = () => {
+          leaveWindow();
+          zoomBy(0.65);
+        };
+        $("zout").onclick = () => {
+          leaveWindow();
+          zoomBy(1.5);
+        };
+        $("vBuilding").onclick = () => setMode("building");
+        $("vPlan").onclick = () => setMode("plan");
+        $("night").onclick = (e) => {
+          state.night = !state.night;
+          e.currentTarget.setAttribute("aria-pressed", state.night);
+          setSun();
+        };
+        $("ctx").onclick = (e) => {
+          state.ctx = !state.ctx;
+          e.currentTarget.setAttribute("aria-pressed", state.ctx);
+          paint();
+        };
+        $("sun").addEventListener("input", (e) => {
+          state.hour = +e.target.value;
+          if (state.night) {
+            state.night = false;
+            $("night").setAttribute("aria-pressed", false);
+          }
+          setSun();
+        });
         addEventListener("keydown", (e) => {
-          if (e.key === "Escape") select(null);
+          if (e.key === "Escape") {
+            if (inWindow) {
+              leaveWindow();
+              setMode("building");
+            } else if (state.screen !== "list") $("panel").querySelector("#back,#toDetail")?.click();
+          }
         });
 
-        renderList();
+        renderFloors();
+        renderPanel();
         if (window.THREE && THREE.OrbitControls && init3D()) {
           paint();
-          syncFloor();
           setSun();
           requestAnimationFrame(loop);
         } else {
-          $("loading")?.remove();
-          $("fallback").style.display = "block";
-          showList(true);
+          $("stage").innerHTML =
+            `<p class="note" style="padding:24px">3D isn't available on this device. Every home is listed here.</p>`;
         }
-        new MutationObserver(paint).observe(document.documentElement, {
-          attributes: true,
-          attributeFilter: ["data-theme"],
-        });
+        $("loading")?.remove();
       }
     </script>
   </body>

@@ -37,7 +37,9 @@ _Last updated: M0 (Foundation)._
 ## Reference prototype
 
 `reference/building-explorer.html` (also published privately as "Harbor Row explorer"). It is the
-interaction spec for M1.
+interaction spec for M1. v2 (D-017) adds the homes list with floor-plan cards, vivid type colours,
+floor-plan mode, the inside-the-home window view and a sample tour request with pre-qualification
+questions. The tour request sends nothing yet (D-018).
 
 ## Next
 

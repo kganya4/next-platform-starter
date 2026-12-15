@@ -1,0 +1,96 @@
+# Architecture decisions
+
+Each entry: the decision, options considered, and why. Newest last. Change a decision by adding a new
+entry that supersedes the old one.
+
+## D-001 Monorepo: pnpm workspaces + Turborepo (M0)
+
+**Options:** pnpm + Turborepo, Nx, npm workspaces. **Chosen:** pnpm + Turborepo, as the brief specifies.
+Fast installs, strict dependency isolation, task caching. Workspace packages ship TypeScript source;
+Next.js transpiles them (`transpilePackages`), so there is no package build step to keep in sync.
+
+## D-002 ORM and migrations: Drizzle (M0)
+
+**Options:** Prisma, Drizzle. **Chosen:** Drizzle ORM + drizzle-kit.
+
+- No query-engine binary to download (Prisma's engine download is blocked in some build sandboxes and
+  adds serverless cold-start weight).
+- SQL-first: row-level security, PostGIS and roles live in plain SQL migrations next to generated ones.
+- Typed queries that map 1:1 to SQL, which matters for RLS reasoning and for analytics queries (M6).
+  CI fails if `schema.ts` changes without a generated migration.
+
+## D-003 Database: Postgres 16 + PostGIS (M0)
+
+Property location is `geometry(Point, 4326)` with a GiST index (nearby search, context buildings in M7).
+Floor-plan geometry is stored in building-local metres as JSON rings: it is edited, rendered and
+diffed as documents, not queried spatially. Money is integer cents; date-only values are `date`.
+
+## D-004 Authentication: Auth.js v5 (M0)
+
+**Options:** Clerk, Auth.js. **Chosen:** Auth.js v5 with JWT sessions; organizations and roles modelled in
+our own tables.
+
+- No per-user vendor cost or lock-in; identity data stays in our database (SOC 2 scope is simpler).
+- Clerk would give hosted orgs and SAML sooner. If enterprise SSO demand outpaces D-006, revisit.
+- Risk: v5 is still beta. The exact version is pinned and all auth code is in `apps/web/src/auth.ts`.
+  Passwords: bcrypt cost 12, constant-time path for unknown emails. Sign-in and sign-up are rate limited
+  (in-memory now; moves to Redis when the worker stack lands, STATUS.md).
+
+## D-005 Tenant isolation: Postgres row-level security with a per-transaction role (M0)
+
+**Options:** application-level `where org_id = ?` only; RLS with a dedicated login role; RLS with
+`SET LOCAL ROLE`. **Chosen:** RLS + `SET LOCAL ROLE twinlease_tenant` inside `withTenant(db, orgId, fn)`.
+
+- Every table with `org_id` (except `memberships`) has RLS enabled and a `tenant_isolation` policy on
+  `app.org_id`. A test fails if a new tenant table lacks it.
+- The tenant role cannot read `users`, `organizations` or `memberships`, and can only INSERT/SELECT
+  `audit_logs` (append-only).
+- RLS is ENABLEd, not FORCEd: the owner connection (migrations, seed, auth, workers) bypasses it by
+  design. Request handlers must use `withTenant` for tenant data; review checks this.
+- Works on any Postgres host with one connection string; no second login role to provision.
+
+## D-006 Enterprise SSO: generic OIDC now, SAML through a broker later (M0)
+
+OIDC covers Okta, Entra ID and Google Workspace. SAML-only customers will connect through an
+open-source SAML-to-OIDC broker (e.g. BoxyHQ SAML Jackson, self-hosted) in M5/M8, so the app keeps one
+SSO code path. SSO users are linked by verified email and must be invited to an organization.
+
+## D-007 Hosting for web: pending (M0)
+
+The brief defaults to Vercel. This repository was created from Netlify's Next.js starter, so a
+`netlify.toml` for the monorepo is included. Both need a managed Postgres with PostGIS (e.g. Neon,
+Supabase, AWS RDS). **Waiting on the user** (brief section 10: hosting account). The app is
+host-agnostic: it needs `DATABASE_URL`, `AUTH_SECRET`, `AUTH_URL` and runs migrations at build.
+
+## D-008 Roles: strictly ordered owner > admin > manager > agent > viewer (M0)
+
+Permissions map to a minimum role (`packages/schema/src/roles.ts`). A linear order is enough for the
+brief's roles; property-scoped grants (an agent for one property only) come with M5 if needed.
+
+## D-009 Personal data (M0)
+
+Encryption at rest is provided by the managed Postgres volume encryption (required of whichever host
+D-007 picks). Field-level envelope encryption for lead contact fields is added in M3, when leads are
+first captured. `leads.retain_until` supports retention; the purge job lands in M8. Integration
+credentials are never stored in the database, only a reference to a secret (`credentials_ref`).
+ID images and smart-lock codes are never stored: only provider reference ids.
+
+## D-010 Design system: Tailwind v4 + generated CSS variables (M0)
+
+Tokens live in `packages/ui/src/tokens.ts`; `tokens.css` is generated and a test fails on drift. Tests
+enforce WCAG AA contrast for every text pair and 3:1 for unit-type fills in both themes. Tailwind's
+spacing base is set to 8px so the utility scale is the 8-pt scale. One family: Inter.
+
+## D-011 Starter template removed (M0)
+
+The Netlify demo pages (blobs, edge, quotes) were removed; nothing in them applies to Twinlease.
+
+## D-012 Sample data without the reference prototype (M0)
+
+`reference/building-explorer.html` was not in the repository. Harbor Row (6 floors, 40 homes, 5 unit
+types, fees, a concession) is invented, generated deterministically, and flagged `is_sample` so every
+screen shows "Sample data". Revisit when the prototype is provided.
+
+## D-013 Toolchain versions (M0)
+
+TypeScript 6.0 (typescript-eslint does not support 7 yet). ESLint 9 flat config. Node 22.

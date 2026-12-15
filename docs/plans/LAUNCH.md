@@ -17,26 +17,26 @@ One product, two sides, one login, like a Zillow listing plus Zillow Rental Mana
 
 ## Zero-cost stack (D-020)
 
-| Need | Free choice | Paid upgrade later |
-| --- | --- | --- |
-| Web hosting | Netlify (founder's account), `*.netlify.app` address | own domain (~$16/yr) |
-| Database | Neon free tier (Postgres + PostGIS) | Neon paid |
-| Email follow-up | Resend free tier, or Gmail SMTP from a free Gmail account | Resend paid |
-| Texting | "Text" button opens the agent's own phone with the message filled in | Twilio automation |
-| Calendar | built-in availability + .ics invite; Google Calendar connect (free Google project) | Calendly |
-| Walkthrough | Matterport embed by link (Matterport's free plan allows one space) | Matterport paid |
-| Photoreal stills | Blender (free), rendered by us | — |
+| Need             | Free choice                                                                        | Paid upgrade later   |
+| ---------------- | ---------------------------------------------------------------------------------- | -------------------- |
+| Web hosting      | Netlify (founder's account), `*.netlify.app` address                               | own domain (~$16/yr) |
+| Database         | Neon free tier (Postgres + PostGIS)                                                | Neon paid            |
+| Email follow-up  | Resend free tier, or Gmail SMTP from a free Gmail account                          | Resend paid          |
+| Texting          | "Text" button opens the agent's own phone with the message filled in               | Twilio automation    |
+| Calendar         | built-in availability + .ics invite; Google Calendar connect (free Google project) | Calendly             |
+| Walkthrough      | Matterport embed by link (Matterport's free plan allows one space)                 | Matterport paid      |
+| Photoreal stills | Blender (free), rendered by us                                                     | —                    |
 
 ## Schedule
 
-| Day | Work |
-| --- | --- |
-| Tue | Plan. CRM data model (lead stages, notes, activities, pre-qualification answers, consent). Tour availability and booking logic with tests. |
-| Wed | Shopper page `/p/<slug>` with booking form → lead + tour. Console leads inbox, lead detail, pipeline, tours list. |
+| Day | Work                                                                                                                                                                             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tue | Plan. CRM data model (lead stages, notes, activities, pre-qualification answers, consent). Tour availability and booking logic with tests.                                       |
+| Wed | Shopper page `/p/<slug>` with booking form → lead + tour. Console leads inbox, lead detail, pipeline, tours list.                                                                |
 | Thu | 3D engine in the app (from the prototype): physically based sky, accurate sun and soft shadows, better materials, water, glass. Industry-style floor plans with room dimensions. |
-| Fri | Follow-ups: confirmation and reminder emails, .ics invites, text templates, after-tour nudge. Pre-qualification fit flags. Matterport field. Blender stills for the pitch. |
-| Sat | Go live on Netlify + Neon, end-to-end test on phones, accessibility audit, demo property polish, one-page pitch. |
-| Sun | Buffer and fixes. Launch. |
+| Fri | Follow-ups: confirmation and reminder emails, .ics invites, text templates, after-tour nudge. Pre-qualification fit flags. Matterport field. Blender stills for the pitch.       |
+| Sat | Go live on Netlify + Neon, end-to-end test on phones, accessibility audit, demo property polish, one-page pitch.                                                                 |
+| Sun | Buffer and fixes. Launch.                                                                                                                                                        |
 
 ## Needs from the founder
 

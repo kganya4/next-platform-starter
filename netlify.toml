@@ -1,8 +1,9 @@
 # Staging/production deploy of apps/web on Netlify (DECISIONS.md D-007: hosting not yet confirmed).
-# Required site environment variables: DATABASE_URL, AUTH_SECRET, AUTH_URL, APP_ENV, SEED_DEMO_PASSWORD (staging only).
+# Required site environment variables: DATABASE_URL, AUTH_SECRET, AUTH_URL, APP_ENV, SEED_DEMO_PASSWORD.
+# The Harbor Row sample organization is created on the first deploy only (seed --if-missing).
 [build]
   base = "/"
-  command = "pnpm db:migrate && pnpm turbo run build --filter=@twinlease/web"
+  command = "pnpm db:migrate && pnpm db:seed -- --if-missing && pnpm turbo run build --filter=@twinlease/web"
   publish = "apps/web/.next"
 
 [build.environment]

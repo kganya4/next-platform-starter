@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@twinlease/ui/tokens.css";
+@import "@twinlease/ui/theme.css";
+
+@source "../../../../packages/ui/src";
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}

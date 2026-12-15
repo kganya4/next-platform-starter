@@ -170,3 +170,14 @@ describe("Harbor Row plan", () => {
     }
   });
 });
+
+describe("normalizeUrl", () => {
+  it("drops channel_binding and keeps sslmode", async () => {
+    const { normalizeUrl } = await import("./client");
+    expect(
+      normalizeUrl(
+        "postgresql://u:p@ep-x-pooler.us-east-1.aws.neon.tech/db?sslmode=require&channel_binding=require",
+      ),
+    ).toBe("postgresql://u:p@ep-x-pooler.us-east-1.aws.neon.tech/db?sslmode=require");
+  });
+});

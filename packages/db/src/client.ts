@@ -14,11 +14,31 @@ export function databaseUrl(): string {
   if (!url) {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env and run `pnpm bootstrap`.");
   }
-  return url;
+  return normalizeUrl(url);
+}
+
+/**
+ * Hosted Postgres (Neon) hands out URLs with `channel_binding=require`, which postgres.js does not
+ * understand and would forward to the server as an unknown setting. TLS stays required via sslmode.
+ */
+export function normalizeUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    u.searchParams.delete("channel_binding");
+    return u.toString();
+  } catch {
+    return url;
+  }
 }
 
 export function createDb(url = databaseUrl(), options: { max?: number } = {}) {
-  const client = postgres(url, { max: options.max ?? 10, onnotice: () => {} });
+  // Transaction-mode poolers (Neon "-pooler" hosts) cannot keep prepared statements between queries.
+  const pooled = /-pooler\./.test(url);
+  const client = postgres(normalizeUrl(url), {
+    max: options.max ?? 10,
+    onnotice: () => {},
+    prepare: !pooled,
+  });
   const db = drizzle(client, { schema, casing: "snake_case" });
   return { db, client, close: () => client.end({ timeout: 5 }) };
 }

@@ -199,8 +199,13 @@ export default async function LeadPage({ params }: { params: Promise<{ leadId: s
                     <span className="font-semibold">{ACTIVITY_LABEL[a.kind]}</span>
                     <span className="text-muted">
                       {" "}
-                      · {a.actorId ? (names.get(a.actorId) ?? "Team") : "Shopper"} ·{" "}
-                      {formatRelative(a.createdAt)}
+                      ·{" "}
+                      {a.actorId
+                        ? (names.get(a.actorId) ?? "Team")
+                        : a.kind === "created" || a.kind === "tour_booked"
+                          ? "Shopper"
+                          : "Team"}{" "}
+                      · {formatRelative(a.createdAt)}
                     </span>
                   </p>
                   {a.body ? <p className="mt-0.5 whitespace-pre-wrap">{a.body}</p> : null}

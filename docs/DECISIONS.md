@@ -161,3 +161,13 @@ Founder wants to spend nothing until there are customers. Free choices: Netlify 
 `sms:` links (no Twilio bill), email through `mailto:` now and a free email tier later, built-in
 tour hours instead of Calendly, and Blender (free) for photoreal stills. Domains wait until a
 customer is close. See `docs/plans/LAUNCH.md`.
+
+## D-021 Brand structure under Pankop Holdings
+
+The founder owns Pankop Holdings LLC and plans property management, construction and realty arms.
+Twinlease keeps its own product name and is presented as "a Pankop Holdings company". It is sold to
+other owners and property managers, who would hesitate to buy from a brand that carries a
+competitor's name, and a separate brand can later be spun out or sold on its own. Pankop's own
+property management becomes Twinlease's first customer. Accounts use the existing Pankop Holdings
+Gmail (plus-addressing for sign-ups) instead of new Google accounts. Legal form (a DBA now, a
+subsidiary LLC later) is for the founder to confirm with an accountant or lawyer.

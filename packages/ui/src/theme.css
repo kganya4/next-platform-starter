@@ -1,0 +1,52 @@
+/*
+ * Tailwind v4 theme bridge. Import after `tailwindcss` and tokens.css:
+ *   @import "tailwindcss"; @import "@twinlease/ui/tokens.css"; @import "@twinlease/ui/theme.css";
+ * Spacing base is 8px, so `p-1` = 8px, `p-2` = 16px, `p-0.5` = 4px (the 8-pt scale).
+ */
+@theme inline {
+  --spacing: 0.5rem;
+  --font-sans: var(--tl-font-sans, "Inter"), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--tl-color-bg);
+  --color-surface: var(--tl-color-surface);
+  --color-surface-raised: var(--tl-color-surface-raised);
+  --color-border: var(--tl-color-border);
+  --color-text: var(--tl-color-text);
+  --color-muted: var(--tl-color-text-muted);
+  --color-accent: var(--tl-color-accent);
+  --color-on-accent: var(--tl-color-accent-text);
+  --color-focus: var(--tl-color-focus);
+  --color-success: var(--tl-color-success);
+  --color-warning: var(--tl-color-warning);
+  --color-danger: var(--tl-color-danger);
+  --color-sample: var(--tl-color-sample);
+  --color-on-sample: var(--tl-color-sample-text);
+
+  --color-unit-studio: var(--tl-unit-studio);
+  --color-unit-one-bed: var(--tl-unit-one-bed);
+  --color-unit-one-bed-den: var(--tl-unit-one-bed-den);
+  --color-unit-two-bed: var(--tl-unit-two-bed);
+  --color-unit-three-bed: var(--tl-unit-three-bed);
+
+  --radius-sm: var(--tl-radius-sm);
+  --radius-md: var(--tl-radius-md);
+  --radius-lg: var(--tl-radius-lg);
+  --radius-xl: var(--tl-radius-xl);
+
+  --text-xs: var(--tl-text-xs);
+  --text-xs--line-height: var(--tl-leading-xs);
+  --text-sm: var(--tl-text-sm);
+  --text-sm--line-height: var(--tl-leading-sm);
+  --text-base: var(--tl-text-md);
+  --text-base--line-height: var(--tl-leading-md);
+  --text-lg: var(--tl-text-lg);
+  --text-lg--line-height: var(--tl-leading-lg);
+  --text-xl: var(--tl-text-xl);
+  --text-xl--line-height: var(--tl-leading-xl);
+  --text-2xl: var(--tl-text-2xl);
+  --text-2xl--line-height: var(--tl-leading-2xl);
+  --text-3xl: var(--tl-text-3xl);
+  --text-3xl--line-height: var(--tl-leading-3xl);
+
+  --ease-standard: var(--tl-easing);
+}

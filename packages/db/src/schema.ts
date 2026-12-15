@@ -33,6 +33,8 @@ import {
   FEE_CADENCES,
   FEE_KINDS,
   INTEGRATION_KINDS,
+  LEAD_ACTIVITY_KINDS,
+  LEAD_STAGES,
   MEDIA_KINDS,
   ROLES,
   SPACE_TYPES,
@@ -42,6 +44,7 @@ import {
   TWIN_VERSION_STATUSES,
   UNIT_STATUSES,
   type ConcessionRule,
+  type LeasingCriteria,
 } from "@twinlease/schema";
 
 export const roleEnum = pgEnum("role", ROLES);
@@ -58,6 +61,8 @@ export const tourStatusEnum = pgEnum("tour_status", TOUR_STATUSES);
 export const integrationKindEnum = pgEnum("integration_kind", INTEGRATION_KINDS);
 export const syncStateEnum = pgEnum("sync_state", SYNC_STATES);
 export const dataSourceEnum = pgEnum("data_source", DATA_SOURCES);
+export const leadStageEnum = pgEnum("lead_stage", LEAD_STAGES);
+export const leadActivityKindEnum = pgEnum("lead_activity_kind", LEAD_ACTIVITY_KINDS);
 
 const pk = () => uuid("id").primaryKey().defaultRandom();
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -145,6 +150,10 @@ export const properties = pgTable(
     location: geometry("location", { type: "point", mode: "xy", srid: 4326 }).notNull(),
     timezone: text("timezone").notNull(),
     jurisdiction: text("jurisdiction").notNull(),
+    /** Published leasing criteria used for pre-qualification (see @twinlease/schema leasing.ts). */
+    leasingCriteria: jsonb("leasing_criteria").$type<LeasingCriteria>(),
+    /** Optional walkthrough link (Matterport or similar) shown on the shopper page. */
+    walkthroughUrl: text("walkthrough_url"),
     dataSource: dataSourceEnum("data_source").notNull(),
     publishedAt: timestamp("published_at", { withTimezone: true }),
     createdAt: createdAt(),
@@ -357,11 +366,63 @@ export const leads = pgTable(
     email: text("email"),
     phone: text("phone"),
     source: text("source").notNull().default("web"),
+    stage: leadStageEnum("stage").notNull().default("new"),
+    /** The home the shopper asked about, if any. */
+    unitId: uuid("unit_id").references(() => units.id, { onDelete: "set null" }),
+    moveInOn: date("move_in_on"),
+    leaseTermMonths: integer("lease_term_months"),
+    adults: integer("adults"),
+    pets: text("pets"),
+    /** Optional, self-reported, all lawful sources counted. Cents per month. */
+    monthlyIncomeCents: integer("monthly_income_cents"),
+    /** Fit against the property's published criteria; informs, never rejects. */
+    fit: jsonb("fit").$type<{ flags: string[] }>(),
+    textConsentAt: timestamp("text_consent_at", { withTimezone: true }),
+    assignedTo: uuid("assigned_to").references(() => users.id, { onDelete: "set null" }),
+    lastActivityAt: timestamp("last_activity_at", { withTimezone: true }).notNull().defaultNow(),
     /** Retention: rows are purged after this time unless converted (M8 job). */
     retainUntil: timestamp("retain_until", { withTimezone: true }),
     createdAt: createdAt(),
   },
-  (t) => [index("leads_property_idx").on(t.propertyId)],
+  (t) => [
+    index("leads_property_idx").on(t.propertyId),
+    index("leads_stage_activity_idx").on(t.stage, t.lastActivityAt),
+  ],
+);
+
+export const leadActivities = pgTable(
+  "lead_activities",
+  {
+    id: pk(),
+    orgId: orgId(),
+    leadId: uuid("lead_id")
+      .notNull()
+      .references(() => leads.id, { onDelete: "cascade" }),
+    kind: leadActivityKindEnum("kind").notNull(),
+    body: text("body"),
+    actorId: uuid("actor_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("lead_activities_lead_idx").on(t.leadId, t.createdAt)],
+);
+
+/** Weekly tour hours. Bookable times are generated from these rules minus booked tours. */
+export const tourAvailability = pgTable(
+  "tour_availability",
+  {
+    id: pk(),
+    orgId: orgId(),
+    propertyId: uuid("property_id")
+      .notNull()
+      .references(() => properties.id, { onDelete: "cascade" }),
+    /** 0 = Sunday … 6 = Saturday, in the property's time zone. */
+    weekday: integer("weekday").notNull(),
+    startMinute: integer("start_minute").notNull(),
+    endMinute: integer("end_minute").notNull(),
+    slotMinutes: integer("slot_minutes").notNull().default(30),
+    capacity: integer("capacity").notNull().default(1),
+  },
+  (t) => [index("tour_availability_property_idx").on(t.propertyId)],
 );
 
 export const tourSlots = pgTable(
@@ -390,6 +451,8 @@ export const tours = pgTable("tours", {
   unitId: uuid("unit_id").references(() => units.id, { onDelete: "set null" }),
   type: tourTypeEnum("type").notNull(),
   status: tourStatusEnum("status").notNull().default("requested"),
+  startsAt: timestamp("starts_at", { withTimezone: true }),
+  endsAt: timestamp("ends_at", { withTimezone: true }),
   /** Reference at the ID provider. Twinlease never stores ID images. */
   verificationId: text("verification_id"),
   /** Reference at the lock provider. The code itself is never stored. */

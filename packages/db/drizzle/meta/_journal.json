@@ -22,6 +22,27 @@
       "when": 1797312355212,
       "tag": "0002_row_level_security",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797355743298,
+      "tag": "0003_powerful_mandroid",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797355744052,
+      "tag": "0004_crm_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797355811930,
+      "tag": "0005_strange_nova",
+      "breakpoints": true
     }
   ]
 }

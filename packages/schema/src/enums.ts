@@ -53,3 +53,27 @@ export const INTEGRATION_KINDS = [
 export const SYNC_STATES = ["never", "ok", "degraded", "failing", "disabled"] as const;
 export const DATA_SOURCES = ["sample", "csv", "pms", "manual"] as const;
 export type DataSource = (typeof DATA_SOURCES)[number];
+
+/** Leasing pipeline. A lead moves left to right; `lost` can be reached from any stage. */
+export const LEAD_STAGES = [
+  "new",
+  "contacted",
+  "tour_scheduled",
+  "toured",
+  "applied",
+  "leased",
+  "lost",
+] as const;
+export type LeadStage = (typeof LEAD_STAGES)[number];
+
+export const LEAD_ACTIVITY_KINDS = [
+  "created",
+  "note",
+  "stage_changed",
+  "tour_booked",
+  "tour_updated",
+  "email_sent",
+  "text_sent",
+  "call_logged",
+] as const;
+export type LeadActivityKind = (typeof LEAD_ACTIVITY_KINDS)[number];

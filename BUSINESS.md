@@ -36,3 +36,9 @@ Low startup cost, real demand, and a clear angle against competitors. The risk i
 - See OPERATIONS.md for the full start-to-finish system.
 - Set up a payment link (Stripe or Square).
 - Deploy on Netlify. The order form uses Netlify Forms, and submissions show up in the Netlify dashboard.
+
+## Niche: Oklahoma's 580 area code (checked Dec 16, 2026)
+The 580 area code covers Lawton, Enid, Ardmore, Ponca City, Duncan, Altus, Elk City, Woodward, Clinton, Weatherford and Guymon.
+- A Zillow search of single-family listings in Altus, Elk City, Woodward and Duncan found 353 homes. **None of the first 100 had a 3D or virtual tour.** Video and staging are basically unused there.
+- Across the 11 towns above, **10 listings say "vacant" in the description**. Empty rooms are exactly what virtual staging is for.
+- `leads/oklahoma-580-leads.csv` has 110 listings to start with. Vacant homes are at the top. Open each Zillow link, check the photos, and copy down the agent's name and phone from the listing.

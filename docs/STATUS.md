@@ -47,10 +47,17 @@ _Last updated: M0 (Foundation)._
 
 ## Reference prototype
 
-- `reference/property-viewer.html` (current, D-023): "The Linden", a sample fourplex of townhomes in
-  Oklahoma City. Property view with a label per home, then Floor plan (Ground/Upper), 3D cutaway,
-  Rooms and a Walk mode that climbs the stairs. Sun placed for Oklahoma City by date and time.
-  Soft contact shadows on desktop. Checked on desktop and phone sizes with no page errors.
+- `reference/property-viewer.html` (current, D-023, D-024): "The Linden", a sample fourplex of
+  townhomes in Oklahoma City.
+  - Property view with a label per home. Choosing a home opens a card: Walk in, 3D or Plan.
+  - Floor plan (Ground/Upper) and a 3D cutaway.
+  - Walk through: room buttons and tap-to-walk use pathfinding, including the stairs. There are
+    forward and turn buttons and a mini map.
+  - Driveway to the rear parking. Sun placed for Oklahoma City by date and time.
+  - Shaders are compiled at load, so switching views does not stall.
+  - Checked at desktop, small-window and phone sizes with no page errors.
+- `reference/render/`: photo-quality stills from the same model (Blender Cycles and Open Image
+  Denoise, both free).
 - `reference/unit-viewer.html` and `reference/building-explorer.html`: earlier prototypes, kept for
   comparison.
 

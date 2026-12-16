@@ -368,29 +368,139 @@
         text-align: center;
         font-weight: 550;
       }
-      .joy {
+      .enter {
         position: absolute;
-        left: 18px;
-        bottom: 18px;
-        width: 116px;
-        height: 116px;
-        border-radius: 99px;
-        background: rgb(255 255 255 / 0.25);
-        border: 1.5px solid rgb(255 255 255 / 0.75);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-        touch-action: none;
+        left: 12px;
+        bottom: 12px;
+        width: min(300px, calc(100% - 24px));
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 28px rgb(0 0 0 / 0.2);
+        padding: 12px 14px 14px;
       }
-      .joy i {
+      .enter b {
+        display: block;
+        font-size: 15px;
+      }
+      .enter .m {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 2px 0 10px;
+      }
+      .enter .row {
+        display: flex;
+        gap: 6px;
+      }
+      .enter .row .btn {
+        flex: 1;
+        padding: 9px 8px;
+        min-height: 40px;
+      }
+      .enter .x {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        background: none;
+        font-size: 18px;
+        color: var(--muted);
+        cursor: pointer;
+        border-radius: 99px;
+      }
+      .chips {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        max-height: calc(100% - 64px);
+        overflow-y: auto;
+        scrollbar-width: none;
+      }
+      .chips .fl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+        margin-top: 4px;
+      }
+      .chip {
+        border: 0;
+        border-radius: 99px;
+        padding: 8px 13px;
+        min-height: 34px;
+        background: rgb(255 255 255 / 0.94);
+        color: var(--text);
+        font: 600 13px/1 inherit;
+        box-shadow: 0 1px 5px rgb(0 0 0 / 0.22);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .chip[aria-current="true"] {
+        background: var(--accent);
+        color: #fff;
+      }
+      .move {
         position: absolute;
         left: 50%;
-        top: 50%;
+        bottom: 14px;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .move button {
         width: 46px;
         height: 46px;
-        margin: -23px 0 0 -23px;
         border-radius: 99px;
-        background: rgb(255 255 255 / 0.95);
-        box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+        border: 1.5px solid rgb(255 255 255 / 0.85);
+        background: rgb(25 24 22 / 0.5);
+        color: #fff;
+        font-size: 20px;
+        cursor: pointer;
+        touch-action: none;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      .move #fwd {
+        width: 64px;
+        height: 64px;
+        font-size: 26px;
+        background: rgb(255 255 255 / 0.96);
+        color: var(--text);
+        box-shadow: 0 2px 12px rgb(0 0 0 / 0.3);
+      }
+      .move #fwd[aria-pressed="true"] {
+        background: var(--accent);
+        color: #fff;
+      }
+      .stage canvas.minimap {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        width: 112px;
+        height: 175px;
+        border-radius: 12px;
+        background: rgb(255 255 255 / 0.92);
+        box-shadow: 0 1px 6px rgb(0 0 0 / 0.22);
+        cursor: pointer;
+      }
+      .fade {
+        position: absolute;
+        inset: 0;
+        background: #f6f3ee;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .stage.walking canvas {
+        cursor: pointer;
       }
       .where {
         position: absolute;
@@ -617,6 +727,36 @@
         ul.feat {
           grid-template-columns: 1fr;
         }
+        .chips {
+          left: 10px;
+          right: 10px;
+          bottom: 86px;
+          flex-direction: row;
+          align-items: center;
+          overflow-x: auto;
+          overflow-y: hidden;
+          max-height: none;
+          padding: 2px;
+        }
+        .chips .fl {
+          display: none;
+        }
+        .chip {
+          padding: 7px 11px;
+          min-height: 32px;
+          font-size: 12px;
+        }
+        .stage canvas.minimap {
+          width: 76px;
+          height: 119px;
+        }
+        .move {
+          bottom: 12px;
+        }
+        .move #fwd {
+          width: 58px;
+          height: 58px;
+        }
       }
     </style>
     <script type="importmap">
@@ -651,8 +791,7 @@
             <button class="tab" data-mode="property" aria-pressed="true">Property</button>
             <button class="tab" data-mode="plan" aria-pressed="false">Floor plan</button>
             <button class="tab" data-mode="dollhouse" aria-pressed="false">3D</button>
-            <button class="tab" data-mode="rooms" aria-pressed="false">Rooms</button>
-            <button class="tab" data-mode="walk" aria-pressed="false">Walk</button>
+            <button class="tab" data-mode="walk" aria-pressed="false">Walk through</button>
           </div>
         </div>
         <div class="stage" id="stage">
@@ -663,7 +802,23 @@
             <button class="tab" data-floor="1" aria-pressed="false">Upper</button>
           </div>
           <div class="where" id="where" hidden></div>
-          <div class="joy" id="joy" hidden aria-hidden="true"><i></i></div>
+          <canvas
+            class="minimap"
+            id="mini"
+            width="224"
+            height="350"
+            hidden
+            role="img"
+            aria-label="Map of this floor. Tap a spot to walk there."
+          ></canvas>
+          <div class="chips" id="chips" hidden role="group" aria-label="Go to a room"></div>
+          <div class="move" id="move" hidden>
+            <button id="turnL" aria-label="Turn left">↺</button>
+            <button id="fwd" aria-label="Walk forward. Hold to keep walking." aria-pressed="false">↑</button>
+            <button id="turnR" aria-label="Turn right">↻</button>
+          </div>
+          <div class="enter" id="enter" hidden></div>
+          <div class="fade" id="fade"></div>
           <div class="loading" id="loading">Loading the property…</div>
         </div>
         <div class="foot">
@@ -693,7 +848,6 @@
             <output id="stepOut" aria-live="polite"></output>
             <button class="pill" id="next" aria-label="Next view">›</button>
           </span>
-          <select class="pill" id="goto" aria-label="Go to room" hidden></select>
           <span class="hint" id="hint"></span>
           <span class="step" id="zoomBox">
             <button class="pill" id="zOut" aria-label="Zoom out">−</button>
@@ -1508,7 +1662,7 @@
       // Unit-local plan point → world. Front (y = 0) faces +Z (south, the street).
       const lx = (x) => UX0 + x,
         lz = (y) => UD / 2 - y;
-      let renderer, scene, camera, controls, composer, gtao, sun, hemi, sky, M;
+      let renderer, scene, camera, controls, composer, gtao, sun, hemi, sky, M, lightRig, cursor;
       let ready = false,
         quality = "high";
       const lamps = [],
@@ -3086,8 +3240,24 @@
         };
         plane(400, 400, M.grass, 0, gy - 0.02, 0, 4);
         plane(400, 1.6, M.concrete, 0, gy + 0.01, 13.8, 1.6); // sidewalk
-        const curb = mesh(new THREE.BoxGeometry(400, 0.15, 0.2), M.concrete, siteGroup);
-        curb.position.set(0, gy - 0.02, 14.7);
+        // driveway on the east side: street → rear parking, with a curb cut
+        const dw0 = xc + L / 2 + 1.5,
+          dw1 = dw0 + 3.4,
+          dzF = 14.8,
+          dzB = -UD / 2 - 13.1;
+        plane(dw1 - dw0, dzF - dzB, M.asphalt, (dw0 + dw1) / 2, gy + 0.006, (dzF + dzB) / 2, 6);
+        for (const [a, b] of [
+          [-200, dw0 - 0.6],
+          [dw1 + 0.6, 200],
+        ]) {
+          const curb = mesh(new THREE.BoxGeometry(b - a, 0.15, 0.2), M.concrete, siteGroup);
+          curb.position.set((a + b) / 2, gy - 0.02, 14.7);
+        }
+        // the edge of the driveway: a low concrete band on each side
+        for (const x of [dw0, dw1]) {
+          const e = mesh(new THREE.BoxGeometry(0.12, 0.05, dzF - dzB - 1.6), M.concrete, siteGroup);
+          e.position.set(x, gy + 0.02, (dzF + dzB) / 2 - 0.8);
+        }
         plane(400, 8, M.asphalt, 0, gy - 0.09, 18.8, 6); // street
         const line = mesh(
           new THREE.PlaneGeometry(400, 0.12),
@@ -3109,7 +3279,7 @@
             b.position.set(fx, gy + 0.2 + k * 0.2, -UD / 2 - 2.1);
           }
         }
-        plane(L + 6, 9, M.concrete, xc, gy + 0.008, -UD / 2 - 8.6, 3);
+        plane(L + 9.5, 9, M.concrete, xc + 1.75, gy + 0.008, -UD / 2 - 8.6, 3);
         for (let k = 0; k <= 2 * N; k++) {
           const s = mesh(
             new THREE.PlaneGeometry(0.1, 5),
@@ -3158,9 +3328,9 @@
         };
         for (const x of [-44, -33, -22, 21, 32, 43]) tree(x + r() * 2, 15.4 + r() * 0.4, 0.9 + r() * 0.3);
         tree(xc - L / 2 - 5, 2, 1.3);
-        tree(xc + L / 2 + 5, -3, 1.2);
+        tree(xc + L / 2 + 8.2, -3, 1.2);
         tree(xc - L / 2 - 6, -14, 1.1);
-        tree(xc + L / 2 + 7, -15, 1.2);
+        tree(xc + L / 2 + 9, -15, 1.2);
         const shrubM = new THREE.MeshStandardMaterial({ color: 0x3f5a2e, roughness: 0.9 });
         for (let i = 0; i < N; i++)
           for (let k = 0; k < 4; k++) {
@@ -3356,6 +3526,29 @@
         buildBuilding();
         buildSite();
         buildDetail();
+        // Every lamp lives in one always-visible rig. Hiding a group that holds a light changes the
+        // light count, and three.js then recompiles every material: that was the lag on mode switches.
+        scene.updateMatrixWorld(true);
+        lightRig = new THREE.Group();
+        scene.add(lightRig);
+        for (const l of lamps) {
+          l.userData.owner = l.parent;
+          l.userData.local = l.position.clone();
+          lightRig.attach(l);
+        }
+        renderer.shadowMap.autoUpdate = false;
+        cursor = new THREE.Mesh(
+          new THREE.RingGeometry(0.17, 0.23, 48).rotateX(-Math.PI / 2),
+          new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+          }),
+        );
+        cursor.renderOrder = 5;
+        cursor.visible = false;
+        scene.add(cursor);
         controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
@@ -3394,10 +3587,40 @@
           }
         }
         ready = true;
-        $("loading").hidden = true;
         resize();
+        await warmUp();
+        $("loading").hidden = true;
         setMode(state.mode, true);
         loop();
+      }
+      // Compile every shader and upload every texture once, behind the loading screen, so switching
+      // views later never stalls.
+      async function warmUp() {
+        $("loading").textContent = "Preparing the 3D model…";
+        await new Promise((r) => setTimeout(r, 0));
+        const saved = [];
+        scene.traverse((o) => {
+          saved.push([o, o.visible]);
+          o.visible = true;
+        });
+        scene.traverse((o) => {
+          if (!o.material) return;
+          for (const m of [].concat(o.material))
+            for (const k of ["map", "bumpMap", "roughnessMap", "normalMap", "emissiveMap"])
+              if (m[k]) renderer.initTexture(m[k]);
+        });
+        camera.position.set(0, 40, 70);
+        camera.lookAt(0, 0, 0);
+        try {
+          if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+          else renderer.compile(scene, camera);
+        } catch {
+          renderer.compile(scene, camera);
+        }
+        renderer.shadowMap.needsUpdate = true;
+        renderer.render(scene, camera);
+        if (composer) composer.render();
+        for (const [o, v] of saved) o.visible = v;
       }
       function resize() {
         if (state.mode === "plan") {
@@ -3426,7 +3649,24 @@
         const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat)); // from south, west positive
         return { alt, az };
       }
-      let dayF = 1;
+      let dayF = 1,
+        nightF = 0;
+      function lampLevels() {
+        for (const l of lamps) l.intensity = l.userData.on === false ? 0 : nightF * 5 * l.userData.k;
+      }
+      function syncLights() {
+        if (!lightRig) return;
+        scene.updateMatrixWorld(true);
+        for (const l of lamps) {
+          let o = l.userData.owner,
+            on = true;
+          for (let p = o; p; p = p.parent) if (!p.visible) on = false;
+          l.userData.on = on;
+          l.position.copy(l.userData.local);
+          o.localToWorld(l.position);
+        }
+        lampLevels();
+      }
       function setSun() {
         const h = Math.floor(state.hour),
           m = Math.round((state.hour - h) * 60);
@@ -3449,8 +3689,8 @@
         hemi.intensity = 0.04 + 0.5 * day;
         scene.environmentIntensity = (state.mode === "property" ? 0.35 : 0.55) * (0.12 + 0.88 * day);
         const night = 1 - day;
-        for (const l of lamps)
-          l.intensity = night * 5 * l.userData.k + (state.mode !== "property" ? day * 0.0 : 0);
+        nightF = night;
+        lampLevels();
         M.shade.emissiveIntensity = night * 1.8;
         M.globe.emissiveIntensity = 0.15 + night * 2.2;
         for (const gm of glowMats)
@@ -3461,6 +3701,7 @@
         const dark = day < 0.02;
         sky.visible = !dark && state.mode !== "dollhouse";
         renderer.toneMappingExposure = state.mode === "property" ? 0.95 : 1.05;
+        renderer.shadowMap.needsUpdate = true;
         scene.background =
           state.mode === "dollhouse" ? new THREE.Color(0xf4f2ee) : dark ? new THREE.Color(0x0c1420) : null;
         applyFog();
@@ -3495,8 +3736,7 @@
       // =============================================================================================
       const look = { yaw: 0, pitch: 0 };
       const walker = { x: 0, y: 0, e: 0 };
-      let roomIdx = 0,
-        outIdx = 0,
+      let outIdx = 0,
         tween = null,
         autoSpin = false;
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3506,7 +3746,6 @@
         { name: "Corner", cam: [-26, 2.4, 16], tgt: [0, 4, 0] },
         { name: "Patios and parking", cam: [-12, 5, -30], tgt: [0, 2.5, -3] },
       ];
-      const ALL_VIEWS = FLOORS.flatMap((F, fl) => F.views.map((v) => ({ ...v, fl })));
       const uOff = () => homeIndex(state.home) * PITCH;
       function fly(pos, tgt, ms = 800) {
         if (reduce || ms === 0) {
@@ -3539,31 +3778,37 @@
         property: "Tap a home · drag to orbit · pinch to zoom",
         plan: "Drag to move · scroll or pinch to zoom",
         dollhouse: "Drag to orbit · scroll or pinch to zoom",
-        rooms: "Drag to look around",
-        walk: "WASD or joystick to move · drag to look · stairs work",
+        walk: "Tap the floor to walk there · hold ↑ to walk · drag to look · rooms at right",
       };
       function setMode(mode, instant = false) {
+        if (mode === "rooms") mode = "walk";
+        const from = state.mode;
         state.mode = mode;
         document
           .querySelectorAll("[data-mode]")
           .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.mode === mode)));
         const plan = mode === "plan",
           prop = mode === "property",
-          inside = mode === "rooms" || mode === "walk";
+          inside = mode === "walk";
         svg.style.display = plan ? "" : "none";
         if (renderer) renderer.domElement.style.visibility = plan ? "hidden" : "";
+        stage.classList.toggle("walking", inside);
         $("labels").hidden = !prop;
         $("floors").hidden = !(plan || mode === "dollhouse");
         $("tDims").hidden = !plan;
         $("tFog").hidden = plan || mode === "dollhouse";
         $("timeBox").hidden = plan;
         $("season").hidden = plan;
-        $("stepper").hidden = !(mode === "rooms" || prop);
-        $("goto").hidden = mode !== "walk";
-        $("joy").hidden = mode !== "walk";
-        $("where").hidden = !inside;
+        $("stepper").hidden = !prop;
+        for (const id of ["chips", "move", "mini", "where"]) $(id).hidden = !inside;
+        $("enter").hidden = !(prop && enterOpen);
         $("zoomBox").hidden = inside;
         $("hint").textContent = HINTS[mode];
+        mv.path = null;
+        mv.hold = false;
+        cine = null;
+        cineOutside = false;
+        if (cursor) cursor.visible = false;
         updateHeader();
         if (plan) {
           fitPlan();
@@ -3572,12 +3817,15 @@
         }
         if (!ready) return;
         tween = null;
+        const walkIn = inside && from === "property" && !instant && !reduce;
+        cineOutside = walkIn;
         applyVisibility();
-        shadowFrame(mode);
+        shadowFrame(walkIn ? "property" : mode);
         if (gtao) gtao.updateGtaoMaterial({ radius: mode === "dollhouse" ? 0.45 : 0.3 });
         setSun();
         controls.enabled = !inside;
-        camera.fov = inside ? (camera.aspect < 1 ? 78 : 68) : prop && camera.aspect < 1 ? 66 : 42;
+        const fov = inside ? (camera.aspect < 1 ? 78 : 68) : prop && camera.aspect < 1 ? 66 : 42;
+        if (!walkIn) camera.fov = fov;
         camera.near = inside ? 0.05 : 0.3;
         camera.updateProjectionMatrix();
         const ox = uOff();
@@ -3605,18 +3853,86 @@
             controls.target.copy(tgt);
             fly(pos, tgt);
           }
-        } else if (mode === "rooms") {
-          showRoom();
-        } else if (mode === "walk") {
-          setLookFrom({ name: "Front door", p: [0.95, 0.55], look: [3.6, 5.0], fl: 0 });
-          $("goto").value = "start";
+        } else if (inside) {
+          const start = { p: [0.95, 0.7], look: [3.6, 5.0], fl: 0 };
+          if (walkIn) walkInFromStreet(start, fov);
+          else setLookFrom(start);
           updateWhere();
         }
       }
+      // Fly from the street to the front door, step through it, and hand over to walking.
+      function walkInFromStreet(start, fov) {
+        const ox = uOff(),
+          dx = lx(0.95) + ox;
+        const look = (p, t) => {
+          const m = new THREE.Matrix4().lookAt(p, t, new THREE.Vector3(0, 1, 0));
+          return new THREE.Quaternion().setFromRotationMatrix(m);
+        };
+        const porch = new THREE.Vector3(dx, 1.35, lz(-2.4));
+        const door = new THREE.Vector3(dx, 1.45, lz(-0.55));
+        const doorTgt = new THREE.Vector3(dx, 1.3, lz(1));
+        setLookFrom(start);
+        const inQ = camera.quaternion.clone(),
+          inP = camera.position.clone();
+        camera.position.copy(cineStart.p);
+        camera.quaternion.copy(cineStart.q);
+        camera.fov = cineStart.fov;
+        camera.updateProjectionMatrix();
+        cine = {
+          keys: [
+            { p: porch, q: look(porch, doorTgt), fov: 55, ms: 1300 },
+            { p: door, q: look(door, doorTgt), fov: fov, ms: 650 },
+            { fade: true, ms: 0 },
+            { p: inP, q: inQ, fov, ms: 0 },
+          ],
+          i: 0,
+          t0: performance.now(),
+          from: { p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov },
+        };
+      }
+      let cine = null,
+        cineOutside = false;
+      const cineStart = { p: new THREE.Vector3(), q: new THREE.Quaternion(), fov: 42 };
+      function cineStep(now) {
+        const k = cine.keys[cine.i];
+        if (k.fade) {
+          const f = $("fade");
+          if (!cine.fading) {
+            cine.fading = now;
+            f.style.opacity = "1";
+          }
+          if (now - cine.fading < 210) return;
+          cineOutside = false;
+          applyVisibility();
+          shadowFrame("walk");
+          setSun();
+          f.style.opacity = "0";
+          cine.i++;
+          cine.t0 = now;
+          cine.from = { p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov };
+          return;
+        }
+        const t = k.ms ? Math.min(1, (now - cine.t0) / k.ms) : 1,
+          e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        camera.position.lerpVectors(cine.from.p, k.p, e);
+        camera.quaternion.slerpQuaternions(cine.from.q, k.q, e);
+        camera.fov = cine.from.fov + (k.fov - cine.from.fov) * e;
+        camera.updateProjectionMatrix();
+        if (t === 1) {
+          cine.i++;
+          cine.t0 = now;
+          cine.from = { p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov };
+          if (cine.i >= cine.keys.length) {
+            cine = null;
+            eyeAt(walker.x, walker.y, walker.e);
+            camera.rotation.set(look.pitch, look.yaw, 0, "YXZ");
+          }
+        }
+      }
       function applyVisibility() {
-        const mode = state.mode,
+        const mode = cineOutside ? "property" : state.mode,
           ui = homeIndex(state.home),
-          inside = mode === "rooms" || mode === "walk",
+          inside = mode === "walk",
           dh = mode === "dollhouse";
         for (const u of units) {
           const sel = u.i === ui;
@@ -3639,12 +3955,8 @@
           d.position.x = uOff();
           d.userData.furn.visible = state.furniture;
         }
-      }
-      function showRoom() {
-        const v = ALL_VIEWS[roomIdx];
-        setLookFrom(v);
-        $("stepOut").textContent = v.name;
-        updateWhere();
+        syncLights();
+        renderer.shadowMap.needsUpdate = true;
       }
       function showOutside(instant) {
         const v = OUTSIDE[outIdx];
@@ -3673,40 +3985,353 @@
         }
         fly(pos, tgt, 900);
       }
+      const roomAt = (fl, x, y) =>
+        FLOORS[fl].rooms.find((r) => x >= r.r[0] && x <= r.r[2] && y >= r.r[1] && y <= r.r[3]);
       function updateWhere() {
-        const F = FLOORS[walker.e > FH / 2 ? 1 : 0];
-        const room = F.rooms.find(
-          (r) => walker.x >= r.r[0] && walker.x <= r.r[2] && walker.y >= r.r[1] && walker.y <= r.r[3],
-        );
+        const fl = walker.e > FH / 2 ? 1 : 0,
+          F = FLOORS[fl];
+        const room = inStair(walker.x, walker.y) ? { name: "Stairs" } : roomAt(fl, walker.x, walker.y);
         $("where").textContent = `Home ${state.home} · ${F.name} floor${room ? " · " + room.name : ""}`;
+        let best = null,
+          bd = Infinity;
+        for (const c of chipEls)
+          if (room && c.fl === fl && c.room === room) {
+            const d = Math.hypot(c.p[0] - walker.x, c.p[1] - walker.y);
+            if (d < bd) [best, bd] = [c, d];
+          }
+        for (const c of chipEls) c.b.setAttribute("aria-current", String(c === best));
       }
 
-      // --- look and walk --------------------------------------------------------------------------
+      // --- walking: a navigation grid with stairs, so taps and room buttons walk you there ---------
+      const GR = 0.1,
+        GW = Math.round(UW / GR),
+        GHt = Math.round(UD / GR),
+        GN = GW * GHt;
+      let NAV = null;
+      const layerElev = (L, y) =>
+        L === 0 ? 0 : L === 1 ? FH : THREE.MathUtils.clamp((y - STAIR[1]) / (STAIR[3] - STAIR[1]), 0, 1) * FH;
+      function buildNav() {
+        const free = [0, 1, 2].map(() => new Uint8Array(GN));
+        for (let iy = 0; iy < GHt; iy++)
+          for (let ix = 0; ix < GW; ix++) {
+            const x = (ix + 0.5) * GR,
+              y = (iy + 0.5) * GR,
+              i = iy * GW + ix;
+            if (inStair(x, y)) free[2][i] = blocked(x, y, layerElev(2, y)) ? 0 : 1;
+            else {
+              free[0][i] = blocked(x, y, 0) ? 0 : 1;
+              free[1][i] = blocked(x, y, FH) ? 0 : 1;
+            }
+          }
+        NAV = { free, furn: state.furniture };
+      }
+      const layerOf = (x, y, e) => (inStair(x, y) ? 2 : e > FH / 2 ? 1 : 0);
+      function nearestFree(L, x, y) {
+        const fr = NAV.free[L],
+          cx = THREE.MathUtils.clamp(Math.floor(x / GR), 0, GW - 1),
+          cy = THREE.MathUtils.clamp(Math.floor(y / GR), 0, GHt - 1);
+        for (let r = 0; r <= 9; r++)
+          for (let dy = -r; dy <= r; dy++)
+            for (let dx = -r; dx <= r; dx++) {
+              if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+              const ix = cx + dx,
+                iy = cy + dy;
+              if (ix >= 0 && iy >= 0 && ix < GW && iy < GHt && fr[iy * GW + ix]) return iy * GW + ix;
+            }
+        return -1;
+      }
+      function findPath(sL, sx, sy, tL, tx, ty) {
+        if (!NAV || NAV.furn !== state.furniture) buildNav();
+        const s = nearestFree(sL, sx, sy),
+          t = nearestFree(tL, tx, ty);
+        if (s < 0 || t < 0) return null;
+        const S = sL * GN + s,
+          T = tL * GN + t;
+        const g = new Float32Array(3 * GN).fill(Infinity),
+          came = new Int32Array(3 * GN).fill(-1),
+          done = new Uint8Array(3 * GN);
+        const tix = t % GW,
+          tiy = (t / GW) | 0,
+          tE = layerElev(tL, (tiy + 0.5) * GR);
+        const h = (L, ix, iy) =>
+          Math.hypot(ix - tix, iy - tiy) * GR + Math.abs(layerElev(L, (iy + 0.5) * GR) - tE) * 1.2;
+        const heap = [];
+        const push = (f, k) => {
+          heap.push([f, k]);
+          let i = heap.length - 1;
+          while (i > 0) {
+            const p = (i - 1) >> 1;
+            if (heap[p][0] <= heap[i][0]) break;
+            [heap[p], heap[i]] = [heap[i], heap[p]];
+            i = p;
+          }
+        };
+        const pop = () => {
+          const top = heap[0],
+            last = heap.pop();
+          if (heap.length) {
+            heap[0] = last;
+            let i = 0;
+            for (;;) {
+              const l = 2 * i + 1,
+                r = l + 1;
+              let m = i;
+              if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+              if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+              if (m === i) break;
+              [heap[m], heap[i]] = [heap[i], heap[m]];
+              i = m;
+            }
+          }
+          return top;
+        };
+        g[S] = 0;
+        push(0, S);
+        const fr = NAV.free;
+        while (heap.length) {
+          const [, k] = pop();
+          if (done[k]) continue;
+          done[k] = 1;
+          if (k === T) break;
+          const L = (k / GN) | 0,
+            c = k % GN,
+            ix = c % GW,
+            iy = (c / GW) | 0,
+            e0 = layerElev(L, (iy + 0.5) * GR);
+          for (let dy = -1; dy <= 1; dy++)
+            for (let dx = -1; dx <= 1; dx++) {
+              if (!dx && !dy) continue;
+              const nx = ix + dx,
+                ny = iy + dy;
+              if (nx < 0 || ny < 0 || nx >= GW || ny >= GHt) continue;
+              const nc = ny * GW + nx;
+              for (let L2 = 0; L2 < 3; L2++) {
+                if (!fr[L2][nc]) continue;
+                if (L2 !== L && Math.abs(layerElev(L2, (ny + 0.5) * GR) - e0) > 0.3) continue;
+                if (dx && dy && L2 === L && !(fr[L][iy * GW + nx] && fr[L][ny * GW + ix])) continue;
+                const nk = L2 * GN + nc,
+                  ng = g[k] + (dx && dy ? 1.4142 : 1) * GR;
+                if (ng < g[nk]) {
+                  g[nk] = ng;
+                  came[nk] = k;
+                  push(ng + h(L2, nx, ny), nk);
+                }
+              }
+            }
+        }
+        if (!done[T]) return null;
+        const pts = [];
+        for (let k = T; k >= 0; k = came[k]) {
+          const L = (k / GN) | 0,
+            c = k % GN,
+            x = ((c % GW) + 0.5) * GR,
+            y = (((c / GW) | 0) + 0.5) * GR;
+          pts.push({ x, y, L, e: layerElev(L, y) });
+          if (k === S) break;
+        }
+        pts.reverse();
+        // pull the string: skip grid points we can see past on the same level
+        const clear = (a, b) => {
+          if (a.L !== b.L || a.L === 2) return false;
+          const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 0.04);
+          for (let i = 1; i < n; i++) {
+            const x = a.x + ((b.x - a.x) * i) / n,
+              y = a.y + ((b.y - a.y) * i) / n;
+            if (!fr[a.L][Math.floor(y / GR) * GW + Math.floor(x / GR)]) return false;
+          }
+          return true;
+        };
+        const out = [pts[0]];
+        let i = 0;
+        while (i < pts.length - 1) {
+          let j = pts.length - 1;
+          while (j > i + 1 && !clear(pts[i], pts[j])) j--;
+          out.push(pts[j]);
+          i = j;
+        }
+        if (tL !== 2 && out.length) {
+          const last = out[out.length - 1];
+          if (Math.hypot(tx - last.x, ty - last.y) < 0.12 && !blocked(tx, ty, last.e)) {
+            last.x = tx;
+            last.y = ty;
+          }
+        }
+        return out;
+      }
+      const mv = { hold: false, path: null, yawTo: null, nudge: 0, speed: 1.8 };
+      function goTo(L, x, y, opts = {}) {
+        const sL = layerOf(walker.x, walker.y, walker.e);
+        const pts = findPath(sL, walker.x, walker.y, L, x, y);
+        if (!pts) {
+          if (opts.view) teleport(opts.view);
+          return false;
+        }
+        const dist = pts.reduce(
+          (d, p, i) => (i ? d + Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) : 0),
+          0,
+        );
+        if (reduce || dist > 22) {
+          if (opts.view) teleport(opts.view);
+          else {
+            const p = pts[pts.length - 1];
+            Object.assign(walker, { x: p.x, y: p.y, e: p.e });
+          }
+          return true;
+        }
+        mv.path = { pts, i: 1, yaw: opts.yaw ?? null };
+        mv.speed = opts.fast ? 2.6 : 1.8;
+        mv.yawTo = null;
+        return true;
+      }
+      function teleport(v) {
+        const f = $("fade");
+        f.style.opacity = "1";
+        setTimeout(() => {
+          setLookFrom(v);
+          updateWhere();
+          f.style.opacity = "0";
+        }, 200);
+      }
+      const angDiff = (a, b) => {
+        let d = (a - b) % (2 * Math.PI);
+        if (d > Math.PI) d -= 2 * Math.PI;
+        if (d < -Math.PI) d += 2 * Math.PI;
+        return d;
+      };
+      const yawToward = (dx, dy) => Math.atan2(-dx, dy);
+      function turnToward(target, rate, dt) {
+        const d = angDiff(target, look.yaw);
+        look.yaw += Math.sign(d) * Math.min(Math.abs(d), rate * dt);
+        return Math.abs(d) < 0.01;
+      }
+      function followPath(dt) {
+        const P = mv.path;
+        let rem = mv.speed * dt;
+        while (rem > 0 && P.i < P.pts.length) {
+          const t = P.pts[P.i],
+            dx = t.x - walker.x,
+            dy = t.y - walker.y,
+            d = Math.hypot(dx, dy);
+          if (d <= rem) {
+            Object.assign(walker, { x: t.x, y: t.y, e: t.e });
+            rem -= d;
+            P.i++;
+          } else {
+            const k = rem / d;
+            walker.x += dx * k;
+            walker.y += dy * k;
+            walker.e += (t.e - walker.e) * k;
+            rem = 0;
+          }
+        }
+        if (P.i < P.pts.length) {
+          // look a little ahead along the path, like a person walking
+          let ax = 0,
+            ay = 0,
+            need = 0.9,
+            px = walker.x,
+            py = walker.y;
+          for (let j = P.i; j < P.pts.length && need > 0; j++) {
+            const q = P.pts[j],
+              d = Math.hypot(q.x - px, q.y - py),
+              k = Math.min(1, need / (d || 1));
+            ax = px + (q.x - px) * k;
+            ay = py + (q.y - py) * k;
+            need -= d;
+            px = q.x;
+            py = q.y;
+          }
+          if (!lookDrag && Math.hypot(ax - walker.x, ay - walker.y) > 0.05)
+            turnToward(yawToward(ax - walker.x, ay - walker.y), 3.2, dt);
+          if (!lookDrag) look.pitch += (-0.08 - look.pitch) * Math.min(1, dt * 3);
+        } else {
+          mv.path = null;
+          if (P.yaw !== null) mv.yawTo = P.yaw;
+          updateWhere();
+        }
+      }
+      function updateWhereSoon() {
+        if (++whereTick % 10 === 0) updateWhere();
+      }
+
+      // --- look: drag to look around; a tap on the floor walks there --------------------------------
+      let lookDrag = false;
+      const ray = new THREE.Raycaster(),
+        ndc = new THREE.Vector2();
+      function pickFloor(e) {
+        const r = renderer.domElement.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        ray.setFromCamera(ndc, camera);
+        const hit = ray.intersectObjects(detail, true)[0];
+        if (!hit || !hit.face) return null;
+        const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+        if (n.y < 0.7 || hit.point.y > camera.position.y - 0.3) return null;
+        const x = hit.point.x - uOff() - UX0,
+          y = UD / 2 - hit.point.z;
+        if (x < 0 || y < 0 || x > UW || y > UD) return null;
+        const L =
+          inStair(x, y) && hit.point.y > 0.05 && hit.point.y < FH - 0.05 ? 2 : hit.point.y > FH - 0.4 ? 1 : 0;
+        return { x, y, L, p: hit.point };
+      }
       {
-        let drag = null;
+        let drag = null,
+          hoverT = 0;
         stage.addEventListener("pointerdown", (e) => {
-          if (!(state.mode === "rooms" || state.mode === "walk") || e.target.closest(".joy, .tag, .floors"))
+          if (state.mode !== "walk" || cine || e.target.closest(".move, .chips, .minimap, .tag, .floors"))
             return;
-          drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+          drag = {
+            id: e.pointerId,
+            x: e.clientX,
+            y: e.clientY,
+            x0: e.clientX,
+            y0: e.clientY,
+            t: performance.now(),
+          };
           stage.setPointerCapture(e.pointerId);
         });
         stage.addEventListener("pointermove", (e) => {
-          if (!drag || drag.id !== e.pointerId) return;
-          look.yaw += (e.clientX - drag.x) * 0.0045;
-          look.pitch += (e.clientY - drag.y) * 0.0035;
-          look.pitch = THREE.MathUtils.clamp(look.pitch, -1.2, 1.2);
-          drag.x = e.clientX;
-          drag.y = e.clientY;
-          camera.rotation.set(look.pitch, look.yaw, 0, "YXZ");
+          if (state.mode !== "walk" || !ready) return;
+          if (drag && drag.id === e.pointerId) {
+            if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+              lookDrag = true;
+              cursor.visible = false;
+            }
+            if (!lookDrag) return;
+            look.yaw += (e.clientX - drag.x) * 0.0045;
+            look.pitch += (e.clientY - drag.y) * 0.0035;
+            look.pitch = THREE.MathUtils.clamp(look.pitch, -1.2, 1.2);
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+            mv.yawTo = null;
+            return;
+          }
+          if (e.pointerType !== "mouse" || cine) return;
+          const now = performance.now();
+          if (now - hoverT < 50) return;
+          hoverT = now;
+          const f = pickFloor(e);
+          cursor.visible = !!f;
+          if (f) cursor.position.set(f.p.x, f.p.y + 0.015, f.p.z);
         });
         const end = (e) => {
-          if (drag?.id === e.pointerId) drag = null;
+          if (drag?.id !== e.pointerId) return;
+          const tap = !lookDrag && performance.now() - drag.t < 500;
+          drag = null;
+          lookDrag = false;
+          if (tap && e.type === "pointerup") {
+            const f = pickFloor(e);
+            if (f) {
+              goTo(f.L, f.x, f.y);
+              cursor.position.set(f.p.x, f.p.y + 0.015, f.p.z);
+              cursor.visible = true;
+            }
+          }
         };
         stage.addEventListener("pointerup", end);
         stage.addEventListener("pointercancel", end);
+        stage.addEventListener("pointerleave", () => cursor && (cursor.visible = false));
       }
-      const keys = new Set(),
-        joy = { x: 0, y: 0 };
+      const keys = new Set();
       addEventListener("keydown", (e) => {
         if (state.mode !== "walk" || e.target.closest("input, select, textarea")) return;
         const k = e.key.toLowerCase();
@@ -3717,36 +4342,39 @@
       });
       addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
       addEventListener("blur", () => keys.clear());
+      // the forward button: hold to walk, tap to take a step; the side buttons turn 45°
       {
-        const pad = $("joy"),
-          knob = pad.querySelector("i");
-        let id = null;
-        const move = (e) => {
-          const r = pad.getBoundingClientRect(),
-            dx = e.clientX - (r.left + r.width / 2),
-            dy = e.clientY - (r.top + r.height / 2);
-          const max = r.width / 2 - 10,
-            len = Math.min(max, Math.hypot(dx, dy)),
-            a = Math.atan2(dy, dx);
-          joy.x = (Math.cos(a) * len) / max;
-          joy.y = (Math.sin(a) * len) / max;
-          knob.style.transform = `translate(${Math.cos(a) * len}px, ${Math.sin(a) * len}px)`;
-        };
-        pad.addEventListener("pointerdown", (e) => {
-          id = e.pointerId;
-          pad.setPointerCapture(id);
-          move(e);
-          e.stopPropagation();
+        const fwd = $("fwd");
+        let downAt = 0;
+        fwd.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          fwd.setPointerCapture(e.pointerId);
+          downAt = performance.now();
+          mv.hold = true;
+          mv.path = null;
+          fwd.setAttribute("aria-pressed", "true");
         });
-        pad.addEventListener("pointermove", (e) => e.pointerId === id && move(e));
-        const stop = (e) => {
-          if (e.pointerId !== id) return;
-          id = null;
-          joy.x = joy.y = 0;
-          knob.style.transform = "";
+        const up = () => {
+          if (!mv.hold) return;
+          mv.hold = false;
+          fwd.setAttribute("aria-pressed", "false");
+          if (performance.now() - downAt < 220) mv.nudge = 1.1;
         };
-        pad.addEventListener("pointerup", stop);
-        pad.addEventListener("pointercancel", stop);
+        fwd.addEventListener("pointerup", up);
+        fwd.addEventListener("pointercancel", up);
+        fwd.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            mv.path = null;
+            mv.nudge = 1.1;
+          }
+        });
+        const turn = (d) => {
+          mv.path = null;
+          mv.yawTo = (mv.yawTo ?? look.yaw) + d;
+        };
+        $("turnL").addEventListener("click", () => turn(Math.PI / 4));
+        $("turnR").addEventListener("click", () => turn(-Math.PI / 4));
       }
       const inStair = (x, y) => x > STAIR[0] + 0.05 && x < STAIR[2] && y > STAIR[1] && y < STAIR[3];
       function wallHit(walls, x, y, r) {
@@ -3798,27 +4426,179 @@
         if (keys.has("d")) s += 1;
         if (keys.has("arrowleft")) look.yaw += 1.8 * dt;
         if (keys.has("arrowright")) look.yaw -= 1.8 * dt;
-        f -= joy.y;
-        s += joy.x;
-        if (f || s) {
-          const sp = 1.5 * dt;
-          // plan axes: forward is (sin(yaw)·-1, cos(yaw)) since yaw 0 looks north (−Z)
+        if (mv.hold || mv.nudge > 0) f = Math.max(f, 1);
+        if (f || s) mv.path = null;
+        if (mv.yawTo !== null && turnToward(mv.yawTo, 3.4, dt)) {
+          look.yaw = mv.yawTo;
+          mv.yawTo = null;
+        }
+        let moving = false;
+        if (mv.path) {
+          followPath(dt);
+          moving = true;
+          updateWhereSoon();
+        } else if (f || s) {
+          const sp = 1.6 * dt;
+          // plan axes: forward is (−sin(yaw), cos(yaw)) since yaw 0 looks north (−Z)
           const fx = -Math.sin(look.yaw),
             fy = Math.cos(look.yaw),
             rx = Math.cos(look.yaw),
             ry = Math.sin(look.yaw);
           const dx = (fx * f + rx * s) * sp,
             dy = (fy * f + ry * s) * sp;
+          const ox = walker.x,
+            oy = walker.y;
           const nx = walker.x + dx;
           if (!blocked(nx, walker.y, walker.e)) walker.x = nx;
           const ny = walker.y + dy;
           if (!blocked(walker.x, ny, walker.e)) walker.y = ny;
           walker.e = elevAt(walker.x, walker.y, walker.e);
-          if (++whereTick % 10 === 0) updateWhere();
+          const moved = Math.hypot(walker.x - ox, walker.y - oy);
+          if (mv.nudge > 0) mv.nudge = moved < sp * 0.2 ? 0 : mv.nudge - moved;
+          moving = moved > 0;
+          updateWhereSoon();
         }
         eyeAt(walker.x, walker.y, walker.e);
-        camera.position.y += f || s ? Math.sin(performance.now() / 170) * 0.01 : 0;
+        camera.position.y += moving ? Math.sin(performance.now() / 170) * 0.008 : 0;
         camera.rotation.set(look.pitch, look.yaw, 0, "YXZ");
+        if (cursor.visible && !mv.path && !moving && cursorFade++ > 40) {
+          cursor.visible = false;
+          cursorFade = 0;
+        }
+        if (mv.path) cursorFade = 0;
+      }
+      let cursorFade = 0;
+
+      // --- room buttons and the mini map -------------------------------------------------------------
+      const chipEls = [];
+      {
+        const box = $("chips");
+        const add = (label, v) => {
+          const b = document.createElement("button");
+          b.className = "chip";
+          b.textContent = label;
+          b.addEventListener("click", () => {
+            const yaw = yawToward(v.look[0] - v.p[0], v.look[1] - v.p[1]);
+            goTo(v.fl, v.p[0], v.p[1], { yaw, fast: true, view: v });
+          });
+          box.appendChild(b);
+          chipEls.push({ b, fl: v.fl, p: v.p, room: roomAt(v.fl, v.p[0], v.p[1]) });
+        };
+        FLOORS.forEach((F, fl) => {
+          const h = document.createElement("span");
+          h.className = "fl";
+          h.textContent = F.name + " floor";
+          box.appendChild(h);
+          if (fl === 0) add("Front door", { p: [0.95, 0.7], look: [3.6, 5.0], fl: 0 });
+          for (const v of F.views) add(v.name, { ...v, fl });
+        });
+      }
+      const mini = $("mini"),
+        mctx = mini.getContext("2d");
+      const MM = { pad: 14 };
+      function miniScale() {
+        const s = Math.min((mini.width - 2 * MM.pad) / UW, (mini.height - 2 * MM.pad) / UD);
+        return { s, ox: (mini.width - UW * s) / 2, oy: (mini.height - UD * s) / 2 };
+      }
+      function drawMini() {
+        const fl = walker.e > FH / 2 ? 1 : 0,
+          { s, ox, oy } = miniScale(),
+          c = mctx;
+        const P = (x, y) => [ox + x * s, oy + (UD - y) * s];
+        c.clearRect(0, 0, mini.width, mini.height);
+        for (const r of FLOORS[fl].rooms) {
+          const [a, b] = P(r.r[0], r.r[3]);
+          c.fillStyle = "#f3efe8";
+          c.fillRect(a, b, (r.r[2] - r.r[0]) * s, (r.r[3] - r.r[1]) * s);
+        }
+        const [sa, sb] = P(STAIR[0], STAIR[3]);
+        c.fillStyle = "#e2dccf";
+        c.fillRect(sa, sb, (STAIR[2] - STAIR[0]) * s, (STAIR[3] - STAIR[1]) * s);
+        c.strokeStyle = "#b8b0a2";
+        c.lineWidth = 1;
+        for (let k = 1; k < 8; k++) {
+          const [p, q] = P(STAIR[0], STAIR[1] + (k * (STAIR[3] - STAIR[1])) / 8);
+          c.beginPath();
+          c.moveTo(p, q);
+          c.lineTo(p + (STAIR[2] - STAIR[0]) * s, q);
+          c.stroke();
+        }
+        c.lineCap = "butt";
+        for (const w of FLOORS[fl].walls)
+          for (const [s0, s1, o] of pieces(w)) {
+            if (o && o.k !== "win") continue;
+            const [a, b] = P(...at(w, s0)),
+              [d, e] = P(...at(w, s1));
+            c.strokeStyle = o ? "#8fb3c9" : w.rail ? "#9a948a" : "#2a2824";
+            c.lineWidth = o ? 2 : Math.max(2, w.t * s);
+            c.beginPath();
+            c.moveTo(a, b);
+            c.lineTo(d, e);
+            c.stroke();
+          }
+        if (mv.path) {
+          c.strokeStyle = "rgba(31,59,51,.55)";
+          c.lineWidth = 2;
+          c.setLineDash([4, 4]);
+          c.beginPath();
+          c.moveTo(...P(walker.x, walker.y));
+          for (let j = mv.path.i; j < mv.path.pts.length; j++)
+            c.lineTo(...P(mv.path.pts[j].x, mv.path.pts[j].y));
+          c.stroke();
+          c.setLineDash([]);
+        }
+        const [px, py] = P(walker.x, walker.y);
+        const a = -look.yaw - Math.PI / 2,
+          fovH = 0.7;
+        const grad = c.createRadialGradient(px, py, 2, px, py, 34);
+        grad.addColorStop(0, "rgba(31,59,51,.45)");
+        grad.addColorStop(1, "rgba(31,59,51,0)");
+        c.fillStyle = grad;
+        c.beginPath();
+        c.moveTo(px, py);
+        c.arc(px, py, 34, a - fovH, a + fovH);
+        c.closePath();
+        c.fill();
+        c.fillStyle = "#1f3b33";
+        c.strokeStyle = "#fff";
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.arc(px, py, 6, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+      }
+      mini.addEventListener("click", (e) => {
+        const r = mini.getBoundingClientRect(),
+          { s, ox, oy } = miniScale();
+        const mx = ((e.clientX - r.left) / r.width) * mini.width,
+          my = ((e.clientY - r.top) / r.height) * mini.height;
+        const x = (mx - ox) / s,
+          y = UD - (my - oy) / s;
+        if (x < 0 || y < 0 || x > UW || y > UD) return;
+        const fl = walker.e > FH / 2 ? 1 : 0;
+        goTo(inStair(x, y) ? 2 : fl, x, y);
+      });
+
+      // --- the card that takes you inside a home from the property view -----------------------------
+      let enterOpen = false;
+      function renderEnter() {
+        const h = homeOf(state.home),
+          leased = h.status === "leased";
+        $("enter").innerHTML = `<button class="x" id="enterX" aria-label="Close">×</button>
+          <b>Home ${h.id}</b>
+          <div class="m">${leased ? "Leased · you can still look around" : `${money(total(h))}/mo total · ${h.available}`}</div>
+          <div class="row">
+            <button class="btn primary" data-in="walk">Walk in</button>
+            <button class="btn" data-in="dollhouse">3D</button>
+            <button class="btn" data-in="plan">Plan</button>
+          </div>`;
+        $("enterX").addEventListener("click", () => {
+          enterOpen = false;
+          $("enter").hidden = true;
+        });
+        $("enter")
+          .querySelectorAll("[data-in]")
+          .forEach((b) => b.addEventListener("click", () => setMode(b.dataset.in)));
       }
 
       // --- labels over each home in Property view ---------------------------------------------------
@@ -3830,7 +4610,11 @@
           "aria-label",
           `Home ${h.id}, ${h.status === "leased" ? "leased" : money(total(h)) + " per month, " + h.available}`,
         );
-        b.addEventListener("click", () => selectHome(h.id, true));
+        b.addEventListener("click", () => {
+          // a second tap on the chosen home goes straight inside
+          if (state.home === h.id && enterOpen && state.mode === "property") setMode("walk");
+          else selectHome(h.id, true);
+        });
         $("labels").appendChild(b);
         return { b, pos: new THREE.Vector3(lx(UW / 2) + i * PITCH, FH + H + 3.4, 0) };
       });
@@ -3849,6 +4633,20 @@
         }
       }
 
+      let miniTick = 0;
+      // keep movement smooth on slower devices: drop render resolution when frames run long
+      const perf = { acc: 0, n: 0 };
+      function adapt(dt) {
+        perf.acc += dt;
+        if (++perf.n < 60) return;
+        const avg = perf.acc / perf.n;
+        perf.acc = perf.n = 0;
+        const pr = renderer.getPixelRatio();
+        if (avg > 0.034 && pr > 1) {
+          renderer.setPixelRatio(Math.max(1, pr - 0.25));
+          resize();
+        }
+      }
       function loop() {
         requestAnimationFrame(loop);
         const now = performance.now(),
@@ -3867,9 +4665,17 @@
           off.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.04);
           camera.position.copy(controls.target).add(off);
         }
-        if (state.mode === "walk") walkStep(dt);
+        if (cine) cineStep(now);
+        else if (state.mode === "walk") walkStep(dt);
+        if (state.mode === "walk" && ++miniTick % 3 === 0) drawMini();
         if (controls.enabled) controls.update();
-        if (state.mode === "property") updateTags();
+        if (state.mode === "property") {
+          updateTags();
+          cineStart.p.copy(camera.position);
+          cineStart.q.copy(camera.quaternion);
+          cineStart.fov = camera.fov;
+        }
+        adapt(dt);
         const useAO = composer && state.mode !== "property";
         if (useAO) {
           composer.render();
@@ -3952,6 +4758,11 @@
         renderHomes();
         renderDetail();
         updateHeader();
+        renderEnter();
+        if (fromUser && state.mode === "property") {
+          enterOpen = true;
+          $("enter").hidden = false;
+        }
         if (!ready) return;
         if (state.mode === "property") {
           if (fromUser) focusHome();
@@ -4008,24 +4819,12 @@
       $("prev").addEventListener("click", () => step(-1));
       $("next").addEventListener("click", () => step(1));
       function step(d) {
-        if (state.mode === "rooms") {
-          roomIdx = (roomIdx + d + ALL_VIEWS.length) % ALL_VIEWS.length;
-          showRoom();
-        } else {
-          autoSpin = false;
-          outIdx = (outIdx + d + OUTSIDE.length) % OUTSIDE.length;
-          showOutside(false);
-        }
+        autoSpin = false;
+        enterOpen = false;
+        $("enter").hidden = true;
+        outIdx = (outIdx + d + OUTSIDE.length) % OUTSIDE.length;
+        showOutside(false);
       }
-      $("goto").innerHTML =
-        `<option value="start">Front door</option>` +
-        ALL_VIEWS.map((v, i) => `<option value="${i}">${FLOORS[v.fl].name} · ${v.name}</option>`).join("");
-      $("goto").addEventListener("change", (e) => {
-        if (e.target.value === "start") setLookFrom({ p: [0.95, 0.55], look: [3.6, 5.0], fl: 0 });
-        else setLookFrom(ALL_VIEWS[+e.target.value]);
-        updateWhere();
-        e.target.blur();
-      });
       $("zIn").addEventListener("click", () => (state.mode === "plan" ? zoomPlan(1 / 1.25) : zoom3D(0.75)));
       $("zOut").addEventListener("click", () => (state.mode === "plan" ? zoomPlan(1.25) : zoom3D(1.33)));
       function zoom3D(k) {
@@ -4058,6 +4857,7 @@
       setSun();
       renderHomes();
       renderDetail();
+      renderEnter();
       updateHeader();
       setMode("property", true);
       init3D().catch((err) => {

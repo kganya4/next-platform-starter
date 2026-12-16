@@ -203,3 +203,27 @@ each), then drops into one home: floor plan by floor, 3D cutaway, room-by-room v
 first-person walk that can climb the stairs. The prototype is `reference/property-viewer.html`. All
 property-specific data sits in one `PROPERTY` object and one floor-plan description, so a new
 client's building is a data change, not a rebuild.
+
+## D-024 One walk-through, and photo-quality stills from the same model
+
+Founder feedback on the first property viewer: switching to 3D or Rooms stalled, Rooms jumped
+between spots, there was no obvious way into a home from the property view, and the rear parking had
+no driveway. Changes:
+
+- **No stalls.** All lamps sit in one always-visible group and are dimmed instead of hidden, so the
+  light count never changes. A changing light count makes three.js recompile every material, which
+  caused the stall. Shaders are compiled and textures uploaded behind the loading screen. Sun shadows
+  are only redrawn when something changes. Render resolution steps down on slow devices.
+- **Walk through** replaces both Rooms and Walk:
+  - Room buttons walk you to the room, including up the stairs, using a navigation grid with
+    pathfinding.
+  - Tapping the floor walks you to that spot.
+  - A forward button (hold to walk, tap for one step) and turn buttons.
+  - A mini map shows your position and the direction you face.
+- **Walk in.** Choosing a home on the property view opens a card with Walk in, 3D and Plan. Walk in
+  flies to the front door and steps inside.
+- **Driveway** on the east side, from the street to the rear parking, with a curb cut.
+- **Photo-quality stills.** The same model is exported to glTF, rendered with Blender Cycles (free),
+  and denoised with Intel Open Image Denoise (free). See `reference/render/`. An AI video pass on
+  top (as in tools such as Higgsfield) costs credits, so it waits for the founder's approval
+  (zero-spend rule).

@@ -18,10 +18,11 @@ Low startup cost, real demand, and a clear angle against competitors. The risk i
 ## Pricing on the site (edit in app/page.jsx)
 | Service | Price | Your rough cost |
 |---|---|---|
-| Photo touch-up | $99/listing (≤40 photos) | ~$5–40 |
-| Virtual staging | $29/room | ~$1–3 (AI) to ~$24 (outsourced) |
-| Walkthrough video | $149/listing | a few $ in AI credits + your time |
-| Rush | +$25 (12h), +$50 (6h) | — |
+| Photo touch-up | $39/listing (≤30 photos) | ~$1–10 |
+| Virtual staging | $15/room | ~$1–3 (AI) to ~$24 (outsourced) |
+| Walkthrough video | $69/listing | a few $ in AI credits + your time |
+| Full package (all three) | $99 | ~$5–15 |
+| Rush | +$10 (12h), +$20 (6h) | — |
 
 ## How to find non-technical agents (no Zillow scraping needed)
 1. **Find listings with weak photos.** Search your area on Zillow or Realtor.com. Dark, crooked phone photos and empty rooms mean that agent is a lead. Call or text them: "I fixed 3 of your photos for free, want to see?" Send before and after shots.
@@ -32,6 +33,6 @@ Low startup cost, real demand, and a clear angle against competitors. The risk i
 
 ## Before you launch, fill in
 - `site.config.js`: a real business number that can receive texts (Google Voice or OpenPhone), a real email, and your business name.
-- Decide whether to keep the offer of "first 5 photos free".
+- See OPERATIONS.md for the full start-to-finish system.
 - Set up a payment link (Stripe or Square).
 - Deploy on Netlify. The order form uses Netlify Forms, and submissions show up in the Netlify dashboard.

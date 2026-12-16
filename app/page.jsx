@@ -7,8 +7,8 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('New listing ord
 const services = [
     {
         name: 'Photo Touch-Up',
-        price: '$99',
-        unit: 'per listing (up to 40 photos)',
+        price: '$39',
+        unit: 'per listing (up to 30 photos)',
         points: [
             'Brighter rooms, true-white walls',
             'Straight lines, no tilted shots',
@@ -18,7 +18,7 @@ const services = [
     },
     {
         name: 'Virtual Staging',
-        price: '$29',
+        price: '$15',
         unit: 'per room',
         points: [
             'Empty rooms filled with furniture',
@@ -29,13 +29,13 @@ const services = [
     },
     {
         name: 'Walkthrough Video',
-        price: '$149',
+        price: '$69',
         unit: 'per listing',
         points: [
             'Smooth 30–60 second video tour',
             'Made from the photos you already have',
-            'Ready for Instagram, Facebook and the MLS',
-            'Optional music and your name and logo'
+            'Ready for Facebook and the MLS',
+            'Your name and phone number at the end'
         ]
     }
 ];
@@ -65,7 +65,7 @@ const faqs = [
     },
     {
         q: 'How do I pay?',
-        a: 'We send a simple payment link with your finished files. Pay by card — no contracts, no subscriptions.'
+        a: 'We text you a simple payment link with your finished files. Pay by card — no contracts, no subscriptions. Your first listing is free.'
     }
 ];
 
@@ -111,7 +111,7 @@ export default function Page() {
                             <ContactButtons />
                         </div>
                         <p className="mt-4 text-neutral-600">
-                            Or call {site.phoneDisplay}. First listing? Your first 5 photos are free.
+                            Or call {site.phoneDisplay}. Your first listing is free — no card needed.
                         </p>
                     </div>
                 </section>
@@ -156,10 +156,32 @@ export default function Page() {
                                 </div>
                             ))}
                         </div>
-                        <div className="mt-8 rounded-xl border-2 border-accent bg-white p-6 text-center text-lg">
-                            <strong>Need it faster?</strong> 24 hours is standard. <strong>12-hour</strong> rush is +$25,
-                            <strong> 6-hour</strong> rush is +$50 per order.
+                        <div className="mt-6 rounded-xl bg-brand p-6 text-center text-white sm:p-8">
+                            <p className="text-sm font-semibold uppercase tracking-wide text-accent">Most popular</p>
+                            <p className="mt-2 font-[family-name:var(--font-sans)] text-3xl font-bold">Full Listing Package — $99</p>
+                            <p className="mt-2 text-lg">All photos touched up + 3 rooms staged + walkthrough video. Save $54.</p>
                         </div>
+                        <div className="mt-6 rounded-xl border-2 border-accent bg-white p-6 text-center text-lg">
+                            <strong>Need it faster?</strong> 24 hours is standard. <strong>12-hour</strong> rush is +$10,
+                            <strong> 6-hour</strong> rush is +$20 per order.
+                        </div>
+                    </div>
+                </section>
+
+                {/* Promise */}
+                <section className="mx-auto max-w-5xl px-6 py-16">
+                    <h2 className="text-center">Try us free. No risk.</h2>
+                    <div className="mt-10 grid gap-6 md:grid-cols-3">
+                        {[
+                            ['Your first listing is free', 'Send us one listing. If you like it, great. If not, you owe nothing.'],
+                            ['Love it or it’s free', 'Not happy? We redo it. Still not right? You don’t pay.'],
+                            ['A real person answers', 'Text or call and you get a human — not a robot, not a ticket system.']
+                        ].map(([t, b]) => (
+                            <div key={t} className="rounded-xl border border-neutral-200 p-6 text-center">
+                                <h3>{t}</h3>
+                                <p className="mt-2 text-lg text-neutral-700">{b}</p>
+                            </div>
+                        ))}
                     </div>
                 </section>
 

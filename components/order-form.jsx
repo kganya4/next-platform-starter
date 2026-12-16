@@ -55,10 +55,11 @@ export function OrderForm() {
             <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                     <label className="label" htmlFor="service">What do you need?</label>
-                    <select id="service" name="service" className="field" defaultValue="Photo touch-up">
+                    <select id="service" name="service" className="field" defaultValue="Full listing package ($99)">
                         <option>Photo touch-up</option>
                         <option>Virtual staging</option>
                         <option>Walkthrough video</option>
+                        <option>Full listing package ($99)</option>
                         <option>More than one / not sure</option>
                     </select>
                 </div>
@@ -66,8 +67,8 @@ export function OrderForm() {
                     <label className="label" htmlFor="speed">How fast?</label>
                     <select id="speed" name="speed" className="field" defaultValue="24 hours">
                         <option>24 hours</option>
-                        <option>12 hours (+$25)</option>
-                        <option>6 hours (+$50)</option>
+                        <option>12 hours (+$10)</option>
+                        <option>6 hours (+$20)</option>
                     </select>
                 </div>
             </div>

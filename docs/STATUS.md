@@ -47,10 +47,12 @@ _Last updated: M0 (Foundation)._
 
 ## Reference prototype
 
-`reference/building-explorer.html` (also published privately as "Harbor Row explorer"). It is the
-interaction spec for M1. v2 (D-017) adds the homes list with floor-plan cards, vivid type colours,
-floor-plan mode, the inside-the-home window view and a sample tour request with pre-qualification
-questions. The tour request sends nothing yet (D-018).
+- `reference/property-viewer.html` (current, D-023): "The Linden", a sample fourplex of townhomes in
+  Oklahoma City. Property view with a label per home, then Floor plan (Ground/Upper), 3D cutaway,
+  Rooms and a Walk mode that climbs the stairs. Sun placed for Oklahoma City by date and time.
+  Soft contact shadows on desktop. Checked on desktop and phone sizes with no page errors.
+- `reference/unit-viewer.html` and `reference/building-explorer.html`: earlier prototypes, kept for
+  comparison.
 
 ## Next
 

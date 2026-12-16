@@ -171,3 +171,35 @@ competitor's name, and a separate brand can later be spun out or sold on its own
 property management becomes Twinlease's first customer. Accounts use the existing Pankop Holdings
 Gmail (plus-addressing for sign-ups) instead of new Google accounts. Legal form (a DBA now, a
 subsidiary LLC later) is for the founder to confirm with an accountant or lawyer.
+
+## D-022 Pivot: Pankop Property Management for small owners (1–10 units)
+
+The founder looked at large managers (one had 180+ communities on Apartments.com) and decided not
+to compete there. The target is now mom-and-pop owners of single-family homes, duplexes, triplexes
+and small multifamily (up to about 10 units). Research (December 2026) supports this:
+
+- Individual investors own about 70% of rental units in buildings with four or fewer units (2021
+  Rental Housing Finance Survey, via the Congressional Research Service).
+- Software for these owners is already cheap or free (Baselane, TurboTenant, Innago, RentRedi), so
+  selling software alone is a race to the bottom. What owners pay for is management: typically
+  8–12% of rent each month plus a leasing fee (10–15% is quoted for 2–4 unit buildings).
+
+So the business is a **service with better tools**: Pankop Property Management manages the
+building, and this codebase is its in-house system. Every managed property gets its own listing
+page with a to-scale 3D model, floor plans and walk-through, built from the owner's plans in about
+a week. Rent collection and banking use an existing free tool (such as Baselane) instead of being
+built here. This supersedes the "sell Twinlease to other managers" part of D-021; the
+Twinlease name can stay as the internal product name.
+
+Managing rentals for other owners in Oklahoma requires a real estate broker license through the
+Oklahoma Real Estate Commission (OREC). Until the founder holds one, Pankop must work under a
+licensed broker or manage only properties it owns. The founder confirms this with OREC or a lawyer
+before signing a management agreement.
+
+## D-023 Property-first viewer
+
+The listing opens on the whole property (all homes, with live status and total monthly price on
+each), then drops into one home: floor plan by floor, 3D cutaway, room-by-room views and a
+first-person walk that can climb the stairs. The prototype is `reference/property-viewer.html`. All
+property-specific data sits in one `PROPERTY` object and one floor-plan description, so a new
+client's building is a data change, not a rebuild.

@@ -1,11 +1,16 @@
 <html>
     <head></head>
     <body>
-        <form name="feedback" data-netlify="true" hidden>
-            <input type="hidden" name="form-name" value="feedback" />
+        <form name="order" data-netlify="true" netlify-honeypot="company" hidden>
+            <input type="hidden" name="form-name" value="order" />
+            <input name="company" type="text" />
             <input name="name" type="text" />
+            <input name="phone" type="text" />
             <input name="email" type="text" />
-            <input name="message" type="text" />
+            <input name="service" type="text" />
+            <input name="speed" type="text" />
+            <input name="photos_link" type="text" />
+            <textarea name="notes"></textarea>
         </form>
     </body>
 </html>

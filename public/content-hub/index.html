@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay 9 content hub</title>
+<meta name="claude:search" content="A content CRM for an indoor golf simulator venue holding 20 edited vertical short-form videos. You review each video, copy its caption and hashtags, drag it through a Ready, Approved, Scheduled and Posted pipeline, see it on a posting calendar, and log views and bookings. Dark green and lime board, like a Trello or Notion content calendar for TikTok and Reels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#08201a);--panel:light-dark(#ffffff,#0e2c23);--panel2:light-dark(#e8efe6,#133a2e);--ink:light-dark(#0b1f18,#eef5ee);--mute:light-dark(#4d6359,#9db8aa);--line:light-dark(#d5e0d6,#1f4a3b);--lime:#c6ff3d;--limeink:#0b1f18;--accent:light-dark(#2f7d1c,#c6ff3d);--hero:#0b2a20;--warn:#ff8a5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header.top{background:var(--hero);color:#eef5ee}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--lime);color:var(--limeink);display:grid;place-items:center;font:900 26px Archivo}
+.brand b{font:800 18px Archivo;display:block}.brand span{font-size:12px;color:#9db8aa}
+.tabs{margin-left:auto;display:flex;gap:4px;background:#ffffff14;padding:4px;border-radius:12px;flex-wrap:wrap}
+.tabs a{color:#cfe0d5;text-decoration:none;padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--lime);color:var(--limeink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:26px 0 30px;align-items:end}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:900;letter-spacing:-.01em}
+.hero p{color:#b9d1c3;max-width:60ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:#ffffff10;border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font:900 30px Archivo;color:var(--lime)}
+.kpi span{font-size:12.5px;color:#b9d1c3}
+.mix{grid-column:1/-1;display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:6px}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#b9d1c3}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 0 10px}
+.search{flex:1 1 220px;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sync{margin-left:auto;font-size:12.5px;color:var(--mute)}
+/* board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:14px;overflow-x:auto;padding-bottom:30px}
+.col{background:var(--panel2);border-radius:16px;padding:10px;min-height:300px}
+.col.drop{outline:2px dashed var(--accent)}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;font:800 15px Archivo}
+.colh span{font:600 12px Inter;background:var(--panel);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.card{display:grid;grid-template-columns:62px minmax(0,1fr);gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;margin-bottom:9px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--accent)}
+.card img{width:62px;height:110px;object-fit:cover;border-radius:8px;background:#0b2a20}
+.card h3{font:700 14.5px/1.25 Inter;margin:2px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;font-size:11.5px;color:var(--mute);align-items:center}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;color:#0b1f18}
+.when{font-weight:600;color:var(--ink)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-bottom:30px}
+.dow{font-size:12px;font-weight:700;color:var(--mute);padding:0 4px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:128px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.day.out{opacity:.35}
+.day .n{font-size:12px;font-weight:700;color:var(--mute)}
+.day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ev{display:flex;gap:6px;align-items:center;background:var(--panel2);border-radius:8px;padding:4px;border:0;text-align:left;width:100%;font-size:12px;font-weight:600;line-height:1.2}
+.ev img{width:26px;height:46px;object-fit:cover;border-radius:5px;flex:none}
+.monthh{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.monthh h2{font-size:26px;font-weight:900}
+.monthh button{border:1px solid var(--line);background:var(--panel);border-radius:10px;width:44px;height:44px;font-size:18px}
+/* library */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;padding-bottom:30px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;text-align:left}
+.tile .th{position:relative;aspect-ratio:9/16;background:#0b2a20}
+.tile .th img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .th .dur{position:absolute;right:8px;bottom:8px;background:#000a;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.tile .th .no{position:absolute;left:8px;top:8px;background:var(--lime);color:#0b1f18;font:900 14px Archivo;border-radius:7px;padding:3px 8px}
+.tile .tb{padding:10px 12px 12px}
+.tile h3{font:700 14px/1.3 Inter;margin:0 0 6px}
+/* strategy */
+.strat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding-bottom:40px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.box h2{font-size:22px;font-weight:900;margin-bottom:10px}
+.box p,.box li{color:var(--mute)}.box b{color:var(--ink)}
+.rows .r{display:grid;grid-template-columns:120px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.rows .t{height:14px;border-radius:7px;background:var(--panel2);overflow:hidden}.rows .t i{display:block;height:100%}
+.src{font-size:13px}.src a{color:var(--accent)}
+/* drawer */
+dialog{border:0;padding:0;border-radius:20px;background:var(--panel);color:var(--ink);width:min(1040px,96vw);max-height:94vh}
+dialog::backdrop{background:#020c08c0}
+.dl{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.player{background:#000;display:flex;align-items:center;justify-content:center;position:relative}
+.player video{width:100%;max-height:94vh;aspect-ratio:9/16;display:block;background:#000}
+.side{padding:20px 22px;overflow:auto;max-height:94vh;display:flex;flex-direction:column;gap:14px}
+.side h2{font-size:26px;font-weight:900}
+.x{position:sticky;top:0;align-self:flex-end;border:0;background:var(--panel2);border-radius:10px;width:44px;height:44px;font-size:20px;margin-bottom:-44px}
+.lab{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.lab button{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;min-height:32px}
+.txt{background:var(--panel2);border-radius:12px;padding:11px 13px;white-space:pre-wrap;font-size:14.5px}
+.hook{font:800 19px/1.25 Archivo}
+.tags{color:var(--accent);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld select,.fld input,.fld textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;min-height:44px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metrics input{width:100%}
+.save{background:var(--lime);color:#0b1f18;border:0;border-radius:12px;font-weight:800;padding:12px 18px;min-height:46px}
+.save:disabled{opacity:.5}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px}
+.facts div span{display:block;color:var(--mute);font-size:11.5px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.note{font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.dl{grid-template-columns:1fr}.player video{max-height:60vh;width:auto;margin:0 auto}.strat{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cal{grid-template-columns:1fr}.dow{display:none}.day.out,.day.empty{display:none}.day{min-height:0}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <div class="logo" aria-hidden="true">9</div>
+   <div class="brand"><b>Bay 9 content hub</b><span>Indoor golf · short-form pipeline</span></div>
+   <nav class="tabs" aria-label="Views">
+    <a href="#board">Pipeline</a><a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#strategy">Strategy</a>
+   </nav>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>20 edited videos, one a day from 17 Dec to 5 Jan</h1>
+    <p>Each one is cut from the six simulator clips, with captions, sound design and the real launch-monitor numbers. Open a card to watch it, copy the caption and hashtags, and move it to Posted.</p>
+   </div>
+   <div class="kpis" id="kpis"></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="tools">
+  <input class="search" id="q" type="search" placeholder="Search titles, hooks, hashtags" aria-label="Search">
+  <div id="filters" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  <span class="sync" id="sync"></span>
+ </div>
+ <section id="v-board"><div class="board" id="kb"></div></section>
+ <section id="v-calendar" hidden><div class="monthh"><button id="prev" aria-label="Previous month">‹</button><h2 id="mname"></h2><button id="next" aria-label="Next month">›</button></div><div class="cal" id="cal"></div></section>
+ <section id="v-library" hidden><div class="grid" id="lib"></div></section>
+ <section id="v-strategy" hidden><div class="strat" id="strat"></div></section>
+</main>
+<dialog id="dlg" aria-label="Video details"><div class="dl"><div class="player"><video id="vid" controls playsinline loop preload="metadata"></video></div><div class="side" id="side"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="seed">{"items": [{"id": "01-pov-dark-at-5pm", "n": 1, "title": "POV: It's dark at 5pm and you still got your reps in", "short": "POV dark at 5pm", "pillar": "Promo", "format": "POV / relatable", "goal": "Conversion", "platforms": ["TikTok", "Reels"], "hook": "POV: it's dark at 5pm ❄️", "caption": "Sun sets at 4:45. Your swing doesn't have to. ☀️⛳ Always 72° and sunny inside Bay 9 — book a winter bay tonight.", "tags": ["#golfsimulator", "#indoorgolf", "#wintergolf", "#golftok", "#golfswing", "#afterwork"], "cta": "Book a winter bay", "sound": "Original lo-fi bed + live strikes", "sources": "IMG_3050, copy_52185D3C, IMG_2526, IMG_3049", "dur": 20.8, "size": "5.9 MB", "date": "2026-12-21", "time": "18:30", "stage": "Approved", "video": "v/01-pov-dark-at-5pm.mp4", "poster": "p/01-pov-dark-at-5pm.jpg"}, {"id": "02-asmr-pure-strikes", "n": 2, "title": "ASMR: 6 pure strikes (sound on)", "short": "ASMR strikes", "pillar": "ASMR", "format": "Sound-first compilation", "goal": "Watch time / shares", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "🔊 sound ON", "caption": "No music. No talking. Just compression. 🔊 Which strike sounded best — 1 to 6?", "tags": ["#golfasmr", "#asmr", "#puresound", "#golfsimulator", "#golftok", "#satisfying"], "cta": "Comment your favorite strike", "sound": "Original audio only (boosted)", "sources": "IMG_3050, IMG_2526, copy_52185D3C, IMG_3049, d66e1d67 clip", "dur": 11.4, "size": "4.4 MB", "date": "2026-12-19", "time": "10:00", "stage": "Scheduled", "video": "v/02-asmr-pure-strikes.mp4", "poster": "p/02-asmr-pure-strikes.jpg"}, {"id": "03-258-yard-drive", "n": 3, "title": "Wait for the number: 258.5-yard drive", "short": "258.5 yd reveal", "pillar": "Data reveal", "format": "Delayed reveal", "goal": "Watch time", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "wait for the number…", "caption": "Waited for the launch monitor and it did NOT disappoint. 258.5 yds, 152.4 mph ball speed. 🚀 Think you can beat it?", "tags": ["#longdrive", "#golfsimulator", "#driver", "#ballspeed", "#golftok", "#launchmonitor"], "cta": "Beat 258.5 — book a bay", "sound": "Hype trap bed + slow-mo impact", "sources": "IMG_3050", "dur": 15.2, "size": "4.4 MB", "date": "2026-12-17", "time": "18:30", "stage": "Scheduled", "video": "v/03-258-yard-drive.mp4", "poster": "p/03-258-yard-drive.jpg"}, {"id": "04-best-vs-worst-drive", "n": 4, "title": "Best vs worst drive — same guy, same session", "short": "Best vs worst", "pillar": "Data reveal", "format": "Best vs worst", "goal": "Comments", "platforms": ["TikTok", "Reels"], "hook": "WORST drive of the session 💀", "caption": "From 79.8 yds to 258.5 yds in the same session. Golf is a humbling sport. 😅 What changed?", "tags": ["#golffail", "#golfsimulator", "#slice", "#driver", "#golftok", "#golfhumor"], "cta": "Comment what changed", "sound": "Hype bed + record scratch", "sources": "IMG_3050", "dur": 14.0, "size": "4.1 MB", "date": "2026-12-26", "time": "10:00", "stage": "Ready for review", "video": "v/04-best-vs-worst-drive.mp4", "poster": "p/04-best-vs-worst-drive.jpg"}, {"id": "05-slowmo-swing-breakdown", "n": 5, "title": "Iron swing breakdown in slow-mo", "short": "Slow-mo breakdown", "pillar": "Education", "format": "Freeze-frame breakdown", "goal": "Saves", "platforms": ["Reels", "Shorts", "TikTok"], "hook": "Iron swing, frame by frame", "caption": "Address → Top → Impact → Finish. Save this and compare your own swing positions. 📌", "tags": ["#golfswing", "#slowmotion", "#golftips", "#ironplay", "#golfsimulator", "#swinganalysis"], "cta": "Save + compare", "sound": "Cinematic pad + shutter clicks", "sources": "IMG_2526", "dur": 13.1, "size": "2.7 MB", "date": "2026-12-28", "time": "07:30", "stage": "Ready for review", "video": "v/05-slowmo-swing-breakdown.mp4", "poster": "p/05-slowmo-swing-breakdown.jpg"}, {"id": "06-rate-this-swing", "n": 6, "title": "Rate this swing 1–10", "short": "Rate this swing", "pillar": "Engagement", "format": "Rate my swing", "goal": "Comments", "platforms": ["TikTok", "Reels"], "hook": "Rate this swing 1–10 👇", "caption": "Be honest. 1 to 10 — what are we giving this one? 👇 (239.9 yds, 147.4 mph ball speed)", "tags": ["#ratemyswing", "#golfswing", "#driver", "#golfsimulator", "#golftok"], "cta": "Comment a number", "sound": "Lo-fi bed", "sources": "IMG_3050", "dur": 13.9, "size": "3.6 MB", "date": "2026-12-23", "time": "18:30", "stage": "Ready for review", "video": "v/06-rate-this-swing.mp4", "poster": "p/06-rate-this-swing.jpg"}, {"id": "07-driver-vs-iron-sound", "n": 7, "title": "Driver vs iron — which sounds better? (split screen)", "short": "Driver vs iron sound", "pillar": "ASMR", "format": "Split-screen A/B", "goal": "Comments", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "🔊 Which sounds better?", "caption": "Driver crack or iron compression? 🔊 Left or right — pick one. 👇", "tags": ["#golfasmr", "#golfsimulator", "#driver", "#irons", "#golftok", "#thisorthat"], "cta": "Comment driver or iron", "sound": "Original audio only", "sources": "IMG_3050, IMG_2526, IMG_3049, copy_52185D3C", "dur": 9.4, "size": "2.9 MB", "date": "2026-12-27", "time": "10:00", "stage": "Ready for review", "video": "v/07-driver-vs-iron-sound.mp4", "poster": "p/07-driver-vs-iron-sound.jpg"}, {"id": "08-1hr-session-in-20s", "n": 8, "title": "Full sim session in 20 seconds (hyperlapse)", "short": "Session hyperlapse", "pillar": "Behind the scenes", "format": "Hyperlapse", "goal": "Reach", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "a full session, sped up", "caption": "Tee up. Swing. Check the numbers. Repeat. ⏩ The whole session in 20 seconds.", "tags": ["#golfsimulator", "#timelapse", "#golfpractice", "#indoorgolf", "#golftok"], "cta": "Book your hour", "sound": "Upbeat house bed", "sources": "IMG_3050", "dur": 24.2, "size": "8.2 MB", "date": "2026-12-25", "time": "11:00", "stage": "Ready for review", "video": "v/08-1hr-session-in-20s.mp4", "poster": "p/08-1hr-session-in-20s.jpg"}, {"id": "09-golf-sim-truths", "n": 9, "title": "Things nobody tells you about golf sims", "short": "Sim truths", "pillar": "Education", "format": "Listicle", "goal": "Saves / shares", "platforms": ["TikTok", "Reels"], "hook": "Things nobody tells you about golf sims", "caption": "4 things you only learn after your first sim session. #3 is your lower back. 😂", "tags": ["#golfsimulator", "#indoorgolf", "#golftips", "#golfhumor", "#golftok", "#beginnergolf"], "cta": "Share with your golf group", "sound": "Lo-fi bed", "sources": "IMG_3050, IMG_2526, IMG_3048, IMG_3049", "dur": 17.5, "size": "5.2 MB", "date": "2027-01-03", "time": "10:00", "stage": "Ready for review", "video": "v/09-golf-sim-truths.mp4", "poster": "p/09-golf-sim-truths.jpg"}, {"id": "10-smash-factor-explained", "n": 10, "title": "Smash factor explained in 15 seconds", "short": "Smash factor", "pillar": "Education", "format": "Explainer", "goal": "Saves", "platforms": ["Shorts", "Reels", "TikTok"], "hook": "What is smash factor?", "caption": "Smash factor = ball speed ÷ club speed. 1.42 vs 0.72 — same guy, same club. Center contact is free distance. 📈", "tags": ["#smashfactor", "#golftips", "#launchmonitor", "#golfsimulator", "#driver", "#golfdata"], "cta": "Save for your next range session", "sound": "Cinematic bed", "sources": "IMG_3050", "dur": 13.8, "size": "3.8 MB", "date": "2026-12-22", "time": "07:30", "stage": "Approved", "video": "v/10-smash-factor-explained.mp4", "poster": "p/10-smash-factor-explained.jpg"}, {"id": "11-slice-vs-fade-data", "n": 11, "title": "Slice vs fade: the data doesn't lie", "short": "Slice vs fade", "pillar": "Education", "format": "Data comparison", "goal": "Saves", "platforms": ["Shorts", "Reels", "TikTok"], "hook": "Same golfer. Same driver.", "caption": "Slice: face 18.9° open → 121.9 yds. Fade: face 6.2° open → 239.9 yds. Your clubface is the steering wheel. 🎯", "tags": ["#slice", "#golftips", "#clubface", "#launchmonitor", "#golfsimulator", "#driver"], "cta": "Save + book a data session", "sound": "House bed", "sources": "IMG_3050", "dur": 14.0, "size": "4.0 MB", "date": "2027-01-02", "time": "10:00", "stage": "Ready for review", "video": "v/11-slice-vs-fade-data.mp4", "poster": "p/11-slice-vs-fade-data.jpg"}, {"id": "12-wait-for-it-247", "n": 12, "title": "Wait for it… (247-yard drive, slow build)", "short": "Wait for it 247", "pillar": "Data reveal", "format": "Suspense build", "goal": "Watch time", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "wait for it…", "caption": "Heartbeat on. 247 yards off. ❤️‍🔥 Turn your sound up for this one.", "tags": ["#golfsimulator", "#driver", "#longdrive", "#golftok", "#satisfying", "#slowmo"], "cta": "Chase your number", "sound": "Cinematic + heartbeat", "sources": "IMG_3049", "dur": 14.5, "size": "4.4 MB", "date": "2026-12-30", "time": "18:30", "stage": "Ready for review", "video": "v/12-wait-for-it-247.mp4", "poster": "p/12-wait-for-it-247.jpg"}, {"id": "13-perfect-loop", "n": 13, "title": "Perfect loop: one pure iron (watch it 3x)", "short": "Perfect loop", "pillar": "ASMR", "format": "Seamless loop", "goal": "Rewatches", "platforms": ["TikTok", "Reels"], "hook": "how many times did you watch?", "caption": "One swing. On repeat. 🔁 Be honest — how many loops?", "tags": ["#golfasmr", "#loop", "#ironplay", "#golfswing", "#satisfying", "#golfsimulator"], "cta": "Comment loop count", "sound": "Original audio", "sources": "IMG_2526", "dur": 3.1, "size": "0.9 MB", "date": "2026-12-24", "time": "11:00", "stage": "Ready for review", "video": "v/13-perfect-loop.mp4", "poster": "p/13-perfect-loop.jpg"}, {"id": "14-holiday-gift-card", "n": 14, "title": "Holiday gift: the golfer who has everything", "short": "Gift cards", "pillar": "Promo", "format": "Seasonal gift promo", "goal": "Conversion", "platforms": ["Reels", "TikTok", "Facebook"], "hook": "the golfer who has everything 🎁", "caption": "Stuck on a gift for the golfer in your life? Give them 72° and sunny all winter. 🎄 Bay 9 e-gift cards — link in bio.", "tags": ["#golfgifts", "#giftideas", "#christmasgift", "#golfsimulator", "#indoorgolf", "#holidaygifts"], "cta": "Buy a gift card", "sound": "House bed", "sources": "IMG_2526, IMG_3050", "dur": 11.8, "size": "4.0 MB", "date": "2026-12-18", "time": "18:30", "stage": "Scheduled", "video": "v/14-holiday-gift-card.mp4", "poster": "p/14-holiday-gift-card.jpg"}, {"id": "15-tour-the-bay", "n": 15, "title": "Tour the bay in 15 seconds", "short": "Tour the bay", "pillar": "Promo", "format": "Venue tour", "goal": "Conversion", "platforms": ["Reels", "TikTok", "Facebook"], "hook": "POV: you walk into Bay 9", "caption": "Alpine range, full courses, launch-monitor data on every swing. Bring 1–4 friends. 🏌️ Book in bio.", "tags": ["#golfsimulator", "#indoorgolf", "#golflounge", "#thingstodo", "#datenight", "#golftok"], "cta": "Book a bay", "sound": "House bed", "sources": "IMG_3050, IMG_2526, IMG_3048, IMG_3049", "dur": 14.8, "size": "4.4 MB", "date": "2027-01-05", "time": "18:30", "stage": "Ready for review", "video": "v/15-tour-the-bay.mp4", "poster": "p/15-tour-the-bay.jpg"}, {"id": "16-which-iron-was-best", "n": 16, "title": "4 iron shots — which was best?", "short": "Which iron?", "pillar": "Engagement", "format": "Pick one", "goal": "Comments", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "4 iron shots. Which was best? 🤔", "caption": "Four swings, one winner. Judge the strike — 1, 2, 3 or 4? 👇", "tags": ["#golfswing", "#ironplay", "#golfsimulator", "#golftok", "#golfchallenge"], "cta": "Comment 1–4", "sound": "Lo-fi bed + live strikes", "sources": "copy_52185D3C, IMG_2526", "dur": 13.4, "size": "4.1 MB", "date": "2026-12-31", "time": "18:30", "stage": "Ready for review", "video": "v/16-which-iron-was-best.mp4", "poster": "p/16-which-iron-was-best.jpg"}, {"id": "17-every-golfer-at-the-sim", "n": 17, "title": "Every golfer at the sim be like…", "short": "Every golfer…", "pillar": "Humor", "format": "Relatable skit", "goal": "Shares", "platforms": ["TikTok", "Reels"], "hook": "every golfer at the sim:", "caption": "\"That one doesn't count.\" — every golfer, every session. 😂 Tag the friend who says this.", "tags": ["#golfhumor", "#golfmemes", "#golfsimulator", "#golftok", "#relatable"], "cta": "Tag your golf buddy", "sound": "Hype bed + scratch", "sources": "IMG_3048, IMG_3050", "dur": 16.0, "size": "4.7 MB", "date": "2026-12-20", "time": "10:00", "stage": "Approved", "video": "v/17-every-golfer-at-the-sim.mp4", "poster": "p/17-every-golfer-at-the-sim.jpg"}, {"id": "18-winter-league-launch", "n": 18, "title": "Winter league starts January — leaderboard tease", "short": "Winter league", "pillar": "Promo", "format": "Event announcement", "goal": "Signups", "platforms": ["Reels", "TikTok", "Facebook"], "hook": "BAY 9 WINTER LEAGUE ❄️", "caption": "Weekly nights. Live leaderboard. Longest drive to beat right now: 258.5 yds. 🏆 Winter league starts January — sign up in bio.", "tags": ["#golfleague", "#golfsimulator", "#indoorgolf", "#wintergolf", "#golfcommunity"], "cta": "Sign up for league", "sound": "Hype bed", "sources": "IMG_3049, IMG_3050", "dur": 12.2, "size": "3.1 MB", "date": "2026-12-29", "time": "18:30", "stage": "Ready for review", "video": "v/18-winter-league-launch.mp4", "poster": "p/18-winter-league-launch.jpg"}, {"id": "19-tempo-check", "n": 19, "title": "Tempo check: tour 3:1 vs this swing", "short": "Tempo check", "pillar": "Education", "format": "Swing analysis", "goal": "Saves", "platforms": ["Shorts", "Reels", "TikTok"], "hook": "Tempo check ⏱️", "caption": "Tour tempo is roughly 3:1 (backswing:downswing). This swing measured 0.45s back, 0.35s down ≈ 1.3:1. Film yours and count the frames. 🎥", "tags": ["#golftempo", "#golftips", "#swinganalysis", "#golfswing", "#golfsimulator"], "cta": "Save + film your tempo", "sound": "Cinematic + metronome ticks", "sources": "IMG_3050", "dur": 12.6, "size": "3.1 MB", "date": "2027-01-04", "time": "07:30", "stage": "Ready for review", "video": "v/19-tempo-check.mp4", "poster": "p/19-tempo-check.jpg"}, {"id": "20-pick-your-vibe", "n": 20, "title": "Mountain range vs parkland hole — pick your vibe", "short": "Pick your vibe", "pillar": "Engagement", "format": "This or that", "goal": "Comments", "platforms": ["TikTok", "Reels", "Shorts"], "hook": "Pick your vibe 👇", "caption": "Snowy alpine range or tree-lined parkland? 🏔️ vs 🌲 You can play both at Bay 9 — which one first?", "tags": ["#thisorthat", "#golfsimulator", "#golfcourse", "#indoorgolf", "#golftok"], "cta": "Comment A or B", "sound": "Lo-fi bed + live strikes", "sources": "IMG_2526, IMG_3050, copy_52185D3C, IMG_3049, d66e1d67 clip, IMG_3048", "dur": 11.2, "size": "3.4 MB", "date": "2027-01-01", "time": "11:00", "stage": "Ready for review", "video": "v/20-pick-your-vibe.mp4", "poster": "p/20-pick-your-vibe.jpg"}], "strategy": {"why": ["The six clips are two sessions on a launch-monitor simulator: an alpine range hit with irons and a parkland hole hit with driver. Ten of the driver swings end on a shot-data screen, so the edits use the real numbers (best 258.5 yds at 152.4 mph ball speed, worst a 79.8-yard slice).", "Golf short-form that travels leans on surprising outcomes, quick tips and comparisons, with a hook in the first second, captions that work on mute and one clear call to action. TikTok reports over 8.7M #golf posts, so a clear niche angle matters: data, sound and winter.", "It is mid-December, so the calendar front-loads gift cards and the shortest-day angle (21 Dec), then turns to the January winter league."], "rules": ["9:16, 1080×1920, 30 fps, 9–24 s; hook text on screen by 0.1 s.", "Text kept inside the safe zone (top 15% and bottom 20% are left for the app UI).", "Cuts land on the strike: impact found from the audio transient, then flash, shake or slow-mo on the hit.", "Every sound is original: live strike audio plus four music beds and effects synthesised for this pack, so nothing gets muted for licensing.", "Real launch-monitor numbers only; nothing invented.", "Lime progress bar and Bay 9 mark on every piece; branded end card on promos and data reveals."], "plan": ["One post a day for 20 days, 17 Dec to 5 Jan, cross-posted to TikTok, Reels and Shorts.", "Weekdays 18:30 (after-work bookings), education at 07:30, weekends and holidays late morning.", "Log views, saves and bookings after 48 hours; re-cut the top two formats in week 3.", "Pin #03 (258.5 yds) on TikTok and #14 (gift cards) on Instagram until 24 Dec.", "Bay 9 is a placeholder brand: swap the name, handle and end card for the real venue before posting."], "sources": [["TikTok newsroom: GolfTok", "https://newsroom.tiktok.com/golftok-inspiring-a-new-generation-of-swingers?lang=en-AU"], ["Traackr: golfcore on TikTok", "https://www.traackr.com/blog/golfcore-tiktok-what-brands-should-know"], ["AutoClip: golf clip channels 2026", "https://autoclip.dev/blog/golf-clip-channel-guide"], ["Teebly: marketing an indoor golf business", "https://teebly.io/resources/indoor-golf-business-marketing"], ["HubSpot: short-form video trends", "https://blog.hubspot.com/marketing/short-form-video-trends"], ["Aussiegolfer: going viral with sim mini-golf", "https://aussiegolfer.com.au/how-to-go-viral-on-tiktok-by-playing-mini-golf"]]}}</script>
+<script type="application/json" id="state">{"rev": 0, "items": {}}</script>
+<script>
+{
+const SEED = JSON.parse(document.getElementById('seed').textContent);
+let state = JSON.parse(document.getElementById('state').textContent);
+const STAGES = ['Ready for review', 'Approved', 'Scheduled', 'Posted'];
+const PCOL = {'Promo':'#c6ff3d','ASMR':'#7fd3ff','Data reveal':'#ffcf4a','Education':'#9cf2c4','Engagement':'#ff9ec4','Humor':'#ffb36b','Behind the scenes':'#c9b6ff'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let artifact = null, dirty = false, filter = 'All', q = '', month = null, openId = null;
+try { const ls = localStorage.getItem('bay9hub'); if (ls) { const o = JSON.parse(ls); if (o && o.rev > (state.rev||0)) state = o; } } catch (e) {}
+const st = id => state.items[id] || (state.items[id] = {});
+const fmtDur = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const parseD = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd); };
+const fmtDay = d => parseD(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('on'), 1800); };
+function list() {
+  return SEED.items.filter(it => (filter==='All' || it.pillar===filter) && (!q || (it.title+' '+it.hook+' '+it.caption+' '+it.tags.join(' ')).toLowerCase().includes(q)))
+    .sort((a,b) => (st(a.id).date||a.date).localeCompare(st(b.id).date||b.date));
+}
+function kpis() {
+  const n = SEED.items.length, tot = SEED.items.reduce((s,i)=>s+i.dur,0);
+  const posted = SEED.items.filter(i=>(st(i.id).stage||i.stage)==='Posted').length;
+  const views = SEED.items.reduce((s,i)=>s+(+st(i.id).views||0),0);
+  const pill = {}; SEED.items.forEach(i=>pill[i.pillar]=(pill[i.pillar]||0)+1);
+  $('kpis').innerHTML = `<div class="kpi"><b>${n}</b><span>videos edited</span></div><div class="kpi"><b>${fmtDur(tot)}</b><span>total runtime</span></div><div class="kpi"><b>${posted}/${n}</b><span>posted</span></div><div class="kpi"><b>${views.toLocaleString()}</b><span>views logged</span></div>
+   <div class="mix">${Object.entries(pill).map(([p,c])=>`<i style="width:${c/n*100}%;background:${PCOL[p]}" title="${esc(p)}: ${c}"></i>`).join('')}</div>
+   <div class="legend">${Object.entries(pill).map(([p,c])=>`<span><i style="background:${PCOL[p]}"></i>${esc(p)} ${c}</span>`).join('')}</div>`;
+}
+function filters() {
+  const ps = ['All', ...Object.keys(PCOL).filter(p=>SEED.items.some(i=>i.pillar===p))];
+  $('filters').innerHTML = ps.map(p=>`<button class="chip" aria-pressed="${p===filter}" data-f="${esc(p)}">${esc(p)}</button>`).join('');
+}
+const pillHtml = p => `<span class="pill" style="background:${PCOL[p]}">${esc(p)}</span>`;
+function board() {
+  const items = list();
+  $('kb').innerHTML = STAGES.map(s => {
+    const its = items.filter(i => (st(i.id).stage||i.stage) === s);
+    return `<div class="col" data-stage="${s}"><div class="colh">${s}<span>${its.length}</span></div>${its.map(i=>`
+      <button class="card" draggable="true" data-id="${i.id}"><img src="${i.poster}" alt="" loading="lazy"><div><h3>${esc(i.title)}</h3>
+      <div class="meta">${pillHtml(i.pillar)}<span class="when">${fmtDay(st(i.id).date||i.date)} · ${esc(st(i.id).time||i.time)}</span><span>${fmtDur(i.dur)}</span><span>${esc(i.platforms.join(' · '))}</span></div></div></button>`).join('')}</div>`;
+  }).join('');
+}
+function calendar() {
+  const items = list();
+  if (!month) month = parseD(SEED.items.map(i=>st(i.id).date||i.date).sort()[0]);
+  const y = month.getFullYear(), m = month.getMonth();
+  $('mname').textContent = month.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  const first = new Date(y,m,1), start = new Date(y,m,1-((first.getDay()+6)%7));
+  const today = new Date(); const tk = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  let h = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for (let k=0;k<42;k++) {
+    const d = new Date(start); d.setDate(start.getDate()+k);
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const evs = items.filter(i=>(st(i.id).date||i.date)===key);
+    const out = d.getMonth()!==m;
+    h += `<div class="day${out?' out':''}${evs.length?'':' empty'}${key===tk?' today':''}" data-day="${key}"><div class="n">${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</div>${evs.map(i=>`<button class="ev" data-id="${i.id}" draggable="true"><img src="${i.poster}" alt=""><span>${esc(st(i.id).time||i.time)}<br>${esc(i.short)}</span></button>`).join('')}</div>`;
+  }
+  $('cal').innerHTML = h;
+}
+function library() {
+  $('lib').innerHTML = list().map(i=>`<button class="tile" data-id="${i.id}"><div class="th"><img src="${i.poster}" alt="" loading="lazy"><span class="no">${i.n}</span><span class="dur">${fmtDur(i.dur)}</span></div><div class="tb"><h3>${esc(i.title)}</h3><div class="meta">${pillHtml(i.pillar)}<span>${esc(i.format)}</span></div></div></button>`).join('');
+}
+function strategy() {
+  const S = SEED.strategy;
+  const pill = {}; SEED.items.forEach(i=>pill[i.pillar]=(pill[i.pillar]||0)+1); const mx = Math.max(...Object.values(pill));
+  const goal = {}; SEED.items.forEach(i=>goal[i.goal]=(goal[i.goal]||0)+1); const gx = Math.max(...Object.values(goal));
+  $('strat').innerHTML = `
+   <div class="box"><h2>Lead with data and sound: they are what this footage does best</h2>${S.why.map(p=>`<p>${p}</p>`).join('')}</div>
+   <div class="box"><h2>Content mix</h2><div class="rows">${Object.entries(pill).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${c/mx*100}%;background:${PCOL[p]}"></i></div><b>${c}</b></div>`).join('')}</div>
+     <h2 style="margin-top:18px">What each post is for</h2><div class="rows">${Object.entries(goal).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${c/gx*100}%;background:var(--accent)"></i></div><b>${c}</b></div>`).join('')}</div></div>
+   <div class="box"><h2>House rules used in every edit</h2><ul>${S.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+   <div class="box"><h2>Posting plan</h2><ul>${S.plan.map(r=>`<li>${r}</li>`).join('')}</ul><p class="src">Research: ${S.sources.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</p></div>`;
+}
+function renderAll() { kpis(); filters(); board(); calendar(); library(); if (!$('strat').innerHTML) strategy(); syncNote(); }
+function syncNote() { $('sync').textContent = dirty ? 'Saving…' : (artifact ? 'Changes are saved to this page for everyone' : 'Changes are saved in this browser'); }
+// views
+function route() {
+  const v = (location.hash||'#board').slice(1);
+  const ok = ['board','calendar','library','strategy'].includes(v) ? v : 'board';
+  for (const k of ['board','calendar','library','strategy']) $('v-'+k).hidden = k!==ok;
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current', a.getAttribute('href')==='#'+ok ? 'page' : 'false'));
+  $('q').parentElement.style.display = ok==='strategy' ? 'none' : '';
+}
+addEventListener('hashchange', route);
+// persistence
+let saveT = null;
+function commit(msg) {
+  state.rev = (state.rev||0) + 1;
+  try { localStorage.setItem('bay9hub', JSON.stringify(state)); } catch (e) {}
+  renderAll(); if (msg) toast(msg);
+  if (!artifact) return;
+  dirty = true; syncNote(); clearTimeout(saveT);
+  saveT = setTimeout(publish, 1200);
+}
+async function publish() {
+  try {
+    const src = await (await fetch('index.html', {cache:'no-store'})).text();
+    const json = JSON.stringify(state).replace(/</g, '\\u003c');
+    const out = src.replace(/(<script type="application\/json" id="state">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b);
+    await artifact.publish(out);
+  } catch (e) { dirty = false; syncNote(); }
+}
+// drawer
+function openItem(id) {
+  const i = SEED.items.find(x=>x.id===id); if (!i) return; openId = id;
+  const s = st(id);
+  const v = $('vid'); v.src = i.video; v.poster = i.poster;
+  const tags = i.tags.join(' ');
+  $('side').innerHTML = `<button class="x" id="close" aria-label="Close">✕</button>
+   <div><div class="meta" style="margin-bottom:8px">${pillHtml(i.pillar)}<span>#${i.n} · ${esc(i.format)} · ${fmtDur(i.dur)}</span></div><h2>${esc(i.title)}</h2></div>
+   <div><div class="lab">On-screen hook</div><div class="txt hook">${esc(i.hook)}</div></div>
+   <div><div class="lab">Caption <button data-copy="cap">Copy caption + tags</button></div><div class="txt">${esc(i.caption)}</div></div>
+   <div><div class="lab">Hashtags <button data-copy="tags">Copy</button></div><div class="txt tags">${esc(tags)}</div></div>
+   <div class="facts"><div><span>Goal</span>${esc(i.goal)}</div><div><span>Call to action</span>${esc(i.cta)}</div><div><span>Platforms</span>${esc(i.platforms.join(', '))}</div><div><span>Sound</span>${esc(i.sound)}</div><div><span>Cut from</span>${esc(i.sources)}</div><div><span>File</span>1080×1920 · ${esc(i.size)}</div></div>
+   <div class="two"><label class="fld"><span class="lab">Stage</span><select id="f-stage">${STAGES.map(x=>`<option ${x===(s.stage||i.stage)?'selected':''}>${x}</option>`).join('')}</select></label>
+     <label class="fld"><span class="lab">Post date</span><input id="f-date" type="date" value="${esc(s.date||i.date)}"></label>
+     <label class="fld"><span class="lab">Post time</span><input id="f-time" type="time" value="${esc(s.time||i.time)}"></label>
+     <label class="fld"><span class="lab">Live link</span><input id="f-url" type="url" placeholder="https://" value="${esc(s.url||'')}"></label></div>
+   <div><div class="lab">Results after 48 hours</div><div class="metrics">${['views','likes','comments','shares','saves','bookings'].map(k=>`<label class="fld"><span class="lab">${k[0].toUpperCase()+k.slice(1)}</span><input id="f-${k}" inputmode="numeric" value="${esc(s[k]||'')}"></label>`).join('')}</div></div>
+   <label class="fld"><span class="lab">Notes</span><textarea id="f-notes" rows="3" placeholder="Revision requests, what worked…">${esc(s.notes||'')}</textarea></label>
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="save" id="f-save">Save changes</button><span class="note">Video and cover image are in the hub's v/ and p/ folders.</span></div>`;
+  const d = $('dlg'); if (!d.open) d.showModal();
+  v.play().catch(()=>{});
+}
+function saveItem() {
+  const s = st(openId);
+  for (const k of ['stage','date','time','url','views','likes','comments','shares','saves','bookings','notes']) { const e = $('f-'+k); if (e) s[k] = e.value.trim(); }
+  if (s.url && !/^https:\/\//.test(s.url)) s.url = '';
+  commit('Saved');
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-id],[data-f],[data-copy],#close,#f-save,#prev,#next');
+  if (!t) return;
+  if (t.id==='close') { $('dlg').close(); return; }
+  if (t.id==='f-save') { saveItem(); return; }
+  if (t.id==='prev' || t.id==='next') { month = new Date(month.getFullYear(), month.getMonth()+(t.id==='next'?1:-1), 1); calendar(); return; }
+  if (t.dataset.f) { filter = t.dataset.f; renderAll(); return; }
+  if (t.dataset.copy) {
+    const i = SEED.items.find(x=>x.id===openId);
+    const text = t.dataset.copy==='cap' ? i.caption + '\n\n' + i.tags.join(' ') : i.tags.join(' ');
+    try { await navigator.clipboard.writeText(text); toast('Copied'); } catch (_) { toast('Copy blocked: select the text instead'); }
+    return;
+  }
+  if (t.dataset.id) openItem(t.dataset.id);
+});
+$('dlg').addEventListener('close', () => { $('vid').pause(); openId = null; });
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); renderAll(); });
+// drag & drop between stages and days
+document.addEventListener('dragstart', e => { const c = e.target.closest('[data-id]'); if (c) e.dataTransfer.setData('text/plain', c.dataset.id); });
+document.addEventListener('dragover', e => { const z = e.target.closest('.col,.day'); if (z) { e.preventDefault(); z.classList.add('drop'); } });
+document.addEventListener('dragleave', e => { const z = e.target.closest('.col,.day'); if (z) z.classList.remove('drop'); });
+document.addEventListener('drop', e => {
+  const z = e.target.closest('.col,.day'); if (!z) return; e.preventDefault(); z.classList.remove('drop');
+  const id = e.dataTransfer.getData('text/plain'); if (!id) return;
+  if (z.dataset.stage) { st(id).stage = z.dataset.stage; commit('Moved to ' + z.dataset.stage); }
+  if (z.dataset.day) { st(id).date = z.dataset.day; commit('Rescheduled to ' + fmtDay(z.dataset.day)); }
+});
+// boot
+const hot = window.claude?.hot;
+const start = d => { if (d && d.state && (d.state.rev||0) >= (state.rev||0)) state = d.state; route(); renderAll(); if (d && d.open) openItem(d.open); };
+hot?.snapshot?.(() => ({ state, open: openId }));
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+window.claude?.use?.('artifact').then(a => { artifact = a; syncNote(); }).catch(()=>{});
+}
+</script>
+</body>
+</html>

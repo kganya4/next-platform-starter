@@ -47,14 +47,16 @@ _Last updated: M0 (Foundation)._
 
 ## Reference prototype
 
-- `reference/property-viewer.html` (current, D-023 to D-025): "The Linden", a sample fourplex of
+- `reference/property-viewer.html` (current, D-023 to D-026): "The Linden", a sample fourplex of
   townhomes in Oklahoma City.
-  - Opens on a rendered intro (hero) with key facts, then the viewer.
+  - Opens on an intro with a looping drone flight (rendered) and key facts, then the viewer.
   - Property view: choosing a home opens a card with Walk in, 3D or Plan.
   - 3D cutaway: tap a room to step inside it.
   - Walk through: an analog stick, tap-to-walk and room buttons, with pathfinding across both floors.
     There is a mini map and a tape measure.
-  - 360° photos fade in at ten spots. A "Live 3D" switch turns them off.
+  - 360° photos at 16 spots; in photo mode every move glides between them. "Live 3D" walks freely.
+  - Book a tour: home and tour type, day and time, details, confirmation with a calendar file
+    (sample times; nothing is sent).
   - Dark, glass theme.
 - `reference/render/`: renders the 360° photos and stills from the same model (Blender Cycles and
   Open Image Denoise, both free). The output is in `reference/assets/`.

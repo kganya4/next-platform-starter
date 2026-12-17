@@ -252,3 +252,24 @@ inside. Changes:
 - **Fix:** the street was drawn under the lawn and never showed. It now sits above it.
 
 Images live in `reference/assets/`. A new property means re-running `reference/render` for its spots.
+
+## D-026 Photo mode glides between photos; tour booking; drone intro
+
+The founder's phone recording showed that walking with the stick dropped the view to the plain live
+model between photo spots. So the 3D didn't match the renders. Changes:
+
+- **Photo mode stays photo-real.** In "360° photo" mode the stick, floor taps and room buttons glide
+  from spot to spot. The two photos are projected on room-sized spheres around where each was
+  taken, and cross-faded, so near walls move with you and the view never falls back to the model.
+  Routes go through other spots when the target is out of sight, and up the stair (16 spots now,
+  including both ends of the stair). "Live 3D" keeps free walking anywhere.
+- **Book a tour is a real flow:** home and tour type (self-guided, agent, live video) → day and time
+  → details → confirmation with an "Add to calendar" file.
+  - Every visitor gets the same questions; nothing asks about protected characteristics. Service
+    and assistance animals are stated not to be pets.
+  - Times are marked "Sample times". This page has no booking server, so the confirmation says the
+    request was not sent; the live product posts the same answers to the leasing inbox.
+- **Drone intro.** The hero plays a slow, silent, looping aerial flight rendered in Blender (the lawn
+  extended to a hazy horizon, leafy trees), with the street rendering as poster and fallback. It
+  pauses off-screen and for reduced motion. The hero is shorter so the viewer starts sooner.
+- **Fix:** a long press on the viewer's controls no longer pops up the phone's copy menu.

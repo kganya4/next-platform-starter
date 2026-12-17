@@ -619,27 +619,6 @@
         padding: 10px 4px;
         line-height: 1.5;
       }
-      .sheet {
-        position: fixed;
-        inset: auto 0 0 0;
-        background: #fff;
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -10px 40px rgb(0 0 0 / 0.2);
-        padding: 20px;
-        max-width: 560px;
-        margin: 0 auto;
-        z-index: 5;
-      }
-      .sheet h2 {
-        margin: 0 0 6px;
-        font-size: 18px;
-      }
-      .sheet p {
-        margin: 0 0 12px;
-        color: var(--muted);
-        font-size: 14px;
-        line-height: 1.5;
-      }
       .sr {
         position: absolute;
         width: 1px;
@@ -788,8 +767,7 @@
         background: #59636a !important;
         color: #fff !important;
       }
-      .enter,
-      .sheet {
+      .enter {
         background: rgb(15 20 23 / 0.9) !important;
         color: var(--text);
         border: 1px solid rgb(255 255 255 / 0.12);
@@ -836,14 +814,15 @@
         position: relative;
         border-radius: 24px;
         overflow: hidden;
-        min-height: min(78vh, 720px);
-        margin-bottom: 14px;
+        min-height: min(64vh, 600px);
+        margin-bottom: 12px;
         display: flex;
         align-items: flex-end;
         background: linear-gradient(160deg, #1b262b, #0b1013);
         isolation: isolate;
       }
-      .hero img {
+      .hero img,
+      .hero video {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -853,6 +832,15 @@
         z-index: -2;
         transform: scale(1.06);
         animation: drift 18s ease-out forwards;
+      }
+      .hero video {
+        animation: none;
+        transform: none;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+      }
+      .hero video.on {
+        opacity: 1;
       }
       .hero::before {
         content: "";
@@ -1056,10 +1044,39 @@
       @media (max-width: 700px) {
         .hero {
           border-radius: 0;
-          min-height: 82vh;
+          min-height: 0;
+          height: min(68svh, 600px);
+          margin-bottom: 6px;
+        }
+        .hero h1 {
+          margin: 8px 0 6px;
+        }
+        .hero p.lede {
+          font-size: 15px;
+          margin-bottom: 14px;
         }
         .stats {
           grid-template-columns: repeat(2, auto);
+          gap: 6px 26px;
+          margin-bottom: 16px;
+        }
+        #heroExplore {
+          display: none;
+        }
+        .hero img,
+        .hero video {
+          object-position: 50% 50%;
+        }
+        .stats dt {
+          font-size: 9.5px;
+        }
+        .stats dd {
+          font-size: 14px;
+        }
+        .cta .btn {
+          min-height: 46px;
+          padding: 0 16px;
+          font-size: 14px;
         }
         .stick {
           width: 108px;
@@ -1080,6 +1097,329 @@
           top: 54px !important;
         }
       }
+      /* --- tour booking -------------------------------------------------------------------------- */
+      .book {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        background: rgb(3 6 8 / 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+      }
+      .book[hidden] {
+        display: none;
+      }
+      .book-in {
+        width: min(560px, 100%);
+        max-height: min(760px, calc(100dvh - 32px));
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #121a1e, #0c1114);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        border-radius: 22px;
+        box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+        color: var(--text);
+        overflow: hidden;
+      }
+      .book-in header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px 22px 6px;
+      }
+      .book-in h2 {
+        margin: 2px 0 0;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .book-ey {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .book-x {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--raise);
+        color: var(--text);
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .book-steps {
+        display: flex;
+        gap: 6px;
+        list-style: none;
+        margin: 10px 22px 4px;
+        padding: 0;
+      }
+      .book-steps li {
+        flex: 1;
+        font-size: 11px;
+        color: var(--muted);
+        padding-top: 7px;
+        border-top: 3px solid var(--line);
+      }
+      .book-steps li.on {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      .book-body {
+        padding: 12px 22px 4px;
+        overflow: auto;
+        flex: 1;
+      }
+      .book-body h3 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        margin: 14px 0 8px;
+      }
+      .book-body h3:first-child {
+        margin-top: 4px;
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+        text-align: left;
+        padding: 13px 14px;
+        margin-bottom: 8px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--raise);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+      }
+      .opt[aria-checked="true"] {
+        border-color: var(--accent);
+        background: rgb(143 227 200 / 0.08);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .opt b {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+      .opt span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+      .opt .ic {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgb(255 255 255 / 0.06);
+        font-size: 18px;
+        color: var(--text);
+      }
+      .pickrow {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .pick {
+        flex: none;
+        min-width: 64px;
+        padding: 9px 10px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--raise);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        text-align: center;
+        cursor: pointer;
+        line-height: 1.3;
+      }
+      .pick small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .pick[aria-checked="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+      }
+      .pick[aria-checked="true"] small {
+        color: var(--on-accent);
+      }
+      .pick:disabled {
+        opacity: 0.35;
+        text-decoration: line-through;
+        cursor: default;
+      }
+      .times {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 8px;
+      }
+      .fld {
+        display: grid;
+        min-width: 0;
+        gap: 6px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        font: inherit;
+        font-size: 16px;
+        color: var(--text);
+        background: var(--raise);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 12px;
+      }
+      .fld textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .fld input:focus-visible,
+      .fld select:focus-visible,
+      .fld textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.45;
+        margin: 4px 0 10px;
+      }
+      .chk input {
+        width: 18px;
+        height: 18px;
+        margin-top: 1px;
+        accent-color: var(--accent);
+      }
+      .sum {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .sum div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .sum div:first-child {
+        border-top: 0;
+      }
+      .sum dt {
+        color: var(--muted);
+      }
+      .sum dd {
+        margin: 0;
+        text-align: right;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 8px 0;
+      }
+      .sampleban {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #f3dfb7;
+        background: rgb(217 189 140 / 0.12);
+        border: 1px solid rgb(217 189 140 / 0.35);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin: 6px 0 12px;
+      }
+      .done-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--on-accent);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+        margin: 6px 0 10px;
+      }
+      .next-steps {
+        margin: 6px 0 12px;
+        padding-left: 18px;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .book-err {
+        margin: 0 22px;
+        min-height: 0;
+        color: #ffb4a8;
+        font-size: 13px;
+      }
+      .book-err:empty {
+        display: none;
+      }
+      .book-in footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 22px 18px;
+        border-top: 1px solid var(--line);
+      }
+      .book-in footer .btn.primary {
+        min-width: 150px;
+      }
+      @media (max-width: 640px) {
+        .book {
+          place-items: end stretch;
+          padding: 0;
+        }
+        .book-in {
+          width: 100%;
+          border-radius: 22px 22px 0 0;
+          max-height: 92dvh;
+        }
+      }
+      /* a long press on the viewer or its controls must not pop up the phone's text menu */
+      #viewer .stage,
+      #viewer .foot,
+      #viewer .tabs,
+      button {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
     </style>
     <script type="importmap">
       {
@@ -1098,6 +1438,19 @@
       </div>
       <section class="hero" aria-labelledby="heroH">
         <img src="assets/hero-street.jpg" alt="" onerror="this.remove()" />
+        <video
+          id="heroVid"
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero-drone.jpg"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="assets/hero-drone.mp4" type="video/mp4" />
+          <source src="assets/hero-drone.webm" type="video/webm" />
+        </video>
         <div class="chipline" aria-hidden="true"><span>Rendering</span><span>Sample property</span></div>
         <div class="hero-in">
           <div class="eyebrow">Plaza District · Oklahoma City</div>
@@ -1126,6 +1479,7 @@
           </dl>
           <div class="cta">
             <button class="btn primary" id="heroWalk">Step inside</button>
+            <button class="btn ghost" id="heroTour">Book a tour</button>
             <button class="btn ghost" id="heroExplore">Explore the property</button>
           </div>
         </div>
@@ -1238,10 +1592,23 @@
         time you pick. Furniture is for scale. Prices shown are the total monthly cost with required fees.
       </p>
     </div>
-    <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetH">
-      <h2 id="sheetH"></h2>
-      <p id="sheetP"></p>
-      <button class="btn primary" id="sheetClose">Got it</button>
+    <div class="book" id="book" hidden>
+      <div class="book-in" role="dialog" aria-modal="true" aria-labelledby="bookH">
+        <header>
+          <div>
+            <div class="book-ey" id="bookEy"></div>
+            <h2 id="bookH">Book a tour</h2>
+          </div>
+          <button class="book-x" id="bookX" aria-label="Close">✕</button>
+        </header>
+        <ol class="book-steps" id="bookSteps" aria-label="Steps"></ol>
+        <div class="book-body" id="bookBody"></div>
+        <p class="book-err" id="bookErr" role="alert"></p>
+        <footer>
+          <button class="btn" id="bookBack">Back</button>
+          <button class="btn primary" id="bookNext">Continue</button>
+        </footer>
+      </div>
     </div>
 
     <script type="module">
@@ -4177,6 +4544,7 @@
         $("viewsw").hidden = !inside || photo.avail === false;
         $("peek").hidden = true;
         photo.alpha = 0;
+        hop.legs = null;
         $("enter").hidden = !(prop && enterOpen);
         $("zoomBox").hidden = inside;
         $("hint").textContent = HINTS[mode];
@@ -4715,6 +5083,11 @@
           if (tap && e.type === "pointerup") {
             const f = pickFloor(e);
             if (f) {
+              if (photoNav() && spotHere()) {
+                const fl = f.L === 2 ? (f.p.y > FH / 2 ? 1 : 0) : f.L;
+                const sp = nearSpot({ ...f, L: fl }) ?? nearestSpot(fl, f.x, f.y);
+                if (sp && hopTo(sp, { turn: true })) return;
+              }
               const sp = photo.on ? nearSpot(f) : null;
               if (sp) goTo(sp.fl, sp.p[0], sp.p[1], { fast: true });
               else goTo(f.L, f.x, f.y);
@@ -4842,7 +5215,22 @@
           f -= joy.y * k;
           s += joy.x * k;
           // walking sideways or diagonally turns the view toward where you are going
-          if (-joy.y > -0.35) look.yaw -= joy.x * k * 1.25 * dt;
+          if (-joy.y > -0.35 && !photoNav()) look.yaw -= joy.x * k * 1.25 * dt;
+        }
+        if (photoNav() && (hop.legs || spotHere()) && !mv.path) {
+          // photo mode: every move is a glide between photo spots
+          if (hop.legs) hopStep(dt);
+          else {
+            const kx = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0),
+              ky =
+                (keys.has("s") || keys.has("arrowdown") ? 1 : 0) -
+                (keys.has("w") || keys.has("arrowup") ? 1 : 0);
+            const jx = jm > 0.12 ? joy.x : kx,
+              jy = jm > 0.12 ? joy.y : ky;
+            if (Math.hypot(jx, jy) > 0.5) hopByStick(jx, jy, dt);
+            else if (Math.hypot(jx, jy) > 0.12) look.yaw -= jx * 1.2 * dt;
+          }
+          f = s = 0;
         }
         if (f || s) mv.path = null;
         if (mv.yawTo !== null && turnToward(mv.yawTo, 3.4, dt)) {
@@ -4889,9 +5277,11 @@
       }
       let cursorFade = 0;
 
-      // --- 360° photos: path-traced panoramas at fixed spots, shown when you stand on one ------------
-      // The same model is rendered in Blender (reference/render). Standing on a spot fades the photo in;
-      // moving fades back to the live model, so you can roam freely and still see the photo-real view.
+      // --- 360° photos: path-traced panoramas at fixed spots ------------------------------------------
+      // The same model is rendered in Blender (reference/render). In photo mode you always stand on a
+      // spot: the stick, taps and room buttons glide you spot to spot, the two photos projected on
+      // room-sized spheres and cross-faded, so the view never drops to the plain live model. "Live 3D"
+      // keeps free walking anywhere.
       const PHOTO_SPOTS = [
         { key: "front", p: [0.95, 0.75], fl: 0 },
         { key: "living", p: [2.7, 3.2], fl: 0 },
@@ -4903,6 +5293,19 @@
         { key: "pbath", p: [1.95, 4.6], fl: 1 },
         { key: "bed2", p: [2.8, 7.6], fl: 1 },
         { key: "bath2", p: [4.4, 8.8], fl: 1 },
+        { key: "living2", p: [4.9, 1.4], fl: 0 },
+        { key: "foot", p: [5.85, 3.4], fl: 0 },
+        { key: "kitchen2", p: [3.8, 8.1], fl: 0 },
+        { key: "landing", p: [4.6, 7.1], fl: 1 },
+        { key: "primary2", p: [1.3, 1.0], fl: 1 },
+        { key: "bed2b", p: [2.7, 9.4], fl: 1 },
+      ];
+      // the stair joins the two floors: foot of the stair → up the flight → landing
+      const STAIR_HOP = [
+        [5.85, 3.4, 0],
+        [5.85, 4.0, 0],
+        [5.85, 7.45, FH],
+        [4.6, 7.1, FH],
       ];
       const SPOT_OF = {
         "Front door": "front",
@@ -4917,9 +5320,21 @@
       };
       const PANO_YAW = -Math.PI / 2; // Blender's panorama faces plan north at the image centre
       const spotByKey = (k) => PHOTO_SPOTS.find((s) => s.key === k);
-      const photo = { on: true, avail: null, alpha: 0, spot: null, ready: false, tex: {} };
+      const photo = {
+        on: true,
+        avail: null,
+        alpha: 0,
+        spot: null,
+        ready: false,
+        tex: {},
+        got: {},
+        bad: new Set(),
+      };
+      const hop = { legs: null, i: 0, t: 0, dur: 1, turn: false, yaw: null, wait: false };
+      const HOP_R = 3.4; // photo sphere radius while gliding: about a room, so near walls move right
       let panoScene,
         panoSphere,
+        panoB,
         spotScene,
         dollTap = null;
       const spotRings = [];
@@ -4930,10 +5345,17 @@
             (t) => {
               t.colorSpace = THREE.SRGBColorSpace;
               t.anisotropy = 4;
+              photo.got[key] = t;
               res(t);
             },
             undefined,
-            rej,
+            (err) => {
+              // a spot without its photo drops out of the glide routes
+              photo.bad.add(key);
+              SPOT_GRAPH = null;
+              if (hop.legs?.some((l) => l.to.key === key || l.from.key === key)) hop.legs = null;
+              rej(err);
+            },
           ),
         );
         return photo.tex[key];
@@ -4954,6 +5376,11 @@
         );
         panoSphere.rotation.y = PANO_YAW;
         panoScene.add(panoSphere);
+        panoB = new THREE.Mesh(g, panoSphere.material.clone());
+        panoB.rotation.y = PANO_YAW;
+        panoB.renderOrder = 1;
+        panoB.visible = false;
+        panoScene.add(panoB);
         spotScene = new THREE.Scene();
         for (const sp of PHOTO_SPOTS) {
           const mat = (o) =>
@@ -5009,8 +5436,204 @@
         }
         return best;
       }
+      const photoNav = () => photo.on && photo.avail === true && state.mode === "walk" && !cine;
+      const spotEye = (sp, e = sp.fl * FH) => new THREE.Vector3(lx(sp.p[0]) + uOff(), e + 1.58, lz(sp.p[1]));
+      let SPOT_GRAPH = null;
+      function spotGraph() {
+        if (SPOT_GRAPH) return SPOT_GRAPH;
+        const G = new Map(PHOTO_SPOTS.map((s) => [s.key, []]));
+        for (const a of PHOTO_SPOTS)
+          for (const b of PHOTO_SPOTS) {
+            if (a === b || a.fl !== b.fl || photo.bad.has(a.key) || photo.bad.has(b.key)) continue;
+            const d = Math.hypot(b.p[0] - a.p[0], b.p[1] - a.p[1]);
+            if (d > 6.5) continue;
+            if (navLine(a.fl, a.p, b.p))
+              G.get(a.key).push({
+                to: b,
+                d,
+                pts: [
+                  [...a.p, a.fl * FH],
+                  [...b.p, b.fl * FH],
+                ],
+              });
+            else {
+              // out of sight: a short way round through a doorway still counts, along the walking path
+              const P = findPath(a.fl, a.p[0], a.p[1], b.fl, b.p[0], b.p[1]);
+              if (!P) continue;
+              const pts = [
+                [...a.p, a.fl * FH],
+                ...P.slice(1, -1).map((q) => [q.x, q.y, a.fl * FH]),
+                [...b.p, b.fl * FH],
+              ];
+              let len = 0;
+              for (let i = 1; i < pts.length; i++)
+                len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+              if (len < Math.min(1.7 * d, 7.5)) G.get(a.key).push({ to: b, d: len, pts });
+            }
+          }
+        const up = STAIR_HOP.map((q) => q.slice()),
+          len = (P) =>
+            P.reduce((d, q, i) => (i ? d + Math.hypot(q[0] - P[i - 1][0], q[1] - P[i - 1][1]) : 0), 0);
+        if (!photo.bad.has("foot") && !photo.bad.has("landing"))
+          G.get("foot").push({ to: spotByKey("landing"), d: len(up), pts: up });
+        if (!photo.bad.has("foot") && !photo.bad.has("landing"))
+          G.get("landing").push({ to: spotByKey("foot"), d: len(up), pts: up.slice().reverse() });
+        return (SPOT_GRAPH = G);
+      }
+      function hopRoute(from, to) {
+        const G = spotGraph(),
+          dist = new Map([[from.key, 0]]),
+          prev = new Map(),
+          open = new Set([from.key]);
+        while (open.size) {
+          let k = null;
+          for (const q of open) if (k === null || dist.get(q) < dist.get(k)) k = q;
+          open.delete(k);
+          if (k === to.key) break;
+          for (const e of G.get(k)) {
+            const nd = dist.get(k) + e.d + 0.6; // a small cost per stop keeps routes to few hops
+            if (nd < (dist.get(e.to.key) ?? Infinity)) {
+              dist.set(e.to.key, nd);
+              prev.set(e.to.key, { k, e });
+              open.add(e.to.key);
+            }
+          }
+        }
+        if (!prev.has(to.key)) return null;
+        const legs = [];
+        for (let k = to.key; k !== from.key; k = prev.get(k).k)
+          legs.unshift({ ...prev.get(k).e, from: spotByKey(prev.get(k).k) });
+        return legs;
+      }
+      const spotHere = () =>
+        photo.spot &&
+        Math.hypot(spotByKey(photo.spot).p[0] - walker.x, spotByKey(photo.spot).p[1] - walker.y) < 0.1
+          ? spotByKey(photo.spot)
+          : null;
+      // glide to a photo spot, through other spots if it is out of sight; false if we can't
+      function hopTo(to, opts = {}) {
+        const from = spotHere();
+        if (!from || !to) return false;
+        if (from === to) {
+          if (opts.yaw != null) mv.yawTo = opts.yaw;
+          return true;
+        }
+        const legs = hopRoute(from, to);
+        if (!legs) return false;
+        for (const l of legs) loadPano(l.to.key).catch(() => {});
+        Object.assign(hop, {
+          legs,
+          i: 0,
+          t: 0,
+          turn: !!opts.turn || legs.length > 1,
+          yaw: opts.yaw ?? null,
+          wait: true,
+        });
+        mv.path = null;
+        mv.yawTo = null;
+        return true;
+      }
+      function legPoint(pts, u) {
+        let L = 0;
+        for (let i = 1; i < pts.length; i++)
+          L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        let r = u * L;
+        for (let i = 1; i < pts.length; i++) {
+          const a = pts[i - 1],
+            b = pts[i],
+            d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          if (r <= d || i === pts.length - 1) {
+            const k = d ? Math.min(1, r / d) : 1;
+            return [
+              a[0] + (b[0] - a[0]) * k,
+              a[1] + (b[1] - a[1]) * k,
+              a[2] + (b[2] - a[2]) * k,
+              b[0] - a[0],
+              b[1] - a[1],
+            ];
+          }
+          r -= d;
+        }
+      }
+      function hopStep(dt) {
+        const leg = hop.legs[hop.i];
+        if (hop.wait) {
+          // start the leg once both photos are in memory
+          if (!photo.got[leg.from.key] || !photo.got[leg.to.key]) return;
+          hop.wait = false;
+          hop.t = 0;
+          hop.dur = THREE.MathUtils.clamp(0.45 + leg.d * 0.2, 0.7, 1.7) * (hop.legs.length > 1 ? 0.8 : 1);
+          panoSphere.material.map = photo.got[leg.from.key];
+          panoB.material.map = photo.got[leg.to.key];
+          panoSphere.material.needsUpdate = panoB.material.needsUpdate = true;
+        }
+        hop.t = Math.min(1, hop.t + dt / hop.dur);
+        const u = hop.t < 0.5 ? 2 * hop.t * hop.t : 1 - (-2 * hop.t + 2) ** 2 / 2;
+        const [x, y, e, dx, dy] = legPoint(leg.pts, u);
+        Object.assign(walker, { x, y, e });
+        if (hop.turn && !lookDrag && Math.hypot(dx, dy) > 0.01) turnToward(yawToward(dx, dy), 2.6, dt);
+        // the two photos sit on room-sized spheres around where each was taken
+        panoSphere.position.copy(spotEye(leg.from));
+        panoSphere.scale.setScalar(HOP_R / 30);
+        panoB.position.copy(spotEye(leg.to));
+        panoB.scale.setScalar(HOP_R / 30);
+        panoB.visible = true;
+        panoSphere.material.opacity = 1;
+        panoB.material.opacity = THREE.MathUtils.smoothstep(u, 0.2, 0.85);
+        if (hop.t >= 1) {
+          Object.assign(walker, { x: leg.to.p[0], y: leg.to.p[1], e: leg.to.fl * FH });
+          photo.spot = leg.to.key;
+          panoSphere.material.map = photo.got[leg.to.key];
+          panoSphere.material.needsUpdate = true;
+          photo.ready = true;
+          panoB.visible = false;
+          if (++hop.i < hop.legs.length) hop.wait = true;
+          else {
+            if (hop.yaw !== null) mv.yawTo = hop.yaw;
+            hop.legs = null;
+          }
+          updateWhere();
+        }
+      }
+      // the stick in photo mode: glide to the spot that lies the way you push
+      function hopByStick(jx, jy, dt) {
+        const from = spotHere();
+        if (!from) return;
+        const fx = -Math.sin(look.yaw),
+          fy = Math.cos(look.yaw),
+          rx = Math.cos(look.yaw),
+          ry = Math.sin(look.yaw);
+        const wx = fx * -jy + rx * jx,
+          wy = fy * -jy + ry * jx,
+          wa = Math.atan2(wy, wx);
+        let best = null,
+          bs = 0.95;
+        for (const e of spotGraph().get(from.key)) {
+          // the way the route heads first, about a metre out; routes round a corner rank a little lower
+          const q =
+            e.pts.find((q) => Math.hypot(q[0] - e.pts[0][0], q[1] - e.pts[0][1]) > 0.9) ?? e.pts.at(-1);
+          const a = Math.atan2(q[1] - e.pts[0][1], q[0] - e.pts[0][0]);
+          const sc =
+            Math.abs(angDiff(a, wa)) + e.d * 0.04 + (e.pts.length > 2 && e.to.fl === from.fl ? 0.2 : 0);
+          if (sc < bs) [best, bs] = [e, sc];
+        }
+        if (best) hopTo(best.to, { turn: Math.abs(jx) > 0.5 && -jy < 0.5 });
+        else look.yaw -= jx * 1.6 * dt; // nothing that way: turn on the spot
+      }
+      function nearestSpot(fl, x, y, seen = true) {
+        return PHOTO_SPOTS.filter(
+          (q) => q.fl === fl && !photo.bad.has(q.key) && (!seen || navLine(fl, [x, y], q.p)),
+        ).sort((p, q) => Math.hypot(p.p[0] - x, p.p[1] - y) - Math.hypot(q.p[0] - x, q.p[1] - y))[0];
+      }
       function updatePhoto(dt) {
         if (!panoScene) return;
+        if (hop.legs) {
+          photo.alpha = 1;
+          for (const r of spotRings) r.visible = false;
+          return;
+        }
+        panoB.visible = false;
+        panoSphere.scale.setScalar(1);
         const fl = walker.e > FH / 2 ? 1 : 0;
         const idle = !mv.path && !walker.moving && !cine;
         const here =
@@ -5048,10 +5671,12 @@
             !cine &&
             sp.fl === fl &&
             sp.key !== photo.spot &&
+            !photo.bad.has(sp.key) &&
             Math.hypot(sp.p[0] - walker.x, sp.p[1] - walker.y) < 9 &&
             navLine(fl, [walker.x, walker.y], sp.p);
           if (r.visible) {
             r.position.set(lx(sp.p[0]) + ox, sp.fl * FH + 0.02, lz(sp.p[1]));
+            r.scale.setScalar(walker.moving || mv.path ? 1 : 1.0 + 0.06 * Math.sin(performance.now() / 380));
             if (photo.spot) loadPano(sp.key).catch(() => {}); // preload the next photos
           }
         }
@@ -5065,11 +5690,7 @@
           if (photo.on) {
             // walk to the nearest photo spot you can see
             const fl = walker.e > FH / 2 ? 1 : 0;
-            const sp = PHOTO_SPOTS.filter((q) => q.fl === fl && navLine(fl, [walker.x, walker.y], q.p)).sort(
-              (p, q) =>
-                Math.hypot(p.p[0] - walker.x, p.p[1] - walker.y) -
-                Math.hypot(q.p[0] - walker.x, q.p[1] - walker.y),
-            )[0];
+            const sp = nearestSpot(fl, walker.x, walker.y) ?? nearestSpot(fl, walker.x, walker.y, false);
             if (sp) goTo(sp.fl, sp.p[0], sp.p[1], { fast: true });
           }
         });
@@ -5152,8 +5773,9 @@
         const d = controls.target.clone().sub(camera.position);
         const look = [f.x + d.x, f.y - d.z];
         const v = { p: [f.x, f.y], look, fl: f.L };
-        const sp = photo.on && photo.avail ? nearSpot({ ...f, x: f.x, y: f.y }) : null;
-        if (sp && !blocked(sp.p[0], sp.p[1], sp.fl * FH)) v.p = sp.p;
+        const sp =
+          photo.on && photo.avail ? (nearestSpot(f.L, f.x, f.y) ?? nearestSpot(f.L, f.x, f.y, false)) : null;
+        if (sp) v.p = sp.p;
         else if (blocked(f.x, f.y, f.L * FH)) {
           if (!NAV || NAV.furn !== state.furniture) buildNav();
           const c = nearestFree(f.L, f.x, f.y);
@@ -5182,6 +5804,7 @@
             const sp = photo.on && photo.avail !== false && SPOT_OF[label] && spotByKey(SPOT_OF[label]);
             const p = sp ? sp.p : v.p;
             const yaw = yawToward(v.look[0] - p[0], v.look[1] - p[1]);
+            if (sp && photoNav() && hopTo(sp, { yaw, turn: true })) return;
             goTo(v.fl, p[0], p[1], { yaw, fast: true, view: sp ? { ...v, p } : v });
           });
           box.appendChild(b);
@@ -5382,7 +6005,7 @@
         if (state.mode === "walk") placeMeasureLabel();
         adapt(dt);
         const walk = state.mode === "walk",
-          full = walk && photo.alpha >= 1;
+          full = walk && (photo.alpha >= 1 || !!hop.legs);
         if (!full) {
           if (composer && state.mode !== "property") composer.render();
           else renderer.render(scene, camera);
@@ -5459,7 +6082,7 @@
           .querySelectorAll("[data-go]")
           .forEach((b) =>
             b.addEventListener("click", () => {
-              if (b.dataset.go === "tour") openSheet();
+              if (b.dataset.go === "tour") openBook();
               else {
                 setMode(b.dataset.go);
                 stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
@@ -5482,15 +6105,347 @@
           if (fromUser) focusHome();
         } else setMode(state.mode, true);
       }
-      function openSheet() {
-        const h = homeOf(state.home);
-        $("sheetH").textContent =
-          h.status === "leased" ? `Join the waitlist for home ${h.id}` : `Book a tour of home ${h.id}`;
-        $("sheetP").textContent =
-          "In the live product this opens tour booking: pick self-guided, with an agent or by video, choose a time, and the request lands in Pankop's leasing inbox with your answers. This page is a sample.";
-        $("sheet").hidden = false;
-        $("sheetClose").focus();
+      // --- tour booking: type → time → details → done -----------------------------------------------
+      // Every visitor gets the same questions and the same times (fair housing: no steering, nothing
+      // about who you are). There is no booking server behind this sample page, so the last step says
+      // plainly that nothing was sent; the live product posts the same answers to the leasing inbox.
+      const TOUR_TYPES = [
+        {
+          k: "self",
+          ic: "🔑",
+          name: "Self-guided",
+          dur: 30,
+          text: "Let yourself in with a one-time smart-lock code. 30 minutes, any day 8 am – 8 pm. You confirm your ID on your phone first; ID images are checked and never kept.",
+        },
+        {
+          k: "agent",
+          ic: "👋",
+          name: "With a leasing agent",
+          dur: 30,
+          text: "A Pankop agent meets you at the door, shows you around and answers questions about the lease.",
+        },
+        {
+          k: "video",
+          ic: "📱",
+          name: "Live video tour",
+          dur: 20,
+          text: "An agent walks the home on a video call while you watch from anywhere and ask for close-ups.",
+        },
+      ];
+      const SLOTS = {
+        self: [
+          "8:00",
+          "9:00",
+          "10:00",
+          "11:00",
+          "12:00",
+          "13:00",
+          "14:00",
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:00",
+          "19:30",
+        ],
+        agent: ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30"],
+        video: ["9:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      };
+      const bk = { step: 0, wait: false, type: "self", home: "B", day: null, time: null, f: {} };
+      const fmtT = (t) => {
+        const [h, m] = t.split(":").map(Number);
+        return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+      };
+      const tourDays = () => {
+        const out = [],
+          d0 = new Date();
+        d0.setHours(0, 0, 0, 0);
+        for (let i = 0; i < 10; i++) {
+          const d = new Date(d0);
+          d.setDate(d0.getDate() + i);
+          out.push(d);
+        }
+        return out;
+      };
+      // sample availability: a fixed pattern (not anyone's real calendar), with past times greyed out
+      const slotTaken = (d, t) => {
+        if (d.toDateString() === new Date().toDateString()) {
+          const [h, m] = t.split(":").map(Number);
+          const now = new Date();
+          if (h * 60 + m < now.getHours() * 60 + now.getMinutes() + 90) return true;
+        }
+        return (d.getDate() * 7 + t.length * 3 + Number(t.split(":")[0])) % 5 === 0;
+      };
+      function openBook(homeId = state.home) {
+        const h = homeOf(homeId);
+        bk.wait = h.status === "leased";
+        bk.home = h.id;
+        bk.step = 0;
+        bk.time = null;
+        bk.day = null;
+        $("book").hidden = false;
+        renderBook();
+        bookLast = document.activeElement;
+        $("bookX").focus();
       }
+      let bookLast = null;
+      function closeBook() {
+        $("book").hidden = true;
+        (bookLast && document.contains(bookLast) ? bookLast : $("tourBtn")).focus();
+      }
+      const esc = (t) =>
+        String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      function renderBook() {
+        const h = homeOf(bk.home),
+          names = bk.wait ? ["You", "Done"] : ["Tour", "Time", "You", "Done"],
+          last = names.length - 1;
+        $("bookEy").textContent = `${PROPERTY.name} · Home ${h.id} · ${money(total(h))}/mo`;
+        $("bookH").textContent = bk.wait
+          ? bk.step === last
+            ? "You're on the list"
+            : "Join the waitlist"
+          : bk.step === last
+            ? "Tour requested"
+            : ["How would you like to tour?", "Pick a time", "Your details"][bk.step];
+        $("bookSteps").innerHTML = names
+          .map(
+            (n, i) =>
+              `<li class="${i <= bk.step ? "on" : ""}" ${i === bk.step ? 'aria-current="step"' : ""}>${n}</li>`,
+          )
+          .join("");
+        $("bookErr").textContent = "";
+        $("bookBack").style.visibility = bk.step > 0 && bk.step < last ? "visible" : "hidden";
+        $("bookNext").textContent =
+          bk.step === last
+            ? "Done"
+            : bk.step === last - 1
+              ? bk.wait
+                ? "Join waitlist"
+                : "Request tour"
+              : "Continue";
+        const B = $("bookBody");
+        const stepKey = bk.wait ? ["you", "done"][bk.step] : ["type", "time", "you", "done"][bk.step];
+        if (stepKey === "type") {
+          const avail = PROPERTY.homes.filter((x) => x.status !== "leased");
+          B.innerHTML = `<h3>Home</h3><div class="pickrow" role="radiogroup" aria-label="Home">${avail
+            .map(
+              (x) =>
+                `<button class="pick" role="radio" aria-checked="${x.id === bk.home}" data-home="${x.id}">Home ${x.id}<small>${money(total(x))}/mo</small></button>`,
+            )
+            .join("")}</div><h3>Tour type</h3><div role="radiogroup" aria-label="Tour type">${TOUR_TYPES.map(
+            (t) =>
+              `<button class="opt" role="radio" aria-checked="${t.k === bk.type}" data-type="${t.k}"><span class="ic" aria-hidden="true">${t.ic}</span><span><b>${t.name}</b><span>${t.text}</span></span></button>`,
+          ).join("")}</div>`;
+        } else if (stepKey === "time") {
+          const days = tourDays();
+          bk.day ??= days.find((d) => SLOTS[bk.type].some((t) => !slotTaken(d, t))) ?? days[1];
+          const wd = (d, i) =>
+            i === 0 ? "Today" : i === 1 ? "Tomorrow" : d.toLocaleDateString(undefined, { weekday: "short" });
+          B.innerHTML = `<h3>Day</h3><div class="pickrow" role="radiogroup" aria-label="Day">${days
+            .map(
+              (d, i) =>
+                `<button class="pick" role="radio" aria-checked="${d.getTime() === bk.day.getTime()}" data-day="${d.getTime()}">${wd(d, i)}<small>${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</small></button>`,
+            )
+            .join(
+              "",
+            )}</div><h3>Time <span class="badge" style="margin-left:6px">Sample times</span></h3><div class="times" role="radiogroup" aria-label="Time">${SLOTS[
+            bk.type
+          ]
+            .map((t) => {
+              const off = slotTaken(bk.day, t);
+              return `<button class="pick" role="radio" aria-checked="${bk.time === t}" data-time="${t}" ${off ? "disabled aria-disabled=true" : ""}>${fmtT(t)}</button>`;
+            })
+            .join(
+              "",
+            )}</div><p class="note">${TOUR_TYPES.find((t) => t.k === bk.type).dur} minutes · Central time · you can reschedule from the confirmation text</p>`;
+        } else if (stepKey === "you") {
+          const f = bk.f;
+          B.innerHTML = `${
+            bk.wait
+              ? `<p class="note" style="margin-top:0">Home ${h.id} is leased. We'll tell you first when it, or a home like it at ${PROPERTY.name}, comes up.</p>`
+              : ""
+          }<label class="fld">Full name<input id="fName" autocomplete="name" value="${esc(f.name ?? "")}" required></label>
+            <div class="two"><label class="fld">Mobile<input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(f.phone ?? "")}"></label>
+            <label class="fld">Email<input id="fEmail" type="email" autocomplete="email" value="${esc(f.email ?? "")}"></label></div>
+            <div class="two"><label class="fld">Move-in<select id="fMove">${[
+              "As soon as possible",
+              "Within 30 days",
+              "In 1–2 months",
+              "In 3+ months",
+              "Not sure yet",
+            ]
+              .map((o) => `<option ${f.move === o ? "selected" : ""}>${o}</option>`)
+              .join("")}</select></label>
+            <label class="fld">Pets<select id="fPets">${["No pets", "Dog", "Cat", "Dog and cat", "Other"]
+              .map((o) => `<option ${f.pets === o ? "selected" : ""}>${o}</option>`)
+              .join("")}</select></label></div>
+            <label class="fld">Anything you'd like us to know? (optional)<textarea id="fNote">${esc(f.note ?? "")}</textarea></label>
+            <label class="chk"><input type="checkbox" id="fText" ${f.text !== false ? "checked" : ""}> Text me the ${bk.wait ? "update" : "confirmation, the door code and a reminder"}. Reply STOP any time.</label>
+            <p class="note">We ask every visitor the same questions. Service and assistance animals are not pets and are always welcome.</p>`;
+        } else if (stepKey === "done") {
+          const f = bk.f,
+            t = TOUR_TYPES.find((x) => x.k === bk.type);
+          const when = bk.wait
+            ? ""
+            : `${bk.day.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} at ${fmtT(bk.time)}`;
+          B.innerHTML = `<div class="done-mark" aria-hidden="true">✓</div>
+            <div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Sample property:</b> this request was not sent anywhere. In the live product it goes straight to the owner's leasing inbox and you get a text and email confirmation.</span></div>
+            <dl class="sum">${[
+              ["Home", `${PROPERTY.name}, Home ${h.id}`],
+              ...(bk.wait
+                ? []
+                : [
+                    ["Tour", t.name],
+                    ["When", when],
+                  ]),
+              ["Total monthly cost", `${money(total(h))}/mo`],
+              ["Name", esc(f.name)],
+              ["Move-in", esc(f.move)],
+            ]
+              .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`)
+              .join("")}</dl>
+            ${
+              bk.wait
+                ? ""
+                : `<button class="btn" id="bookIcs">Add to calendar</button>
+            <ol class="next-steps">${
+              bk.type === "self"
+                ? "<li>Confirm your ID on your phone (2 minutes; images are never kept).</li><li>Your one-time door code arrives 15 minutes before your time.</li><li>Walk through at your pace — the code stops working after 30 minutes.</li>"
+                : bk.type === "agent"
+                  ? "<li>Your agent texts you the day before to confirm.</li><li>Meet at the front door of Home " +
+                    h.id +
+                    ".</li><li>Apply on the spot from your phone if you love it.</li>"
+                  : "<li>We text you a video link 10 minutes before.</li><li>Ask for any close-up — closets, water pressure, the view.</li><li>Apply from the same link when you're ready.</li>"
+            }</ol>`
+            }`;
+        }
+        // wire the choices
+        for (const b of B.querySelectorAll("[data-home]"))
+          b.onclick = () => {
+            bk.home = b.dataset.home;
+            renderBook();
+          };
+        for (const b of B.querySelectorAll("[data-type]"))
+          b.onclick = () => {
+            bk.type = b.dataset.type;
+            bk.time = null;
+            renderBook();
+          };
+        for (const b of B.querySelectorAll("[data-day]"))
+          b.onclick = () => {
+            bk.day = new Date(+b.dataset.day);
+            if (bk.time && slotTaken(bk.day, bk.time)) bk.time = null;
+            renderBook();
+            $("bookBody").querySelector(`[data-day="${b.dataset.day}"]`)?.focus();
+          };
+        for (const b of B.querySelectorAll("[data-time]"))
+          b.onclick = () => {
+            bk.time = b.dataset.time;
+            renderBook();
+            $("bookBody").querySelector(`[data-time="${b.dataset.time}"]`)?.focus();
+          };
+        $("bookIcs")?.addEventListener("click", downloadIcs);
+      }
+      function readFields() {
+        const v = (id) => $(id)?.value.trim() ?? "";
+        Object.assign(bk.f, {
+          name: v("fName"),
+          phone: v("fPhone"),
+          email: v("fEmail"),
+          move: v("fMove"),
+          pets: v("fPets"),
+          note: v("fNote"),
+          text: $("fText")?.checked,
+        });
+        const f = bk.f;
+        if (f.name.length < 2) return ["fName", "Please add your name."];
+        if (!f.phone && !f.email) return ["fPhone", "Add a mobile number or an email so we can confirm."];
+        if (f.phone && f.phone.replace(/\D/g, "").length < 10)
+          return ["fPhone", "That mobile number looks short."];
+        if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))
+          return ["fEmail", "That email doesn't look right."];
+        return null;
+      }
+      function bookNext() {
+        const names = bk.wait ? 2 : 4,
+          key = bk.wait ? ["you", "done"][bk.step] : ["type", "time", "you", "done"][bk.step];
+        if (key === "done") return closeBook();
+        if (key === "time" && !bk.time) return void ($("bookErr").textContent = "Pick a time to continue.");
+        if (key === "you") {
+          const bad = readFields();
+          if (bad) {
+            $("bookErr").textContent = bad[1];
+            $(bad[0]).focus();
+            return;
+          }
+        }
+        bk.step = Math.min(names - 1, bk.step + 1);
+        renderBook();
+        $("bookBody").scrollTop = 0;
+        $("bookNext").focus();
+      }
+      function downloadIcs() {
+        const h = homeOf(bk.home),
+          t = TOUR_TYPES.find((x) => x.k === bk.type);
+        const [hh, mm] = bk.time.split(":").map(Number);
+        const a = new Date(bk.day);
+        a.setHours(hh, mm, 0, 0);
+        const b = new Date(a.getTime() + t.dur * 60000);
+        const z = (d) =>
+          `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Pankop//Tour//EN",
+          "BEGIN:VEVENT",
+          `UID:${Date.now()}@pankop-sample`,
+          `DTSTAMP:${new Date()
+            .toISOString()
+            .replace(/[-:]/g, "")
+            .replace(/\.\d{3}/, "")}`,
+          `DTSTART;TZID=America/Chicago:${z(a)}`,
+          `DTEND;TZID=America/Chicago:${z(b)}`,
+          `SUMMARY:Tour of ${PROPERTY.name}, Home ${h.id} (${t.name.toLowerCase()})`,
+          `LOCATION:${PROPERTY.name}, ${PROPERTY.area}`,
+          `DESCRIPTION:Sample booking from the ${PROPERTY.name} viewer. ${money(total(h))}/mo total with required fees.`,
+          "END:VEVENT",
+          "END:VCALENDAR",
+        ].join("\r\n");
+        const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        const l = document.createElement("a");
+        l.href = url;
+        l.download = `tour-${PROPERTY.name.toLowerCase().replace(/\W+/g, "-")}-home-${h.id}.ics`;
+        l.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+      $("bookNext").addEventListener("click", bookNext);
+      $("bookBack").addEventListener("click", () => {
+        if (bk.step === 2 && !bk.wait) readFields();
+        bk.step = Math.max(0, bk.step - 1);
+        renderBook();
+      });
+      $("bookX").addEventListener("click", closeBook);
+      $("book").addEventListener("click", (e) => e.target === $("book") && closeBook());
+      $("book").addEventListener("keydown", (e) => {
+        if (e.key === "Escape") return closeBook();
+        if (e.key !== "Tab") return;
+        // keep focus inside the dialog
+        const f = [...$("book").querySelectorAll("button, input, select, textarea")].filter(
+          (x) =>
+            !x.disabled &&
+            x.offsetParent &&
+            x.style.visibility !== "hidden" &&
+            getComputedStyle(x).visibility !== "hidden",
+        );
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) {
+          e.preventDefault();
+          f[f.length - 1].focus();
+        } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) {
+          e.preventDefault();
+          f[0].focus();
+        }
+      });
 
       // --- controls wiring --------------------------------------------------------------------------
       document
@@ -5556,17 +6511,7 @@
         stage.style.height = document.fullscreenElement ? "calc(100vh - 190px)" : "";
         resize();
       });
-      $("tourBtn").addEventListener("click", openSheet);
-      $("sheetClose").addEventListener("click", () => {
-        $("sheet").hidden = true;
-        $("tourBtn").focus();
-      });
-      addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !$("sheet").hidden) {
-          $("sheet").hidden = true;
-          $("tourBtn").focus();
-        }
-      });
+      $("tourBtn").addEventListener("click", () => openBook());
 
       {
         const avail = PROPERTY.homes.filter((x) => x.status !== "leased");
@@ -5580,6 +6525,17 @@
           setTimeout(() => setMode("walk"), reduce ? 0 : 450);
         });
         $("heroExplore").addEventListener("click", toViewer);
+        $("heroTour").addEventListener("click", () => openBook());
+        // the drone flight: slow, silent and looping; a still image stands in until it can play
+        const v = $("heroVid");
+        v.addEventListener("playing", () => v.classList.add("on"));
+        v.addEventListener("error", () => v.remove(), true);
+        if (!reduce) {
+          v.play().catch(() => {});
+          new IntersectionObserver(([e]) =>
+            e.isIntersecting ? v.play().catch(() => {}) : v.pause(),
+          ).observe(v);
+        }
       }
       setSun();
       renderHomes();

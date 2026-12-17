@@ -2,3 +2,4 @@ model.glb
 *.exr
 *.png
 .viewer-debug.html
+exterior.glb

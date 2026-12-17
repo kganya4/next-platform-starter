@@ -227,3 +227,28 @@ no driveway. Changes:
   and denoised with Intel Open Image Denoise (free). See `reference/render/`. An AI video pass on
   top (as in tools such as Higgsfield) costs credits, so it waits for the founder's approval
   (zero-spend rule).
+
+## D-025 Hybrid walk-through: live model plus 360° photos, and a premium intro
+
+The founder found the live model plain next to the Blender stills, and the 3D cutaway had no way
+inside. Changes:
+
+- **360° photos.** Path-traced panoramas are rendered at ten spots in the home (Blender Cycles and
+  Open Image Denoise, free). When you stop on a spot, the photo fades in over the live model. When
+  you move, the live model returns. Glowing rings on the floor mark the other spots, and the room
+  buttons go to the spot for each room.
+  - Photo tours (Zillow 3D Home, Matterport) only hop between photos. This viewer lets you walk
+    anywhere and still get photo-quality views. A "Live 3D" switch turns the photos off.
+- **Analog stick** replaces the forward and turn buttons. Push in any direction to walk that way;
+  the view eases round when walking sideways.
+- **Tape measure.** Tap two points on any surface, including over a photo, to get the true
+  distance. The model is to scale, so this works; photo tours cannot do it.
+- **Step in from 3D.** Hovering a room in the cutaway shows "Step into …". Tapping it fades you
+  inside at that spot, or at the nearest photo spot.
+- **Intro and theme.** A full-bleed hero uses a rendered street view (marked "Rendering · Sample
+  property"), with price from, availability, layout and size, and buttons to step inside or explore.
+  The whole page moves to a dark, glass theme with a mint accent; the floor plan stays on light
+  paper for legibility.
+- **Fix:** the street was drawn under the lawn and never showed. It now sits above it.
+
+Images live in `reference/assets/`. A new property means re-running `reference/render` for its spots.

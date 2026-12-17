@@ -6,16 +6,20 @@
     <title>The Linden · Pankop Property Management</title>
     <style>
       :root {
-        --bg: #f5f3ef;
-        --card: #fff;
-        --text: #191816;
-        --muted: #6a655d;
-        --line: #e6e2da;
-        --pill: #f0ede7;
-        --accent: #1f3b33;
-        --accent-2: #b08a57;
+        --bg: #080b0d;
+        --card: #0f1417;
+        --raise: #161d21;
+        --text: #eef3f1;
+        --muted: #9aa8a4;
+        --line: #232c31;
+        --pill: #161d21;
+        --accent: #8fe3c8;
+        --on-accent: #062119;
+        --accent-2: #d9bd8c;
         --sample: #fde68a;
-        --ok: #1f7a4d;
+        --ok: #7fe0a6;
+        --glass: rgb(10 14 16 / 0.72);
+        color-scheme: dark;
         font-family:
           Inter,
           ui-sans-serif,
@@ -109,7 +113,7 @@
         text-decoration: underline;
         text-underline-offset: 2px;
       }
-      h1 {
+      .t1 {
         font-size: 22px;
         margin: 0;
         letter-spacing: -0.015em;
@@ -446,40 +450,6 @@
         background: var(--accent);
         color: #fff;
       }
-      .move {
-        position: absolute;
-        left: 50%;
-        bottom: 14px;
-        transform: translateX(-50%);
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-      .move button {
-        width: 46px;
-        height: 46px;
-        border-radius: 99px;
-        border: 1.5px solid rgb(255 255 255 / 0.85);
-        background: rgb(25 24 22 / 0.5);
-        color: #fff;
-        font-size: 20px;
-        cursor: pointer;
-        touch-action: none;
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
-      }
-      .move #fwd {
-        width: 64px;
-        height: 64px;
-        font-size: 26px;
-        background: rgb(255 255 255 / 0.96);
-        color: var(--text);
-        box-shadow: 0 2px 12px rgb(0 0 0 / 0.3);
-      }
-      .move #fwd[aria-pressed="true"] {
-        background: var(--accent);
-        color: #fff;
-      }
       .stage canvas.minimap {
         position: absolute;
         left: 12px;
@@ -711,7 +681,7 @@
         .hint {
           display: none;
         }
-        h1 {
+        .t1 {
           font-size: 19px;
         }
         .price b {
@@ -750,12 +720,364 @@
           width: 76px;
           height: 119px;
         }
-        .move {
+      }
+      }
+      /* ---- dark, glass theme ---- */
+      body {
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgb(143 227 200 / 0.07), transparent 60%),
+          var(--bg);
+      }
+      .brand .mark,
+      .btn.primary,
+      .tab[aria-pressed="true"] {
+        color: var(--on-accent);
+      }
+      .btn {
+        background: var(--raise);
+        color: var(--text);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        font-weight: 650;
+      }
+      .tab[aria-pressed="true"],
+      .tab[aria-selected="true"] {
+        background: var(--accent);
+        box-shadow: 0 0 0 1px rgb(143 227 200 / 0.35), 0 4px 18px rgb(143 227 200 / 0.18);
+      }
+      .pill,
+      .home {
+        background: var(--raise) !important;
+        color: var(--text);
+      }
+      .pill .dot::after {
+        background: var(--on-accent) !important;
+      }
+      .stage,
+      .loading {
+        background: #0b1013 !important;
+      }
+      .tag {
+        background: var(--glass) !important;
+        color: var(--text) !important;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .tag::after {
+        border-top-color: rgb(10 14 16 / 0.72) !important;
+      }
+      .tag .l {
+        background: var(--accent) !important;
+        color: var(--on-accent) !important;
+      }
+      .tag[aria-pressed="true"] {
+        background: var(--accent) !important;
+        color: var(--on-accent) !important;
+      }
+      .tag[aria-pressed="true"] .l {
+        background: var(--on-accent) !important;
+        color: var(--accent) !important;
+      }
+      .tag[aria-pressed="true"]::after {
+        border-top-color: var(--accent) !important;
+      }
+      .tag.leased .l {
+        background: #59636a !important;
+        color: #fff !important;
+      }
+      .enter,
+      .sheet {
+        background: rgb(15 20 23 / 0.9) !important;
+        color: var(--text);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .chip {
+        background: var(--glass) !important;
+        color: var(--text) !important;
+        border: 1px solid rgb(255 255 255 / 0.16) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .chip[aria-current="true"] {
+        background: var(--accent) !important;
+        color: var(--on-accent) !important;
+      }
+      .stage canvas.minimap {
+        background: rgb(10 14 16 / 0.78) !important;
+        border: 1px solid rgb(255 255 255 / 0.14);
+      }
+      .where {
+        background: var(--glass) !important;
+        border: 1px solid rgb(255 255 255 / 0.14);
+      }
+      .fade {
+        background: #0b1013 !important;
+      }
+      .card,
+      .panel {
+        background: linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px), var(--card);
+      }
+      #plan {
+        background: #f4f2ee !important;
+      }
+      .crumbs button {
+        color: var(--accent);
+      }
+      :focus-visible {
+        outline-color: var(--accent) !important;
+      }
+      /* ---- intro ---- */
+      .hero {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        min-height: min(78vh, 720px);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: flex-end;
+        background: linear-gradient(160deg, #1b262b, #0b1013);
+        isolation: isolate;
+      }
+      .hero img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 45%;
+        z-index: -2;
+        transform: scale(1.06);
+        animation: drift 18s ease-out forwards;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(0deg, rgb(8 11 13 / 0.96) 0%, rgb(8 11 13 / 0.55) 38%, rgb(8 11 13 / 0) 70%),
+          linear-gradient(90deg, rgb(8 11 13 / 0.55), transparent 55%);
+      }
+      @keyframes drift {
+        to {
+          transform: scale(1);
+        }
+      }
+      .hero-in {
+        padding: clamp(20px, 4vw, 48px);
+        max-width: 760px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 650;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: var(--accent);
+      }
+      .hero h1 {
+        font-size: clamp(44px, 8vw, 96px);
+        line-height: 0.95;
+        letter-spacing: -0.045em;
+        margin: 14px 0 12px;
+        font-weight: 700;
+      }
+      .hero p.lede {
+        font-size: clamp(16px, 2vw, 20px);
+        line-height: 1.45;
+        color: #d3dcd9;
+        margin: 0 0 22px;
+        max-width: 560px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        gap: 4px 28px;
+        margin: 0 0 24px;
+        justify-content: start;
+      }
+      .stats dt {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stats dd {
+        margin: 2px 0 0;
+        font-size: 17px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .cta .btn {
+        min-height: 50px;
+        padding: 0 22px;
+        font-size: 15px;
+        border-radius: 14px;
+      }
+      .btn.ghost {
+        background: rgb(255 255 255 / 0.08);
+        border-color: rgb(255 255 255 / 0.22);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .hero .chipline {
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .hero .chipline span {
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 99px;
+        background: var(--glass);
+        border: 1px solid rgb(255 255 255 / 0.14);
+        color: #dfe7e4;
+      }
+      /* ---- walk-through controls ---- */
+      .stick {
+        position: absolute;
+        left: 50%;
+        bottom: 16px;
+        width: 124px;
+        height: 124px;
+        margin-left: -62px;
+        border-radius: 99px;
+        background: radial-gradient(circle, rgb(255 255 255 / 0.06), rgb(10 14 16 / 0.55));
+        border: 1.5px solid rgb(255 255 255 / 0.35);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        touch-action: none;
+        cursor: grab;
+      }
+      .stick::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border-radius: 99px;
+        border: 1px dashed rgb(255 255 255 / 0.18);
+      }
+      .stick i {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 52px;
+        height: 52px;
+        margin: -26px 0 0 -26px;
+        border-radius: 99px;
+        background: radial-gradient(circle at 35% 30%, #fff, #cfe9e0);
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.45), 0 0 0 4px rgb(143 227 200 / 0.25);
+        transition: transform 0.12s ease;
+      }
+      .stick.on i {
+        transition: none;
+      }
+      .viewsw {
+        position: absolute;
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        background: var(--glass) !important;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .viewsw .tab {
+        min-height: 32px;
+        font-size: 13px;
+        padding: 0 12px;
+        color: #dfe7e4;
+      }
+      .viewsw .tab[aria-pressed="true"] {
+        color: var(--on-accent);
+      }
+      .peek {
+        position: absolute;
+        pointer-events: none;
+        transform: translate(-50%, calc(-100% - 14px));
+        background: var(--accent);
+        color: var(--on-accent);
+        font-size: 12.5px;
+        font-weight: 650;
+        padding: 6px 10px;
+        border-radius: 99px;
+        white-space: nowrap;
+        box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+      }
+      .mbtn {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        background: var(--glass) !important;
+        border: 1px solid rgb(255 255 255 / 0.16) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .mbtn[aria-pressed="true"] {
+        background: var(--accent) !important;
+        color: var(--on-accent) !important;
+      }
+      .mlabel {
+        position: absolute;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        color: #0b1013;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 5px 9px;
+        border-radius: 8px;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 4px 16px rgb(0 0 0 / 0.4);
+        white-space: nowrap;
+      }
+      @media (max-width: 700px) {
+        .hero {
+          border-radius: 0;
+          min-height: 82vh;
+        }
+        .stats {
+          grid-template-columns: repeat(2, auto);
+        }
+        .stick {
+          width: 108px;
+          height: 108px;
+          margin-left: -54px;
           bottom: 12px;
         }
-        .move #fwd {
-          width: 58px;
-          height: 58px;
+        .chips {
+          bottom: 132px !important;
+        }
+        .viewsw {
+          top: 10px;
+          left: auto;
+          right: 10px;
+          transform: none;
+        }
+        .where {
+          top: 54px !important;
         }
       }
     </style>
@@ -774,11 +1096,45 @@
         <span class="mark" aria-hidden="true">P</span><b>Pankop Property Management</b
         ><span class="badge" title="This is a sample property, not a live listing">Sample property</span>
       </div>
-      <div class="card">
+      <section class="hero" aria-labelledby="heroH">
+        <img src="assets/hero-street.jpg" alt="" onerror="this.remove()" />
+        <div class="chipline" aria-hidden="true"><span>Rendering</span><span>Sample property</span></div>
+        <div class="hero-in">
+          <div class="eyebrow">Plaza District · Oklahoma City</div>
+          <h1 id="heroH">The Linden</h1>
+          <p class="lede">
+            Four new townhomes. Walk every room, see the light at any hour, and pick your home before you ever
+            visit.
+          </p>
+          <dl class="stats">
+            <div>
+              <dt>From</dt>
+              <dd id="heroFrom"></dd>
+            </div>
+            <div>
+              <dt>Available</dt>
+              <dd id="heroAvail"></dd>
+            </div>
+            <div>
+              <dt>Layout</dt>
+              <dd>2 bed · 2.5 bath</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd id="heroSize"></dd>
+            </div>
+          </dl>
+          <div class="cta">
+            <button class="btn primary" id="heroWalk">Step inside</button>
+            <button class="btn ghost" id="heroExplore">Explore the property</button>
+          </div>
+        </div>
+      </section>
+      <div class="card" id="viewer">
         <header class="top">
           <div>
             <div class="crumbs" id="crumbs"><span>Plaza District, Oklahoma City</span></div>
-            <h1 id="title">The Linden</h1>
+            <h2 class="t1" id="title">The Linden</h2>
             <p class="sub" id="subtitle">
               Four townhomes · 2 bed · 2.5 bath · 1,380 sq ft each · private patio and parking
             </p>
@@ -812,11 +1168,24 @@
             aria-label="Map of this floor. Tap a spot to walk there."
           ></canvas>
           <div class="chips" id="chips" hidden role="group" aria-label="Go to a room"></div>
-          <div class="move" id="move" hidden>
-            <button id="turnL" aria-label="Turn left">↺</button>
-            <button id="fwd" aria-label="Walk forward. Hold to keep walking." aria-pressed="false">↑</button>
-            <button id="turnR" aria-label="Turn right">↻</button>
+          <div
+            class="stick"
+            id="stick"
+            hidden
+            role="application"
+            aria-label="Walk: drag the knob in the direction you want to go. Arrow keys and W A S D also work."
+          >
+            <i></i>
           </div>
+          <div class="seg viewsw" id="viewsw" role="group" aria-label="What you see" hidden>
+            <button class="tab" data-photo="1" aria-pressed="true">360° photo</button>
+            <button class="tab" data-photo="0" aria-pressed="false">Live 3D</button>
+          </div>
+          <div class="peek" id="peek" hidden></div>
+          <button class="pill mbtn" id="measure" aria-pressed="false" hidden>
+            <span aria-hidden="true">📏</span> Measure
+          </button>
+          <div class="mlabel" id="mlabel" hidden></div>
           <div class="enter" id="enter" hidden></div>
           <div class="fade" id="fade"></div>
           <div class="loading" id="loading">Loading the property…</div>
@@ -3258,7 +3627,7 @@
           const e = mesh(new THREE.BoxGeometry(0.12, 0.05, dzF - dzB - 1.6), M.concrete, siteGroup);
           e.position.set(x, gy + 0.02, (dzF + dzB) / 2 - 0.8);
         }
-        plane(400, 8, M.asphalt, 0, gy - 0.09, 18.8, 6); // street
+        plane(400, 8, M.asphalt, 0, gy + 0.004, 18.8, 6); // street
         const line = mesh(
           new THREE.PlaneGeometry(400, 0.12),
           new THREE.MeshStandardMaterial({ color: 0xd9c46a, roughness: 0.8 }),
@@ -3266,7 +3635,7 @@
           false,
         );
         line.rotation.x = -Math.PI / 2;
-        line.position.set(0, gy - 0.08, 18.8);
+        line.position.set(0, gy + 0.007, 18.8);
         plane(400, 1.6, M.concrete, 0, gy + 0.01, 23.6, 1.6);
         // walks from the sidewalk to each porch
         for (let i = 0; i < N; i++) plane(1.2, 6.6, M.concrete, lx(1.12) + i * PITCH, gy + 0.012, 9.7, 1.2);
@@ -3537,6 +3906,7 @@
           lightRig.attach(l);
         }
         renderer.shadowMap.autoUpdate = false;
+        initPhoto();
         cursor = new THREE.Mesh(
           new THREE.RingGeometry(0.17, 0.23, 48).rotateX(-Math.PI / 2),
           new THREE.MeshBasicMaterial({
@@ -3703,7 +4073,7 @@
         renderer.toneMappingExposure = state.mode === "property" ? 0.95 : 1.05;
         renderer.shadowMap.needsUpdate = true;
         scene.background =
-          state.mode === "dollhouse" ? new THREE.Color(0xf4f2ee) : dark ? new THREE.Color(0x0c1420) : null;
+          state.mode === "dollhouse" ? new THREE.Color(0x10171a) : dark ? new THREE.Color(0x0c1420) : null;
         applyFog();
       }
       function applyFog() {
@@ -3777,8 +4147,8 @@
       const HINTS = {
         property: "Tap a home · drag to orbit · pinch to zoom",
         plan: "Drag to move · scroll or pinch to zoom",
-        dollhouse: "Drag to orbit · scroll or pinch to zoom",
-        walk: "Tap the floor to walk there · hold ↑ to walk · drag to look · rooms at right",
+        dollhouse: "Tap any room to step inside · drag to orbit · scroll or pinch to zoom",
+        walk: "Drag the stick to walk · tap the floor or a ring to go there · drag to look",
       };
       function setMode(mode, instant = false) {
         if (mode === "rooms") mode = "walk";
@@ -3800,7 +4170,13 @@
         $("timeBox").hidden = plan;
         $("season").hidden = plan;
         $("stepper").hidden = !prop;
-        for (const id of ["chips", "move", "mini", "where"]) $(id).hidden = !inside;
+        for (const id of ["chips", "stick", "mini", "where", "measure"]) $(id).hidden = !inside;
+        clearMeasure();
+        meas.on = false;
+        $("measure").setAttribute("aria-pressed", "false");
+        $("viewsw").hidden = !inside || photo.avail === false;
+        $("peek").hidden = true;
+        photo.alpha = 0;
         $("enter").hidden = !(prop && enterOpen);
         $("zoomBox").hidden = inside;
         $("hint").textContent = HINTS[mode];
@@ -3854,7 +4230,8 @@
             fly(pos, tgt);
           }
         } else if (inside) {
-          const start = { p: [0.95, 0.7], look: [3.6, 5.0], fl: 0 };
+          const start = enterAt || { p: [0.95, 0.75], look: [3.6, 5.0], fl: 0 };
+          enterAt = null;
           if (walkIn) walkInFromStreet(start, fov);
           else setLookFrom(start);
           updateWhere();
@@ -3992,6 +4369,7 @@
           F = FLOORS[fl];
         const room = inStair(walker.x, walker.y) ? { name: "Stairs" } : roomAt(fl, walker.x, walker.y);
         $("where").textContent = `Home ${state.home} · ${F.name} floor${room ? " · " + room.name : ""}`;
+        $("where").dataset.room = room?.name ?? "";
         let best = null,
           bd = Infinity;
         for (const c of chipEls)
@@ -4159,6 +4537,7 @@
         return out;
       }
       const mv = { hold: false, path: null, yawTo: null, nudge: 0, speed: 1.8 };
+      let enterAt = null;
       function goTo(L, x, y, opts = {}) {
         const sL = layerOf(walker.x, walker.y, walker.e);
         const pts = findPath(sL, walker.x, walker.y, L, x, y);
@@ -4179,7 +4558,7 @@
           return true;
         }
         mv.path = { pts, i: 1, yaw: opts.yaw ?? null };
-        mv.speed = opts.fast ? 2.6 : 1.8;
+        mv.speed = opts.fast ? 2.8 : 1.9;
         mv.yawTo = null;
         return true;
       }
@@ -4262,7 +4641,11 @@
         const r = renderer.domElement.getBoundingClientRect();
         ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
         ray.setFromCamera(ndc, camera);
-        const hit = ray.intersectObjects(detail, true)[0];
+        const shown = (o) => {
+          for (; o; o = o.parent) if (!o.visible) return false;
+          return true;
+        };
+        const hit = ray.intersectObjects(detail, true).find((h) => shown(h.object));
         if (!hit || !hit.face) return null;
         const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
         if (n.y < 0.7 || hit.point.y > camera.position.y - 0.3) return null;
@@ -4277,7 +4660,13 @@
         let drag = null,
           hoverT = 0;
         stage.addEventListener("pointerdown", (e) => {
-          if (state.mode !== "walk" || cine || e.target.closest(".move, .chips, .minimap, .tag, .floors"))
+          if (state.mode === "dollhouse" && !e.target.closest("button, .floors, .chips"))
+            dollTap = { x: e.clientX, y: e.clientY, t: performance.now() };
+          if (
+            state.mode !== "walk" ||
+            cine ||
+            e.target.closest("button, .stick, .chips, .minimap, .tag, .floors, .viewsw")
+          )
             return;
           drag = {
             id: e.pointerId,
@@ -4290,6 +4679,7 @@
           stage.setPointerCapture(e.pointerId);
         });
         stage.addEventListener("pointermove", (e) => {
+          if (state.mode === "dollhouse" && ready && e.pointerType === "mouse") return dollHover(e);
           if (state.mode !== "walk" || !ready) return;
           if (drag && drag.id === e.pointerId) {
             if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
@@ -4318,18 +4708,35 @@
           const tap = !lookDrag && performance.now() - drag.t < 500;
           drag = null;
           lookDrag = false;
+          if (tap && e.type === "pointerup" && meas.on) {
+            measureTap(e);
+            return;
+          }
           if (tap && e.type === "pointerup") {
             const f = pickFloor(e);
             if (f) {
-              goTo(f.L, f.x, f.y);
+              const sp = photo.on ? nearSpot(f) : null;
+              if (sp) goTo(sp.fl, sp.p[0], sp.p[1], { fast: true });
+              else goTo(f.L, f.x, f.y);
               cursor.position.set(f.p.x, f.p.y + 0.015, f.p.z);
               cursor.visible = true;
             }
           }
         };
         stage.addEventListener("pointerup", end);
+        stage.addEventListener("pointerup", (e) => {
+          if (state.mode !== "dollhouse" || !dollTap) return;
+          const tap =
+            Math.hypot(e.clientX - dollTap.x, e.clientY - dollTap.y) < 6 &&
+            performance.now() - dollTap.t < 500;
+          dollTap = null;
+          if (tap) stepInFromDollhouse(e);
+        });
         stage.addEventListener("pointercancel", end);
-        stage.addEventListener("pointerleave", () => cursor && (cursor.visible = false));
+        stage.addEventListener("pointerleave", () => {
+          if (cursor) cursor.visible = false;
+          $("peek").hidden = true;
+        });
       }
       const keys = new Set();
       addEventListener("keydown", (e) => {
@@ -4342,39 +4749,41 @@
       });
       addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
       addEventListener("blur", () => keys.clear());
-      // the forward button: hold to walk, tap to take a step; the side buttons turn 45°
+      // the analog stick: push in any direction to walk that way; the view eases round to follow
+      const joy = { x: 0, y: 0 };
       {
-        const fwd = $("fwd");
-        let downAt = 0;
-        fwd.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          fwd.setPointerCapture(e.pointerId);
-          downAt = performance.now();
-          mv.hold = true;
-          mv.path = null;
-          fwd.setAttribute("aria-pressed", "true");
-        });
-        const up = () => {
-          if (!mv.hold) return;
-          mv.hold = false;
-          fwd.setAttribute("aria-pressed", "false");
-          if (performance.now() - downAt < 220) mv.nudge = 1.1;
+        const pad = $("stick"),
+          knob = pad.querySelector("i");
+        let id = null;
+        const move = (e) => {
+          const r = pad.getBoundingClientRect(),
+            dx = e.clientX - (r.left + r.width / 2),
+            dy = e.clientY - (r.top + r.height / 2);
+          const max = r.width / 2 - 14,
+            len = Math.min(max, Math.hypot(dx, dy)),
+            ang = Math.atan2(dy, dx);
+          joy.x = (Math.cos(ang) * len) / max;
+          joy.y = (Math.sin(ang) * len) / max;
+          knob.style.transform = `translate(${Math.cos(ang) * len}px, ${Math.sin(ang) * len}px)`;
         };
-        fwd.addEventListener("pointerup", up);
-        fwd.addEventListener("pointercancel", up);
-        fwd.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            mv.path = null;
-            mv.nudge = 1.1;
-          }
-        });
-        const turn = (d) => {
+        pad.addEventListener("pointerdown", (e) => {
+          id = e.pointerId;
+          pad.setPointerCapture(id);
+          pad.classList.add("on");
           mv.path = null;
-          mv.yawTo = (mv.yawTo ?? look.yaw) + d;
+          move(e);
+          e.stopPropagation();
+        });
+        pad.addEventListener("pointermove", (e) => e.pointerId === id && move(e));
+        const stop = (e) => {
+          if (e.pointerId !== id) return;
+          id = null;
+          joy.x = joy.y = 0;
+          pad.classList.remove("on");
+          knob.style.transform = "";
         };
-        $("turnL").addEventListener("click", () => turn(Math.PI / 4));
-        $("turnR").addEventListener("click", () => turn(-Math.PI / 4));
+        pad.addEventListener("pointerup", stop);
+        pad.addEventListener("pointercancel", stop);
       }
       const inStair = (x, y) => x > STAIR[0] + 0.05 && x < STAIR[2] && y > STAIR[1] && y < STAIR[3];
       function wallHit(walls, x, y, r) {
@@ -4426,7 +4835,15 @@
         if (keys.has("d")) s += 1;
         if (keys.has("arrowleft")) look.yaw += 1.8 * dt;
         if (keys.has("arrowright")) look.yaw -= 1.8 * dt;
-        if (mv.hold || mv.nudge > 0) f = Math.max(f, 1);
+        // the stick: a small dead zone, then speed follows how far it is pushed
+        const jm = Math.hypot(joy.x, joy.y);
+        if (jm > 0.12) {
+          const k = Math.min(1, (jm - 0.12) / 0.8) / jm;
+          f -= joy.y * k;
+          s += joy.x * k;
+          // walking sideways or diagonally turns the view toward where you are going
+          if (-joy.y > -0.35) look.yaw -= joy.x * k * 1.25 * dt;
+        }
         if (f || s) mv.path = null;
         if (mv.yawTo !== null && turnToward(mv.yawTo, 3.4, dt)) {
           look.yaw = mv.yawTo;
@@ -4438,7 +4855,10 @@
           moving = true;
           updateWhereSoon();
         } else if (f || s) {
-          const sp = 1.6 * dt;
+          const sp = 1.7 * dt * Math.min(1, Math.hypot(f, s));
+          const n = Math.hypot(f, s) || 1;
+          f /= n;
+          s /= n;
           // plan axes: forward is (−sin(yaw), cos(yaw)) since yaw 0 looks north (−Z)
           const fx = -Math.sin(look.yaw),
             fy = Math.cos(look.yaw),
@@ -4454,10 +4874,10 @@
           if (!blocked(walker.x, ny, walker.e)) walker.y = ny;
           walker.e = elevAt(walker.x, walker.y, walker.e);
           const moved = Math.hypot(walker.x - ox, walker.y - oy);
-          if (mv.nudge > 0) mv.nudge = moved < sp * 0.2 ? 0 : mv.nudge - moved;
           moving = moved > 0;
           updateWhereSoon();
         }
+        walker.moving = moving;
         eyeAt(walker.x, walker.y, walker.e);
         camera.position.y += moving ? Math.sin(performance.now() / 170) * 0.008 : 0;
         camera.rotation.set(look.pitch, look.yaw, 0, "YXZ");
@@ -4469,6 +4889,287 @@
       }
       let cursorFade = 0;
 
+      // --- 360° photos: path-traced panoramas at fixed spots, shown when you stand on one ------------
+      // The same model is rendered in Blender (reference/render). Standing on a spot fades the photo in;
+      // moving fades back to the live model, so you can roam freely and still see the photo-real view.
+      const PHOTO_SPOTS = [
+        { key: "front", p: [0.95, 0.75], fl: 0 },
+        { key: "living", p: [2.7, 3.2], fl: 0 },
+        { key: "dining", p: [4.3, 5.2], fl: 0 },
+        { key: "kitchen", p: [2.5, 6.75], fl: 0 },
+        { key: "powder", p: [5.0, 8.5], fl: 0 },
+        { key: "hall", p: [4.0, 5.6], fl: 1 },
+        { key: "primary", p: [2.3, 2.0], fl: 1 },
+        { key: "pbath", p: [1.95, 4.6], fl: 1 },
+        { key: "bed2", p: [2.8, 7.6], fl: 1 },
+        { key: "bath2", p: [4.4, 8.8], fl: 1 },
+      ];
+      const SPOT_OF = {
+        "Front door": "front",
+        "Living room": "living",
+        Kitchen: "kitchen",
+        Dining: "dining",
+        "Powder room": "powder",
+        "Primary bedroom": "primary",
+        "Primary bath": "pbath",
+        "Bedroom 2": "bed2",
+        "Bath 2": "bath2",
+      };
+      const PANO_YAW = -Math.PI / 2; // Blender's panorama faces plan north at the image centre
+      const spotByKey = (k) => PHOTO_SPOTS.find((s) => s.key === k);
+      const photo = { on: true, avail: null, alpha: 0, spot: null, ready: false, tex: {} };
+      let panoScene,
+        panoSphere,
+        spotScene,
+        dollTap = null;
+      const spotRings = [];
+      function loadPano(key) {
+        photo.tex[key] ??= new Promise((res, rej) =>
+          new THREE.TextureLoader().load(
+            `assets/pano-${key}.jpg`,
+            (t) => {
+              t.colorSpace = THREE.SRGBColorSpace;
+              t.anisotropy = 4;
+              res(t);
+            },
+            undefined,
+            rej,
+          ),
+        );
+        return photo.tex[key];
+      }
+      function initPhoto() {
+        panoScene = new THREE.Scene();
+        const g = new THREE.SphereGeometry(30, 96, 48);
+        g.scale(-1, 1, 1);
+        panoSphere = new THREE.Mesh(
+          g,
+          new THREE.MeshBasicMaterial({
+            transparent: true,
+            opacity: 0,
+            depthTest: false,
+            depthWrite: false,
+            toneMapped: false,
+          }),
+        );
+        panoSphere.rotation.y = PANO_YAW;
+        panoScene.add(panoSphere);
+        spotScene = new THREE.Scene();
+        for (const sp of PHOTO_SPOTS) {
+          const mat = (o) =>
+            new THREE.MeshBasicMaterial({
+              color: 0xffffff,
+              transparent: true,
+              opacity: o,
+              depthTest: false,
+              depthWrite: false,
+              toneMapped: false,
+            });
+          const ring = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.26, 56).rotateX(-Math.PI / 2), mat(0.9));
+          ring.add(new THREE.Mesh(new THREE.CircleGeometry(0.2, 40).rotateX(-Math.PI / 2), mat(0.18)));
+          ring.userData.spot = sp;
+          ring.visible = false;
+          spotScene.add(ring);
+          spotRings.push(ring);
+        }
+        loadPano("front").then(
+          () => {
+            photo.avail = true;
+            if (state.mode === "walk") $("viewsw").hidden = false;
+          },
+          () => {
+            photo.avail = false;
+            photo.on = false;
+            $("viewsw").hidden = true;
+          },
+        );
+      }
+      function navLine(L, a, b) {
+        if (!NAV || NAV.furn !== state.furniture) buildNav();
+        const fr = NAV.free[L],
+          n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05);
+        for (let i = 1; i < n; i++) {
+          const x = a[0] + ((b[0] - a[0]) * i) / n,
+            y = a[1] + ((b[1] - a[1]) * i) / n,
+            ix = Math.floor(x / GR),
+            iy = Math.floor(y / GR);
+          if (ix < 0 || iy < 0 || ix >= GW || iy >= GHt) return false;
+          // stand-in for "can I see it": walls block, furniture does not
+          if (!fr[iy * GW + ix] && wallHit(FLOORS[L].walls, x, y, 0.02)) return false;
+        }
+        return true;
+      }
+      function nearSpot(f) {
+        let best = null,
+          bd = 0.75;
+        for (const sp of PHOTO_SPOTS) {
+          if (sp.fl !== f.L) continue;
+          const d = Math.hypot(sp.p[0] - f.x, sp.p[1] - f.y);
+          if (d < bd) [best, bd] = [sp, d];
+        }
+        return best;
+      }
+      function updatePhoto(dt) {
+        if (!panoScene) return;
+        const fl = walker.e > FH / 2 ? 1 : 0;
+        const idle = !mv.path && !walker.moving && !cine;
+        const here =
+          photo.on && photo.avail && state.mode === "walk"
+            ? PHOTO_SPOTS.find(
+                (sp) => sp.fl === fl && Math.hypot(sp.p[0] - walker.x, sp.p[1] - walker.y) < 0.08,
+              )
+            : null;
+        if (here?.key !== photo.spot) {
+          photo.spot = here?.key ?? null;
+          photo.ready = false;
+          if (here)
+            loadPano(here.key).then(
+              (t) => {
+                if (photo.spot !== here.key) return;
+                panoSphere.material.map = t;
+                panoSphere.material.needsUpdate = true;
+                photo.ready = true;
+              },
+              () => {},
+            );
+        }
+        const target = here && idle && photo.ready ? 1 : 0;
+        photo.alpha += (target - photo.alpha) * Math.min(1, dt * (target ? 4.5 : 10));
+        if (Math.abs(target - photo.alpha) < 0.004) photo.alpha = target;
+        panoSphere.material.opacity = photo.alpha;
+        panoSphere.position.copy(camera.position);
+        const ox = uOff();
+        for (const r of spotRings) {
+          const sp = r.userData.spot;
+          r.visible =
+            photo.on &&
+            !!photo.avail &&
+            state.mode === "walk" &&
+            !cine &&
+            sp.fl === fl &&
+            sp.key !== photo.spot &&
+            Math.hypot(sp.p[0] - walker.x, sp.p[1] - walker.y) < 9 &&
+            navLine(fl, [walker.x, walker.y], sp.p);
+          if (r.visible) {
+            r.position.set(lx(sp.p[0]) + ox, sp.fl * FH + 0.02, lz(sp.p[1]));
+            if (photo.spot) loadPano(sp.key).catch(() => {}); // preload the next photos
+          }
+        }
+      }
+      for (const b of document.querySelectorAll("[data-photo]"))
+        b.addEventListener("click", () => {
+          photo.on = b.dataset.photo === "1";
+          document
+            .querySelectorAll("[data-photo]")
+            .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          if (photo.on) {
+            // walk to the nearest photo spot you can see
+            const fl = walker.e > FH / 2 ? 1 : 0;
+            const sp = PHOTO_SPOTS.filter((q) => q.fl === fl && navLine(fl, [walker.x, walker.y], q.p)).sort(
+              (p, q) =>
+                Math.hypot(p.p[0] - walker.x, p.p[1] - walker.y) -
+                Math.hypot(q.p[0] - walker.x, q.p[1] - walker.y),
+            )[0];
+            if (sp) goTo(sp.fl, sp.p[0], sp.p[1], { fast: true });
+          }
+        });
+
+      // --- tape measure: tap two points on any surface, even over a 360° photo -------------------
+      const meas = { on: false, pts: [], objs: [] };
+      function clearMeasure() {
+        for (const o of meas.objs) spotScene?.remove(o);
+        meas.objs = [];
+        meas.pts = [];
+        $("mlabel").hidden = true;
+      }
+      function measureTap(e) {
+        const r = renderer.domElement.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        ray.setFromCamera(ndc, camera);
+        const shown = (o) => {
+          for (; o; o = o.parent) if (!o.visible) return false;
+          return true;
+        };
+        const hit = ray.intersectObjects(detail, true).find((h) => shown(h.object));
+        if (!hit) return;
+        if (meas.pts.length === 2) clearMeasure();
+        const m = (c) =>
+          new THREE.MeshBasicMaterial({ color: c, depthTest: false, depthWrite: false, toneMapped: false });
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 12), m(0x8fe3c8));
+        dot.position.copy(hit.point);
+        spotScene.add(dot);
+        meas.objs.push(dot);
+        meas.pts.push(hit.point.clone());
+        if (meas.pts.length === 2) {
+          const [a, b] = meas.pts;
+          const line = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.008, 0.008, a.distanceTo(b), 8),
+            m(0xffffff),
+          );
+          line.position.copy(a).add(b).multiplyScalar(0.5);
+          line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+          spotScene.add(line);
+          meas.objs.push(line);
+          const d = a.distanceTo(b);
+          $("mlabel").textContent = `${ftIn(d)} · ${d.toFixed(2)} m`;
+          $("mlabel").hidden = false;
+        }
+      }
+      function placeMeasureLabel() {
+        if (meas.pts.length !== 2 || $("mlabel").hidden) return;
+        const mid = meas.pts[0].clone().add(meas.pts[1]).multiplyScalar(0.5).project(camera);
+        const ok = mid.z < 1 && Math.abs(mid.x) < 1.2 && Math.abs(mid.y) < 1.2;
+        $("mlabel").style.display = ok ? "" : "none";
+        $("mlabel").style.left = `${((mid.x + 1) / 2) * stage.clientWidth}px`;
+        $("mlabel").style.top = `${((1 - mid.y) / 2) * stage.clientHeight - 18}px`;
+      }
+      $("measure").addEventListener("click", () => {
+        meas.on = !meas.on;
+        $("measure").setAttribute("aria-pressed", String(meas.on));
+        if (!meas.on) clearMeasure();
+        $("hint").textContent = meas.on ? "Tap two points to measure between them" : HINTS.walk;
+      });
+
+      // --- 3D cutaway: tap a room to step inside it ----------------------------------------------
+      function dollHover(e) {
+        const f = pickFloor(e),
+          pk = $("peek");
+        cursor.visible = !!f;
+        if (!f) return void (pk.hidden = true);
+        cursor.position.set(f.p.x, f.p.y + 0.015, f.p.z);
+        const fl = f.L === 1 ? 1 : 0,
+          room = f.L === 2 ? { name: "Stairs" } : roomAt(fl, f.x, f.y);
+        const r = stage.getBoundingClientRect();
+        pk.textContent = `Step into ${room ? room.name.toLowerCase() : "here"}`;
+        pk.style.left = `${e.clientX - r.left}px`;
+        pk.style.top = `${e.clientY - r.top}px`;
+        pk.hidden = false;
+      }
+      function stepInFromDollhouse(e) {
+        const f = pickFloor(e);
+        if (!f || f.L === 2) return;
+        // face the way the 3D camera was looking
+        const d = controls.target.clone().sub(camera.position);
+        const look = [f.x + d.x, f.y - d.z];
+        const v = { p: [f.x, f.y], look, fl: f.L };
+        const sp = photo.on && photo.avail ? nearSpot({ ...f, x: f.x, y: f.y }) : null;
+        if (sp && !blocked(sp.p[0], sp.p[1], sp.fl * FH)) v.p = sp.p;
+        else if (blocked(f.x, f.y, f.L * FH)) {
+          if (!NAV || NAV.furn !== state.furniture) buildNav();
+          const c = nearestFree(f.L, f.x, f.y);
+          if (c < 0) return;
+          v.p = [((c % GW) + 0.5) * GR, (((c / GW) | 0) + 0.5) * GR];
+        }
+        cursor.visible = false;
+        const fd = $("fade");
+        fd.style.opacity = "1";
+        setTimeout(() => {
+          enterAt = v;
+          setMode("walk", true);
+          fd.style.opacity = "0";
+        }, 200);
+      }
+
       // --- room buttons and the mini map -------------------------------------------------------------
       const chipEls = [];
       {
@@ -4478,8 +5179,10 @@
           b.className = "chip";
           b.textContent = label;
           b.addEventListener("click", () => {
-            const yaw = yawToward(v.look[0] - v.p[0], v.look[1] - v.p[1]);
-            goTo(v.fl, v.p[0], v.p[1], { yaw, fast: true, view: v });
+            const sp = photo.on && photo.avail !== false && SPOT_OF[label] && spotByKey(SPOT_OF[label]);
+            const p = sp ? sp.p : v.p;
+            const yaw = yawToward(v.look[0] - p[0], v.look[1] - p[1]);
+            goTo(v.fl, p[0], p[1], { yaw, fast: true, view: sp ? { ...v, p } : v });
           });
           box.appendChild(b);
           chipEls.push({ b, fl: v.fl, p: v.p, room: roomAt(v.fl, v.p[0], v.p[1]) });
@@ -4489,7 +5192,7 @@
           h.className = "fl";
           h.textContent = F.name + " floor";
           box.appendChild(h);
-          if (fl === 0) add("Front door", { p: [0.95, 0.7], look: [3.6, 5.0], fl: 0 });
+          if (fl === 0) add("Front door", { p: [0.95, 0.75], look: [3.6, 5.0], fl: 0 });
           for (const v of F.views) add(v.name, { ...v, fl });
         });
       }
@@ -4675,11 +5378,22 @@
           cineStart.q.copy(camera.quaternion);
           cineStart.fov = camera.fov;
         }
+        updatePhoto(dt);
+        if (state.mode === "walk") placeMeasureLabel();
         adapt(dt);
-        const useAO = composer && state.mode !== "property";
-        if (useAO) {
-          composer.render();
-        } else renderer.render(scene, camera);
+        const walk = state.mode === "walk",
+          full = walk && photo.alpha >= 1;
+        if (!full) {
+          if (composer && state.mode !== "property") composer.render();
+          else renderer.render(scene, camera);
+        }
+        if (walk && panoScene) {
+          renderer.autoClear = false;
+          if (full) renderer.clear();
+          if (photo.alpha > 0) renderer.render(panoScene, camera);
+          renderer.render(spotScene, camera);
+          renderer.autoClear = true;
+        }
       }
 
       // =============================================================================================
@@ -4854,6 +5568,19 @@
         }
       });
 
+      {
+        const avail = PROPERTY.homes.filter((x) => x.status !== "leased");
+        $("heroFrom").textContent = `${money(Math.min(...avail.map(total)))}/mo`;
+        $("heroAvail").textContent = `${avail.length} of ${PROPERTY.homes.length} homes`;
+        $("heroSize").textContent = `${sqft.toLocaleString()} sq ft`;
+        const toViewer = () =>
+          $("viewer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        $("heroWalk").addEventListener("click", () => {
+          toViewer();
+          setTimeout(() => setMode("walk"), reduce ? 0 : 450);
+        });
+        $("heroExplore").addEventListener("click", toViewer);
+      }
       setSun();
       renderHomes();
       renderDetail();

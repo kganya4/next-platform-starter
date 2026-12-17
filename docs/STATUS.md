@@ -47,17 +47,17 @@ _Last updated: M0 (Foundation)._
 
 ## Reference prototype
 
-- `reference/property-viewer.html` (current, D-023, D-024): "The Linden", a sample fourplex of
+- `reference/property-viewer.html` (current, D-023 to D-025): "The Linden", a sample fourplex of
   townhomes in Oklahoma City.
-  - Property view with a label per home. Choosing a home opens a card: Walk in, 3D or Plan.
-  - Floor plan (Ground/Upper) and a 3D cutaway.
-  - Walk through: room buttons and tap-to-walk use pathfinding, including the stairs. There are
-    forward and turn buttons and a mini map.
-  - Driveway to the rear parking. Sun placed for Oklahoma City by date and time.
-  - Shaders are compiled at load, so switching views does not stall.
-  - Checked at desktop, small-window and phone sizes with no page errors.
-- `reference/render/`: photo-quality stills from the same model (Blender Cycles and Open Image
-  Denoise, both free).
+  - Opens on a rendered intro (hero) with key facts, then the viewer.
+  - Property view: choosing a home opens a card with Walk in, 3D or Plan.
+  - 3D cutaway: tap a room to step inside it.
+  - Walk through: an analog stick, tap-to-walk and room buttons, with pathfinding across both floors.
+    There is a mini map and a tape measure.
+  - 360° photos fade in at ten spots. A "Live 3D" switch turns them off.
+  - Dark, glass theme.
+- `reference/render/`: renders the 360° photos and stills from the same model (Blender Cycles and
+  Open Image Denoise, both free). The output is in `reference/assets/`.
 - `reference/unit-viewer.html` and `reference/building-explorer.html`: earlier prototypes, kept for
   comparison.
 

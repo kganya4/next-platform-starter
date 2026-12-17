@@ -7,6 +7,35 @@ Prices checked December 2026 from vendor pages and recent reviews. Lines marked 
 
 ---
 
+## ⭐ The 2-week test (cheapest possible start)
+
+**Goal:** get as many agents as possible in 14 days, almost $0 spent, then decide whether to keep going or quit.
+
+| Item | Cost |
+|---|---|
+| Google Voice number | $0 |
+| Business Gmail | $0 |
+| Stripe | $0 (only 2.9% + 30¢ when someone pays) |
+| Website (Netlify) | $0 |
+| Facebook Page + Instagram + Google Business Profile | $0 |
+| Editing tools: free trial credits first, then one month only if needed (cancel at day 13) | $0–60 |
+| Mailing address for cold emails (CAN-SPAM). Skip it if you only do Facebook, the free first listing, and personal one-to-one emails to agents who already know of you | $0–15 |
+| **Total worst case** | **≈ $75** |
+
+**Skip for the test:** Twilio, Instantly, extra domains, and paid lead data. New cold-email domains need 2–3 weeks of warm-up, which is longer than the whole test.
+
+**Daily (1–2 hours):**
+- Post once on Facebook or Instagram and share it into 2–3 local agent groups.
+- Send 25 personal emails to agents from the **Leads** sheet: one at a time, using the template in `CAMPAIGN.md`, with the property address in each.
+- Make free samples for the vacant-home leads (tier A).
+- Reply fast. Speed is the product.
+
+**Free trials:** most AI editing tools give a small number of free images, not a free week of unlimited use. Sign up for 2 or 3 photo tools and 2 or 3 staging tools, and use each one's free credits on your free first listings before paying anyone.
+
+**Day 14 scorecard:** 3+ paid orders, or 10+ agents who tried the free listing and said "wow" → keep going. 0 paid and few replies → stop. You will have spent about $0–75.
+
+---
+
 ## A. Already done by Claude
 
 | Done | Notes |
@@ -15,8 +44,9 @@ Prices checked December 2026 from vendor pages and recent reviews. Lines marked 
 | Pre-filled texts on every button | Same message every time, only the service and price change |
 | Order form → Netlify | Submissions show in Netlify → Forms (step B5 sends them to your email) |
 | Reviews section | Hidden until you have real reviews; add them in `site.config.js` |
-| Google Drive: ListingReady folder, Orders sheet, Clients sheet, photos folder | The Clients sheet has a "Free listing used?" column. Look up the agent's phone number to see if they've had their free one |
-| 203 ranked leads (Oklahoma 580 area) | `leads/oklahoma-580-leads.csv` |
+| Google Drive: ListingReady folder, Orders sheet, Clients sheet, **Leads sheet (203 agents)**, photos folder | The Clients sheet has a "Free listing used?" column. Look up the agent's phone number to see if they've had their free one |
+| 203 ranked leads (Oklahoma 580 area) | In Drive as **Leads - Oklahoma 580**, and in `leads/oklahoma-580-leads.csv` |
+| Facebook profile and cover images, plus copy-and-paste text for every sign-up form | `brand/` folder: `facebook-profile.png`, `facebook-cover.jpg`, `SETUP-COPY.md` |
 | Production playbook, campaign plan, system design | `OPERATIONS.md`, `CAMPAIGN.md`, `SYSTEM.md` |
 
 **Claude does these the moment you send the info:**
@@ -143,7 +173,7 @@ For example `listingreadyok.com` instead of `listingready-9yq6.netlify.app`. Buy
 | Service | Price | Tools | Stripe | Texts | **Profit** | Your time | **Per hour** |
 |---|---|---|---|---|---|---|---|
 | Photo Enhancement (25 photos) | $39 | ≈ $7.25 | $1.43 | $0 (Google Voice) | **≈ $30** | 15 min | ≈ $120 |
-| Virtual Staging (1 room) | $15 | ≈ $1 | $0.74 | $0 | **≈ $13** | 5 min | ≈ $156 |
+| Virtual Staging (2-room minimum, $30) | $30 | ≈ $2 | $1.17 | $0 | **≈ $27** | 10 min | ≈ $160 |
 | Walkthrough Video | $69 | $0–5 | $2.30 | $0 | **≈ $62–67** | 20 min | ≈ $190 |
 | **Full Package** | **$99** | ≈ $12–17 | $3.17 | $0 | **≈ $79–84 (≈ 80%)** | 40 min | **≈ $120** |
 | Rush add-on | +$10 / +$20 | $0 | +30–60¢ | $0 | **≈ +$10–19** | — | — |

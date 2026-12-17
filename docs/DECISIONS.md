@@ -345,3 +345,16 @@ From the founder's second walk-through:
   button, so the single primary action stays "Book a tour".
 - **Sample only.** Both flows say plainly that nothing was sent or signed. The terms are sample
   terms. The real lease comes from the owner and is shown in full before signing.
+
+## D-031 Phone pass (UX section 5)
+
+- **Room photos are sharper:** 3840 × 1920 with more render samples (they were 2560 × 1280).
+  - Phones keep only the four nearest photos in memory, and wider screens keep eight.
+  - The rest are freed and reload when needed, so a long walk-through doesn't run a phone out of
+    memory.
+- **The 3D stops drawing while it's scrolled off screen.** This saves battery and keeps the page
+  smooth while the intro video plays.
+- **Resolution drops when frames run slow.** The viewer now lowers its resolution once frames run
+  slower than about 50 per second; before, it waited until they fell to 30.
+- **One-handed use:** the main button and the details handle sit in the bottom bar; the sheet opens
+  with a swipe; nothing scrolls sideways at 390 px.

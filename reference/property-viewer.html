@@ -2596,7 +2596,7 @@
             { name: "Living", r: [0, 0, UW, 4.0], label: [2.55, 3.78], dims: true },
             { name: "Dining", r: [0, 4.0, 5.3, 6.6], label: [3.9, 4.35], dims: false },
             { name: "Kitchen", r: [0, 6.6, 4.2, UD], label: [3.1, 8.9], dims: false },
-            { name: "Powder", r: [4.2, 7.6, UW, UD], label: [5.25, 8.3], dims: false },
+            { name: "Half bath", r: [4.2, 7.6, UW, UD], label: [5.25, 8.3], dims: false },
           ],
           views: [
             { name: "Living room", p: [0.95, 0.55], look: [4.6, 3.1] },
@@ -6294,7 +6294,30 @@
         spotScene,
         dollTap = null;
       const spotRings = [];
+      // the photos are large (3840 × 1920), so phones keep only the few nearest in memory
+      const PANO_KEEP = Math.min(innerWidth, innerHeight) < 700 ? 4 : 8;
+      const panoUse = [];
+      function trimPanos(keep) {
+        const i = panoUse.indexOf(keep);
+        if (i >= 0) panoUse.splice(i, 1);
+        panoUse.push(keep);
+        const shown = new Set([panoSphere?.material.map, panoB?.material.map]);
+        const near = new Set([photo.spot?.key, ...(hop.legs ?? []).flatMap((l) => [l.from.key, l.to.key])]);
+        for (let j = 0; panoUse.length > PANO_KEEP && j < panoUse.length;) {
+          const k = panoUse[j],
+            t = photo.got[k];
+          if (!t || shown.has(t) || near.has(k)) {
+            j++;
+            continue;
+          }
+          panoUse.splice(j, 1);
+          t.dispose();
+          delete photo.got[k];
+          delete photo.tex[k];
+        }
+      }
       function loadPano(key) {
+        if (photo.tex[key]) trimPanos(key);
         photo.tex[key] ??= new Promise((res, rej) =>
           new THREE.TextureLoader().load(
             `assets/pano-${key}.jpg`,
@@ -6302,6 +6325,7 @@
               t.colorSpace = THREE.SRGBColorSpace;
               t.anisotropy = 4;
               photo.got[key] = t;
+              trimPanos(key);
               res(t);
             },
             undefined,
@@ -6923,6 +6947,12 @@
       }
 
       let miniTick = 0;
+      // nothing to draw while the viewer is scrolled off screen: saves the battery and keeps scrolling smooth
+      let stageSeen = true;
+      new IntersectionObserver(([e]) => {
+        stageSeen = e.isIntersecting;
+        perf.acc = perf.n = 0;
+      }).observe($("stage"));
       // keep movement smooth on slower devices: drop render resolution when frames run long
       const perf = { acc: 0, n: 0 };
       function adapt(dt) {
@@ -6931,7 +6961,7 @@
         const avg = perf.acc / perf.n;
         perf.acc = perf.n = 0;
         const pr = renderer.getPixelRatio();
-        if (avg > 0.034 && pr > 1) {
+        if (avg > 0.021 && pr > 1) {
           renderer.setPixelRatio(Math.max(1, pr - 0.25));
           resize();
         }
@@ -6941,7 +6971,7 @@
         const now = performance.now(),
           dt = Math.min(0.05, (now - lastT) / 1000);
         lastT = now;
-        if (state.mode === "plan" || document.hidden) return;
+        if (state.mode === "plan" || document.hidden || !stageSeen) return;
         if (tween) {
           const k = Math.min(1, (now - tween.t0) / tween.ms),
             e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in and out

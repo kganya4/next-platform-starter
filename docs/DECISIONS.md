@@ -309,3 +309,14 @@ From the founder's second walk-through:
   with ID checked on the phone instead. Self-guided tour services commonly rely on ID checks, and a
   charge before a first look loses prospects. The owner can still choose to require a card hold
   later. That would be an owner setting, applied the same to every visitor.
+
+## D-029 Design system and light mode (UX section 3, part 1)
+
+- **Type pair:** Inter for reading and Instrument Serif for names and headings (the hero title, dialog
+  titles). Both are free (SIL Open Font License) and served from the page's own files, so no font
+  service sees visitors.
+- **Tokens:** spacing steps on a 4 px base, three corner radii, two shadow levels and one easing curve
+  sit at the top of the stylesheet. New styles use them instead of one-off values.
+- **Light and dark:** the page follows the phone's setting. A button by the brand switches between
+  automatic, light and dark. In light mode the page goes light, but the 3D stage and photos keep a
+  dark frame, so the model reads like a print on a gallery wall and the controls over it stay legible.

@@ -5,7 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>The Linden · Pankop Property Management</title>
     <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("assets/fonts/inter.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Instrument Serif";
+        src: url("assets/fonts/instrument-serif.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
       :root {
+        /* design system: one sans for reading, one serif for names and headings */
+        --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+        /* spacing steps (4 px base), radii and shadows */
+        --s1: 4px;
+        --s2: 8px;
+        --s3: 12px;
+        --s4: 16px;
+        --s5: 24px;
+        --s6: 32px;
+        --r-sm: 10px;
+        --r-md: 14px;
+        --r-lg: 20px;
+        --sh-1: 0 1px 2px rgb(0 0 0 / 0.2), 0 4px 14px rgb(0 0 0 / 0.18);
+        --sh-2: 0 10px 40px rgb(0 0 0 / 0.35);
+        --ease: cubic-bezier(0.32, 0.72, 0, 1);
+        --grab: #3a464c;
         --bg: #080b0d;
         --card: #0f1417;
         --raise: #161d21;
@@ -20,15 +49,51 @@
         --ok: #7fe0a6;
         --glass: rgb(10 14 16 / 0.72);
         color-scheme: dark;
-        font-family:
-          Inter,
-          ui-sans-serif,
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
+        font-family: var(--font);
         color: var(--text);
+      }
+      /* light mode: page chrome goes light; the 3D stage and photo areas stay dark, like a gallery wall */
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f3f1ec;
+        --card: #ffffff;
+        --raise: #f7f5f1;
+        --text: #15191b;
+        --muted: #5b6662;
+        --line: #e1ddd4;
+        --pill: #efece5;
+        --accent: #0e7458;
+        --on-accent: #ffffff;
+        --accent-2: #8a6a2f;
+        --ok: #1d7f47;
+        --grab: #c9c4b9;
+        --sh-1: 0 1px 2px rgb(20 20 10 / 0.06), 0 6px 18px rgb(20 20 10 / 0.07);
+        --sh-2: 0 14px 44px rgb(20 20 10 / 0.16);
+      }
+      :root[data-theme="light"] :is(.stage, .hero, .done-hero) {
+        color-scheme: dark;
+        --card: #0f1417;
+        --raise: #161d21;
+        --text: #eef3f1;
+        --muted: #9aa8a4;
+        --line: #232c31;
+        --pill: #161d21;
+        --accent: #8fe3c8;
+        --on-accent: #062119;
+        --ok: #7fe0a6;
+        color: var(--text);
+      }
+      .theme-btn {
+        margin-left: var(--s2);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--pill);
+        cursor: pointer;
+        color: var(--text);
+        display: inline-grid;
+        place-items: center;
       }
       * {
         box-sizing: border-box;
@@ -889,11 +954,12 @@
         background: var(--accent);
       }
       .hero h1 {
-        font-size: clamp(44px, 8vw, 96px);
-        line-height: 0.95;
-        letter-spacing: -0.045em;
+        font-family: var(--display);
+        font-size: clamp(56px, 10vw, 120px);
+        line-height: 0.9;
+        letter-spacing: -0.01em;
         margin: 14px 0 12px;
-        font-weight: 700;
+        font-weight: 400;
       }
       .hero p.lede {
         font-size: clamp(16px, 2vw, 20px);
@@ -1135,10 +1201,10 @@
         max-height: min(760px, calc(100dvh - 32px));
         display: flex;
         flex-direction: column;
-        background: linear-gradient(180deg, #121a1e, #0c1114);
-        border: 1px solid rgb(255 255 255 / 0.1);
+        background: linear-gradient(180deg, var(--raise), var(--card));
+        border: 1px solid var(--line);
         border-radius: 22px;
-        box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+        box-shadow: var(--sh-2);
         color: var(--text);
         overflow: hidden;
       }
@@ -1151,8 +1217,10 @@
       }
       .book-in h2 {
         margin: 2px 0 0;
-        font-size: 22px;
-        letter-spacing: -0.01em;
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 1.05;
       }
       .book-ey {
         font-size: 12px;
@@ -1238,7 +1306,7 @@
         border-radius: 10px;
         display: grid;
         place-items: center;
-        background: rgb(255 255 255 / 0.06);
+        background: var(--pill);
         font-size: 18px;
         color: var(--text);
       }
@@ -1395,7 +1463,7 @@
         border-radius: 16px;
         overflow: hidden;
         aspect-ratio: 16 / 8;
-        background: #1a2226;
+        background: var(--raise);
       }
       .done-hero img {
         width: 100%;
@@ -1553,9 +1621,9 @@
         gap: 10px;
         padding: 14px;
         border-radius: 16px;
-        background: rgb(15 20 23 / 0.96);
-        border: 1px solid rgb(255 255 255 / 0.12);
-        box-shadow: 0 18px 50px rgb(0 0 0 / 0.5);
+        background: color-mix(in srgb, var(--card) 97%, transparent);
+        border: 1px solid var(--line);
+        box-shadow: var(--sh-2);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
       }
@@ -1938,7 +2006,7 @@
           top: 13px;
           height: 4px;
           border-radius: 4px;
-          background: #3a464c;
+          background: var(--grab);
         }
         .rail-cta {
           display: none;
@@ -1963,8 +2031,8 @@
           gap: 10px;
           align-items: center;
           padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-          background: rgb(10 14 16 / 0.92);
-          border-top: 1px solid rgb(255 255 255 / 0.1);
+          background: color-mix(in srgb, var(--bg) 92%, transparent);
+          border-top: 1px solid var(--line);
           backdrop-filter: blur(16px);
           -webkit-backdrop-filter: blur(16px);
         }
@@ -2001,7 +2069,7 @@
           height: 4px;
           margin-left: -19px;
           border-radius: 4px;
-          background: #3a464c;
+          background: var(--grab);
         }
         .dock {
           touch-action: none;
@@ -2020,8 +2088,8 @@
           height: 36px;
           border-radius: 50%;
           border: 1px solid var(--line);
-          background: #1a2226;
-          color: var(--fg);
+          background: var(--pill);
+          color: var(--text);
           font-size: 20px;
           line-height: 1;
           cursor: pointer;
@@ -2119,7 +2187,10 @@
     <div class="wrap">
       <div class="brand">
         <span class="mark" aria-hidden="true">P</span><b>Pankop Property Management</b
-        ><span class="badge" title="This is a sample property, not a live listing">Sample property</span>
+        ><span class="badge" title="This is a sample property, not a live listing">Sample property</span
+        ><button class="theme-btn" id="themeBtn" aria-label="Appearance: automatic" title="Light or dark">
+          ◐
+        </button>
       </div>
       <section class="hero" aria-labelledby="heroH">
         <img src="assets/hero-street.jpg" alt="" onerror="this.remove()" />
@@ -7546,6 +7617,40 @@
           g.userData.glow.visible = g.userData.edge.visible = m;
           g.userData.shade.visible = !m;
         });
+      }
+
+      // --- appearance: automatic (follows the phone), light or dark -----------------------------------
+      {
+        const mq = matchMedia("(prefers-color-scheme: light)");
+        const NAMES = { auto: "automatic", light: "light", dark: "dark" };
+        const svg = (d) =>
+          `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+        const ICON = {
+          auto: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),
+          light: svg(
+            '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+          ),
+          dark: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+        };
+        let pref = "auto";
+        try {
+          pref = localStorage.getItem("linden-theme") || "auto";
+        } catch {}
+        const apply = () => {
+          const t = pref === "auto" ? (mq.matches ? "light" : "dark") : pref;
+          document.documentElement.dataset.theme = t;
+          $("themeBtn").innerHTML = ICON[pref === "auto" ? "auto" : t];
+          $("themeBtn").setAttribute("aria-label", `Appearance: ${NAMES[pref]}. Tap to change.`);
+        };
+        mq.addEventListener("change", apply);
+        $("themeBtn").addEventListener("click", () => {
+          pref = { auto: "light", light: "dark", dark: "auto" }[pref];
+          try {
+            localStorage.setItem("linden-theme", pref);
+          } catch {}
+          apply();
+        });
+        apply();
       }
 
       // --- phone: the rail is a bottom sheet that opens from the bar --------------------------------

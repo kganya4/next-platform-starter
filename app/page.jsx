@@ -3,8 +3,18 @@ import { OrderForm } from '../components/order-form';
 import { StickyCta } from '../components/sticky-cta';
 import { site } from '../site.config';
 
-const sms = `sms:${site.phoneE164}`;
-const mail = `mailto:${site.email}?subject=${encodeURIComponent('New listing order')}`;
+// Each button opens the agent's texting app with a message already written for them.
+const text = (body) => `sms:${site.phoneE164}?&body=${encodeURIComponent(body)}`;
+const msg = {
+    general: "Hi ListingReady! I found you on your website and I'd like to try my free first listing. The address is: ",
+    package: "Hi ListingReady! I'd like the Full Listing Package ($99) — enhanced photos, 3 staged rooms and a walkthrough video. The address is: \n(I'll attach my photos right here.)",
+    enhance: "Hi ListingReady! I'd like Photo Enhancement ($39) for my listing at: \n(I'll attach my photos right here.)",
+    staging: "Hi ListingReady! I'd like Virtual Staging ($15/room). Rooms to stage: \nThe address is: \n(I'll attach photos of the empty rooms.)",
+    video: "Hi ListingReady! I'd like a Walkthrough Video ($69) for my listing at: \n(I'll attach my photos right here.)",
+    rush: "Hi ListingReady! I need a rush order. Deadline: \nService: \nThe address is: "
+};
+const sms = text(msg.general);
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('New listing order')}&body=${encodeURIComponent("Hi ListingReady,\n\nI'd like to order:\nProperty address:\nServices:\nDeadline:\n\nMy photos are attached (or here's a link):\n\nThanks,\n")}`;
 const img = (n) => `/images/examples/${n}.jpg`;
 
 const comparisons = [
@@ -27,6 +37,7 @@ const comparisons = [
 const services = [
     {
         name: 'Photo Enhancement',
+        order: msg.enhance,
         price: '$39',
         unit: 'per listing · up to 30 photos',
         image: img('kitchen-after'),
@@ -34,6 +45,7 @@ const services = [
     },
     {
         name: 'Virtual Staging',
+        order: msg.staging,
         price: '$15',
         unit: 'per room',
         image: img('living-staged'),
@@ -41,6 +53,7 @@ const services = [
     },
     {
         name: 'Walkthrough Video',
+        order: msg.video,
         price: '$69',
         unit: 'per listing',
         image: img('exterior'),
@@ -133,7 +146,7 @@ export default function Page() {
                     <Logo light />
                     <nav className="hidden items-center gap-8 text-sm font-medium text-white/80 md:flex">
                         <a href="#work" className="hover:text-white">Work</a>
-                        <a href="#services" className="hover:text-white">Services</a>
+                        <a href="#services" className="hover:text-white">Pricing</a>
                         <a href="#how" className="hover:text-white">How it works</a>
                         <a href="#faq" className="hover:text-white">FAQ</a>
                     </nav>
@@ -142,7 +155,7 @@ export default function Page() {
                     </a>
                 </header>
 
-                <div className="container-x pb-20 pt-16 sm:pb-28 sm:pt-24">
+                <div className="container-x pb-16 pt-12 sm:pb-24 sm:pt-20">
                     <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white ring-1 ring-white/20 backdrop-blur">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Now serving agents across {site.region}
                     </p>
@@ -178,9 +191,9 @@ export default function Page() {
 
             <main>
                 {/* Work */}
-                <section id="work" className="bg-paper py-20 sm:py-28">
+                <section id="work" className="bg-paper py-14 sm:py-20">
                     <div className="container-x">
-                        <div className="mx-auto mb-12 max-w-2xl text-center">
+                        <div className="mx-auto mb-8 max-w-2xl text-center">
                             <p className="eyebrow">The difference</p>
                             <h2 className="h-section mt-3">Buyers decide in the first three photos.</h2>
                             <p className="mt-4 text-lg text-neutral-600">
@@ -194,9 +207,9 @@ export default function Page() {
                 </section>
 
                 {/* Services */}
-                <section id="services" className="py-20 sm:py-28">
+                <section id="services" className="py-14 sm:py-20">
                     <div className="container-x">
-                        <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
                             <div className="max-w-xl">
                                 <p className="eyebrow">Services & pricing</p>
                                 <h2 className="h-section mt-3">Simple, flat pricing. No subscriptions.</h2>
@@ -216,7 +229,7 @@ export default function Page() {
                                             <span className="text-4xl font-semibold tracking-tight">{s.price}</span>
                                             <span className="text-sm text-neutral-500">{s.unit}</span>
                                         </p>
-                                        <ul className="mt-5 space-y-2.5 text-[15px] text-neutral-700">
+                                        <ul className="mt-5 grow space-y-2.5 text-[15px] text-neutral-700">
                                             {s.points.map((p) => (
                                                 <li key={p} className="flex gap-2.5">
                                                     <Check />
@@ -224,6 +237,9 @@ export default function Page() {
                                                 </li>
                                             ))}
                                         </ul>
+                                        <a href={text(s.order)} className="mt-6 inline-flex items-center justify-center rounded-full bg-paper px-5 py-3 text-sm font-semibold text-ink ring-1 ring-neutral-200 transition hover:bg-ink hover:text-white">
+                                            Order {s.name.toLowerCase()} by text →
+                                        </a>
                                     </div>
                                 </article>
                             ))}
@@ -240,7 +256,7 @@ export default function Page() {
                                     <span className="pb-1.5 text-white/60 line-through">$153</span>
                                     <span className="mb-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">Save $54</span>
                                 </div>
-                                <a href={sms} className="relative mt-8 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-ink transition hover:bg-white/90">
+                                <a href={text(msg.package)} className="relative mt-8 inline-flex rounded-full bg-white px-6 py-3 font-semibold text-ink transition hover:bg-white/90">
                                     Order by text →
                                 </a>
                             </div>
@@ -261,13 +277,16 @@ export default function Page() {
                                         </div>
                                     ))}
                                 </dl>
+                                <a href={text(msg.rush)} className="mt-6 inline-flex text-sm font-semibold text-brand hover:underline">
+                                    Text us a rush order →
+                                </a>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 {/* How it works */}
-                <section id="how" className="bg-paper py-20 sm:py-28">
+                <section id="how" className="bg-paper py-14 sm:py-20">
                     <div className="container-x grid items-center gap-14 lg:grid-cols-2">
                         <div>
                             <p className="eyebrow">How it works</p>
@@ -289,7 +308,7 @@ export default function Page() {
                 </section>
 
                 {/* Guarantee */}
-                <section className="py-20 sm:py-28">
+                <section className="py-14 sm:py-20">
                     <div className="container-x">
                         <div className="grid gap-px overflow-hidden rounded-2xl bg-neutral-200 ring-1 ring-neutral-200 md:grid-cols-3">
                             {[
@@ -307,7 +326,7 @@ export default function Page() {
                 </section>
 
                 {/* Order + FAQ */}
-                <section id="order" className="bg-paper py-20 sm:py-28">
+                <section id="order" className="bg-paper py-14 sm:py-20">
                     <div className="container-x grid gap-14 lg:grid-cols-2">
                         <div id="faq">
                             <p className="eyebrow">Questions</p>

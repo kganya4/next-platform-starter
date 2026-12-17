@@ -1,43 +1,33 @@
 # Nightly edit: playbook
 
-This is the job the overnight run follows. Kganya films the day, drops the clips in Google Drive, and by morning the cuts are waiting in the studio page for approval.
+This is the job the overnight run follows. Kganya films the day, drops the clips into the studio page from his phone (Today → Drop today's footage), and by morning the cuts are waiting in the studio page for approval.
 
 ## Where things are
 
-- **Drop folder:** Google Drive, "Kganya Content Inbox (drop footage here)". Folder id `15QaMKnuA6ilfLHMvUsklTy5YjXnlkuJP`. One subfolder per day, named by date (`2026-12-17`). Clips may also sit loose in the root folder: treat anything not yet processed as tonight's drop.
-- **Studio page:** the Claude artifact "Kganya studio", slug `6e8df46e-cd18-426a-b0bb-b207067c4948`. It holds `index.html`, `v/<id>.mp4` and `p/<id>.jpg`.
-- **Engine:** `content-pipeline/cine.py` (style and rendering), `synth_cine.py` (beds), `build_studio.py` (page), `studio_items.json` (every item on the page), `studio_content.py` (page words), `hub2_template.html`.
+- **Studio page:** the Claude artifact "Kganya studio", slug `6e8df46e-cd18-426a-b0bb-b207067c4948`. Static files: `index.html`, `v/<id>.mp4`, `p/<id>.jpg`, `h/<word>.png`. Everything that changes lives in its database:
+  - `drops/{id}`: one per file he dropped from his phone: `{day, name, size, type, parts:[{id,size}], status}`. `status` is `uploading` → `waiting` → `editing` → `done` (or `failed`). Each part is an asset of at most 24 MiB; join the parts in order to get the original file.
+  - `items/{id}`: every cut on the page (title, pillar, format, date, time, stage, about, caption, tags, sound, sources, dur, size, video, poster, notes). `stage` is Ready for review / Needs changes / Approved / Posted.
+  - `ideas/{YYYY-MM-DD}`: `{date, list:[{t, p, s}]}`, the "Film today" cards.
+  - `meta/runs`: `{list:[{when, what}]}`, newest first. The page shows the first entry.
+- **Fallback inbox:** Google Drive "Kganya Content Inbox (drop footage here)", id `15QaMKnuA6ilfLHMvUsklTy5YjXnlkuJP`, in case he uploads there instead.
+- **Engine:** `cine.py` (style and rendering), `synth_cine.py` (beds), `build_studio.py` + `hub3_template.html` + `studio_content.py` (the page's static shell), `studio_items.json` (the built-in fallback items).
 
 ## Steps
 
-1. **Find the drop.** List the inbox, and pick the newest dated subfolder (or loose files) that has no `_done` marker. If there's nothing new, write "no new footage" in the run log and stop.
-2. **Download** each file with the Google Drive connector's `download_file_content`. It saves the file to disk and puts nothing in context. Convert HEIC photos to JPG with `pillow-heif`.
+1. **Find the drop.** `db_list drops`. Tonight's footage is every doc with `status` "waiting". Also check the Drive inbox for anything new. If there's nothing, prepend "no new footage" to `meta/runs` and stop (still do step 10).
+2. **Mark it and download.** Set each doc's `status` to "editing" (`db_write update` with its version). For each part, `read_asset` in 4 MiB pieces (`byte_offset`); it saves to disk. Concatenate pieces, then parts, in order into the original file. Drive files: `download_file_content`. Convert any HEIC to JPG with `pillow-heif`.
 3. **Look before cutting.** Probe each clip with `cine.register()` to get its fps and HDR flag. Make a contact sheet for each clip (one frame every 0.5 s) and look at all of them. For each clip, write one line: what happens, where the good second is, and whether it's a wide, a detail or a walk-out.
-4. **Pick the story of the day.** It runs in time order: morning → training → work or building → getting ready → night. Keep 10–16 shots for a 20–30 s Reel. Each moment opens on its wide and closes on its walk-out. Drop anything shaky, dark, out of focus, or showing an address, a house number, a shipping label, a club member or a stranger's face.
+4. **Pick the story of the day.** It runs in time order: morning → training → work or building → getting ready → night. Keep 10–16 shots for a 20–30 s Reel. Each moment opens on its wide and closes on its walk-out. Drop anything shaky, dark, out of focus, or showing an address, a house number, a shipping label, a club member or a stranger's face. Before cutting, read `notes` on every item in "Needs changes": they're his direction, and that card gets re-cut if he asked.
 5. **Write the spec** in the `cine_specs.py` format and render with `cine.build()`.
    - Cuts land on the 140 bpm grid (`B`, `BAR`). Most shots last 2 beats; hero moments last 1–2 bars.
    - Use real slow motion only from 120/240 fps clips (`speed=0.25` for 240 fps played at 24, and so on).
    - Letterbox only one moment.
    - Text is at most one small serif line at the start, plus the wordmark at the end.
-6. **Also make**, from the same day:
-   - **3 story frames** (1080×1920 stills, graded):
-     1. where he is
-     2. a poll prompt, written in the card notes, since stickers get added in the app
-     3. the payoff
-   - **4–6 graded photos** for a carousel, when there are good stills.
-7. **Check it.** Make a contact sheet of every output and look at it. The checks:
-   - no text off-screen or covering his face
-   - no black flash between shots
-   - audio peaks at or below −1 dB
-   - the file is under 30 MB
-8. **Add it to the page.**
-   - Append the new items to `studio_items.json` with `stage` "Ready for review", today's date + 1, and 18:30 (11:00 on weekends).
-   - Read the live page and copy the JSON from its `<script id="state">` into `state.json`, so his approvals and notes are kept.
-   - Run `python3 build_studio.py OUT --state state.json --videos out2`.
-   - Push `index.html` and the new `v/` and `p/` files to the artifact with `publish_files` (patch mode).
-9. **Mark the folder done** by creating an empty `_done` file in that day's Drive folder.
-10. **Log the run** by adding a line to `TODAY.runs` in `studio_content.py`.
-11. **Read the notes.** Before cutting, read the notes on every card marked "Needs changes". They are his direction for tonight, and the card gets re-cut if he asked for that.
+6. **Also make**, from the same day: 3 story frames (1080×1920 graded stills: where he is, a poll prompt written in the notes, the payoff) and 4–6 graded photos for a carousel when there are good stills.
+7. **Check it.** Contact-sheet every output and look at it: no text off-screen or over his face, no black flash, audio peaks ≤ −1 dB, file under 30 MB.
+8. **Add it to the page.** `upload_asset` each output (video and a 540-wide poster JPG). Then `db_write set items/{new id}` with `video: "/_blob/<asset id>"`, `poster: "/_blob/<poster id>"`, `stage: "Ready for review"`, the next open posting day (weekdays 18:30, weekends 11:00; check what's already scheduled), caption, tags, sound, about, sources, dur, size, pillar, format. No republish of the page is needed.
+9. **Clean up.** For every drop that went into tonight's cuts: delete its part assets (`delete_asset`) and delete the drop doc. Storage is capped at 1 GiB, so this matters. Leave `failed` drops alone unless they're older than 2 days.
+10. **Ideas and log.** Read his Google Calendar for the next 2 days and write `ideas/{date}` (3–5 cards each: title, pillar, one line of what to film; never addresses or his partner's name). Prepend a line to `meta/runs` (`when`: e.g. "Fri 18 Dec", `what`: what got cut).
 
 ## The look (don't drift from this)
 

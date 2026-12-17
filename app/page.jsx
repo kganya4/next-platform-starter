@@ -193,7 +193,7 @@ export default function Page() {
                     <div className="container-x">
                         <div className="mx-auto mb-7 max-w-3xl text-center">
                             <h2 className="h-section">Buyers decide in the first three photos.</h2>
-                            <p className="mt-3 text-lg text-neutral-600">73% of buyers’ agents say listing photos are highly important to their clients (NAR, 2025). Drag the slider to see the difference.</p>
+                            <p className="mt-3 text-lg text-neutral-600">Empty rooms and dim phone shots get scrolled past. Drag the slider to see the difference.</p>
                         </div>
                         <div className="mx-auto max-w-4xl">
                             <ComparisonTabs items={comparisons} />

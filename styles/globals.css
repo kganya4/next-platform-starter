@@ -1,51 +1,51 @@
 @import 'tailwindcss';
 
 @theme {
-    --color-ink: #1c2430;
-    --color-brand: #1f5f8b;
-    --color-brand-dark: #164766;
-    --color-accent: #e8a33d;
-    --color-cream: #faf7f2;
-    --font-sans: Georgia, 'Times New Roman', serif;
-    --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --color-ink: #0f172a;
+    --color-brand: #1d4ed8;
+    --color-brand-dark: #1e3a8a;
+    --color-gold: #c9a227;
+    --color-paper: #f7f7f5;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-display: var(--font-serif), Georgia, serif;
 }
 
 @layer base {
     html {
-        font-size: 18px; /* larger base type for readability */
         scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
     }
     body {
-        font-family: var(--font-body);
+        @apply bg-white text-ink;
     }
-    h1,
-    h2,
-    h3 {
-        font-family: var(--font-sans);
-        @apply text-ink;
-    }
-    h1 {
-        @apply text-3xl font-bold leading-tight sm:text-5xl;
-    }
-    h2 {
-        @apply text-2xl font-bold sm:text-4xl;
-    }
-    h3 {
-        @apply text-xl font-bold;
+    ::selection {
+        @apply bg-brand text-white;
     }
 }
 
 @layer components {
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-4 text-lg font-semibold text-white no-underline transition hover:bg-brand-dark focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    .container-x {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
     }
-    .btn-outline {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-4 text-lg font-semibold text-brand no-underline transition hover:bg-cream;
+    .eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand;
+    }
+    .h-section {
+        @apply text-3xl font-semibold tracking-tight text-ink sm:text-[2.75rem] sm:leading-[1.1];
+    }
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand/25 transition hover:-translate-y-0.5 hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/10 px-6 py-3.5 text-base font-semibold text-white ring-1 ring-white/30 backdrop-blur transition hover:bg-white/20;
+    }
+    .btn-light {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-base font-semibold text-ink ring-1 ring-neutral-200 transition hover:-translate-y-0.5 hover:ring-neutral-300;
     }
     .field {
-        @apply w-full rounded-lg border-2 border-neutral-300 bg-white px-4 py-3 text-lg text-ink focus:border-brand focus:outline-none;
+        @apply w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base text-ink placeholder:text-neutral-400 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
     }
     .label {
-        @apply mb-1 block font-semibold text-ink;
+        @apply mb-1.5 block text-sm font-medium text-neutral-700;
     }
 }

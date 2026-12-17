@@ -1,62 +1,133 @@
-# ListingReady — how to run it, start to finish
+# ListingReady: the production playbook
 
-## 0. Do these once (about 30 minutes)
-| What | How | Cost |
+Every order goes through the same 6 steps. The goal is a **promised time on every order, a quality check before anything goes out, and the same professional delivery every time.**
+
+```
+INTAKE → LOG → PRODUCE → QC → DELIVER → GET PAID & FOLLOW UP
+ 15 min   1 min  per service  5 min   2 min      same text
+```
+
+---
+
+## 0. One-time setup
+| Item | Use | Cost |
 |---|---|---|
-| **Business phone number** (texts and calls) | Sign up at voice.google.com with a Google account and pick a number in your target area code, e.g. 701 for ND, 307 for WY, 405 for OK. Install the Google Voice app on your phone. | Free |
-| **Business email** | Create a Gmail like `listingready.orders@gmail.com`. Upgrade to Google Workspace with your own domain later. | Free |
-| **Put both on the site** | Edit `site.config.js` and replace the phone number and email. | — |
-| **Go live** | Netlify: Add new site → Import from GitHub → this repo, branch `claude/gifted-bell-rw2yno`. Under Site settings → Forms, turn on email notifications to your Gmail. | Free |
-| **Get paid** | Create Stripe (or Square) payment links for $39, $15, $69 and $99, plus "custom amount". | ~3% per payment |
-| **Job tracker** | One Google Sheet with these columns: Date in, Agent, Phone, Address, Service, Due by, Status, Paid?, Notes. | Free |
-| **Delivery folder** | A Google Drive folder called "Deliveries" with one sub-folder per job. | Free |
+| Business number (Google Voice, 580 area code) | All texts and calls. Ring it through to your phone. | Free |
+| Order Gmail (e.g. listingready.orders@gmail.com) | Email orders, Netlify form alerts, Drive | Free |
+| Google Drive folder `ListingReady/Clients` | One folder per agent, one sub-folder per listing | Free |
+| Google Sheet "Orders" | The job board (columns in step 2) | Free |
+| Stripe payment links | $39, $15/room, $69, $99, rush +$10/+$20, plus custom amount | ~3% per payment |
+| Photo enhancement tool | An AI real-estate editor such as Autoenhance.ai or Imagen AI | Check current pricing |
+| Virtual staging tool | An AI stager such as Virtual Staging AI or REimagineHome; BoxBrownie as the human backup | ~$1–3 per photo AI, ~$24–30 human |
+| Video tool | CapCut (free), plus the ShortyEdit connector in Claude for cinematic tours | Free and up |
+| Watermark | A transparent PNG reading "SAMPLE · ListingReady" (make it in Canva) | Free |
 
-## 1. Tools for doing the work
-Try each one on 5 test photos before your first real job. Check current prices yourself; they change.
+---
 
-- **Photo touch-up:** an AI real-estate photo enhancer such as Autoenhance.ai or Imagen AI. Upload, get fixed photos back in minutes. Free option: Lightroom Mobile with a real-estate preset. Use Snapseed for manual fixes.
-- **Virtual staging:** an AI staging tool such as Virtual Staging AI or REimagineHome, at about $1–3 per photo. If a room comes out weird, send it to BoxBrownie (human editors, ~$24–30). You'll lose money on that one, but the customer stays happy.
-- **Walkthrough video:**
-  - **Option A (from your reel):** in Claude, add the ShortyEdit connector (Settings → Connectors → Add custom connector → `https://mcp.shortyedit.com/mcp`). Upload the photos and paste the prompt below.
-  - **Option B (manual, always works):** in CapCut, put the photos in order: front exterior → entry → living → kitchen → bedrooms → baths → backyard. Use slow zooms (Ken Burns) at 3–4 seconds each, soft music, and an end card with the agent's name and phone.
+## 1. Intake (reply within 15 minutes, 7am–9pm)
+When photos arrive, reply with this template:
+> Got them, [Name]! [X] photos for [address]. You'll have everything back by **[day, time]**. Anything specific? (Style for staging: modern / farmhouse / classic.)
 
-**Video prompt (Option A):**
-> Turn these listing photos into a 30–45 second cinematic house tour. Keep the exact architecture, furniture, materials and layout of this home. Do not invent rooms, change walls, or add features that aren't in the photos. Open on the front exterior, move through the entry, living room, kitchen, bedrooms and bathrooms, and end on the backyard. Use smooth, slow forward camera moves and warm natural light. End card: "[Agent Name] · [Phone]".
+Things to confirm (ask only what's missing):
+- Which services: enhance, staging (which rooms), or video
+- Speed: 24h, 12h or 6h
+- A staging style, if they have one. If not, default to **warm modern**, which suits most Oklahoma homes.
 
-## 2. Running a job, step by step
-1. **The order comes in** by text, email or a website-form email. Reply **within 15 minutes** during the day (Template A).
-2. **Get the photos.** Agents text them, email them, or share a Google Drive link. If the photos are huge, have the agent email them.
-3. **Log the job** as a new row in the Sheet. Set "Due by" to the time received plus 24, 12 or 6 hours.
-4. **Do the work** with the tools above. Name the files `123-Main-St_01.jpg` and so on.
-5. **Check quality before you send. Every time.**
-   - Do the walls, windows and doors match the original?
-   - Are the lines straight, with no weird blobs, extra legs on furniture, or melted objects?
-   - Does every staged photo have a **"Virtually Staged"** label in a corner? Is the original included?
-   - Does the video show no invented rooms or features, with the end card spelled right?
-   - Is the photo of any real defect left unedited (cracks, water stains)? **Never hide defects. That can get the agent in legal trouble.**
-6. **Deliver.** Put the files in a Drive folder, set it to "anyone with link can view", and text the link with Template B.
-7. **Get paid.** Send the matching payment link in the same text. Mark "Paid?" when the money comes in.
-8. **Follow up after 3 days** with Template C. Ask for a review and a referral.
+Full-size originals: if the photos arrived by text, they're compressed. For the final files, ask: *"Can you email or Drive-share the originals? Texts shrink them."*
 
-## 3. Text templates
-**A — Confirming the order**
-> Hi [Name], this is [Your name] with ListingReady. Got your photos for [address]! You'll have them back by [time]. Your first listing is on us. 👍
+---
 
-**B — Delivering**
-> All done! Here are your finished photos for [address]: [Drive link]. Staged photos are labeled "Virtually Staged" per MLS rules, and originals are included. Anything you want changed, just text me. Payment link: [Stripe link]
+## 2. Log it in the Orders sheet
+Columns: `Order # | Received | Due | Agent | Phone | Address | Services | Rooms | Speed | Status | Paid | Drive link | Notes`
 
-**C — Asking for a review and referral**
-> Hi [Name], how's [address] doing? If you were happy with the photos, would you mind writing a quick sentence I can put on my website? And if you know another agent who'd want this, I'll do their first listing free too.
+- **Order #:** `LR-0001`, counting up.
+- **Status:** `New → In production → QC → Delivered → Paid`
+- Sort by **Due**. Always work the soonest-due order first.
 
-## 4. Getting your first 10 customers (this week)
-1. Open Zillow or Realtor.com and search one small town at a time, e.g. Minot ND, Casper WY, Enid OK, Dodge City KS.
-2. Find listings with **dark, crooked phone photos or empty rooms.** Note the agent's name and phone (it's on the listing).
-3. Download 2–3 of their photos and fix them for free (touch-up plus one staged room).
-4. Text the agent:
-   > Hi [Name], I saw your listing at [address]. I touched up a couple of the photos for free, take a look: [link]. I do the whole listing in 24 hours, and your first one is free. Just text the photos to this number.
-5. Aim for **20 texts a day.** Expect 1–3 replies. Small-town agents talk to each other, so one happy agent brings the rest of the office.
-6. Once you have 3–5 **real** quotes from agents (with their permission), add a reviews section to the site.
+Make the Drive folder:
+```
+Clients/
+  Jane Smith - Coldwell Lawton/
+    412 Elm St/
+      00_originals/
+      01_enhanced/
+      02_staged/
+      03_video/
+```
 
-## 5. The numbers
-- Your cost per Full Listing Package is roughly **$5–15** in AI tools, plus 30–45 minutes of your time. You keep about **$85–95** per $99 package.
-- **10 packages a week ≈ $3,500–4,000 a month.**
+---
+
+## 3. Produce
+
+### A. Photo enhancement (~10 min per listing)
+1. Upload `00_originals` to the enhancement tool. Settings: **HDR/brightness on, white balance auto, vertical correction on, sky replacement on exteriors only.**
+2. Download into `01_enhanced`.
+3. Hand-fix only what the tool missed, in Lightroom Mobile or Snapseed: a crooked doorway, an overly blue window.
+4. Export as JPG, long edge **2048 px** (the MLS standard). Name the files `412-Elm-St_01.jpg`, `_02` and so on, in tour order: front exterior → entry → living → kitchen → dining → primary bedroom → baths → other bedrooms → backyard.
+
+### B. Virtual staging (~5 min per room)
+1. Use the **enhanced** photo as the source, never the raw one.
+2. Pick the room type and style (default warm modern). Generate 2–3 versions and keep the most realistic.
+3. Check the scale: furniture must fit the room. No sofa blocking a doorway, no bed under a window that's too small.
+4. Add a small **"Virtually Staged"** label in the bottom-right corner (12–14 px, white at 80% opacity).
+5. Save to `02_staged` as `412-Elm-St_living_staged.jpg`. **Always deliver the unstaged original next to it.**
+6. If the AI can't get a room right after 3 tries, send it to BoxBrownie and tell the agent it's on a 48-hour line.
+
+### C. Walkthrough video (~20 min per listing)
+**Option 1, cinematic (Claude + ShortyEdit):** upload 8–12 enhanced photos in tour order and paste:
+> Turn these listing photos into a 30–45 second cinematic house tour. Keep the exact architecture, furniture, materials and layout. Do not invent rooms, change walls or add features. Open on the front exterior, move through entry, living, kitchen, bedrooms, baths, end on the backyard. Slow, smooth forward camera moves, warm natural light. End card: "[Agent Name] · [Brokerage] · [Phone]".
+
+**Option 2, reliable (CapCut):** use the same photos in order, a slow zoom or pan at 3–4 seconds per photo, cross-dissolve transitions, soft licensed music from CapCut's library, and an end card with the agent's name, brokerage and phone.
+
+Export two versions:
+- **Landscape 1920×1080** for the MLS and YouTube
+- **Vertical 1080×1920** for Facebook and Instagram Reels
+
+Name them `412-Elm-St_tour_16x9.mp4` and `412-Elm-St_tour_9x16.mp4`.
+
+---
+
+## 4. Quality check (5 min, never skip)
+- [ ] Walls, windows, doors and floors match the originals. Nothing added or removed from the real structure.
+- [ ] Verticals are straight, there's no haze or halo around windows, and colors look natural, not cartoonish.
+- [ ] Staged rooms: realistic scale, no melted objects, extra legs or floating furniture, and the **Virtually Staged** label is on.
+- [ ] **Real defects are untouched:** cracks, water stains, damage. Hiding them can get the agent in legal trouble.
+- [ ] Video: no invented rooms or warped walls, the end card is spelled right, and the music is licensed.
+- [ ] File names, order and sizes are correct, and the originals are included.
+
+---
+
+## 5. Deliver
+Share the listing folder as "Anyone with the link can view", then text:
+> All done, [Name]! 🎉 **[address]**: [Drive link]
+> • 01 Enhanced: [X] photos, MLS-ready
+> • 02 Staged: [X] rooms (labeled "Virtually Staged", originals included)
+> • 03 Video: landscape + vertical versions
+> Want anything tweaked? Just text me. Payment link: [Stripe link]
+
+For a first-time agent, replace the payment line with:
+> This one's on us. Next listing is $99 for the full package.
+
+---
+
+## 6. Get paid and follow up
+- Mark the order **Paid** when Stripe notifies you.
+- **2 days later:**
+  > How's [address] doing? If you liked the photos, would you mind writing a sentence I can share? And if you know another agent who'd want this, their first listing's free too.
+- Once you have **3–5 real reviews** (with permission), add them to the website.
+
+---
+
+## Free samples for outreach (see CAMPAIGN.md)
+Use the same pipeline, but smaller:
+- **One** staged room, or **one** 10–15 second video, or **two** enhanced photos.
+- Watermark **"SAMPLE · ListingReady"** across the middle at 30% opacity.
+- Spend 10 minutes at most per sample. Send it only to that agent, never post it publicly.
+
+## Numbers to watch each week
+| Metric | Target |
+|---|---|
+| Reply time on new orders | Under 15 min |
+| On-time delivery | 100% (a late order is free) |
+| Redo requests | Under 1 in 10 orders |
+| Sample → paying agent | 1 in 5 or better |

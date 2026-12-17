@@ -23,8 +23,8 @@ export function OrderForm() {
 
     if (status === 'sent') {
         return (
-            <div role="status" className="rounded-xl border-2 border-green-600 bg-green-50 p-8 text-center">
-                <p className="text-2xl font-bold text-green-800">Got it — thank you!</p>
+            <div role="status" className="rounded-2xl bg-emerald-50 p-8 text-center ring-1 ring-emerald-200">
+                <p className="text-2xl font-semibold text-emerald-800">Got it — thank you!</p>
                 <p className="mt-2 text-lg">We'll text or email you within the hour to confirm your order.</p>
             </div>
         );

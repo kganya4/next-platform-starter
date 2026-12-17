@@ -5,5 +5,5 @@ export const site = {
     phoneDisplay: '(555) 010-0000', // TODO: your real business number (one that can receive texts)
     phoneE164: '+15550100000', // TODO: same number, digits only with +1
     email: 'orders@example.com', // TODO: your real order inbox
-    serviceArea: 'Agents anywhere in the U.S.'
+    region: 'Oklahoma'
 };

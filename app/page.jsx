@@ -7,7 +7,7 @@ import { site } from '../site.config';
 const text = (body) => `sms:${site.phoneE164}?&body=${encodeURIComponent(body)}`;
 const order = (service) => `Hi ListingReady! I'd like ${service} for my listing at: `;
 const msg = {
-    general: "Hi ListingReady! I'd like to try my free first listing. The address is: ",
+    general: "Hi ListingReady! I have a listing I'd like help with. The address is: ",
     package: order('the Full Listing Package ($99)'),
     enhance: order('Photo Enhancement ($39)'),
     staging: order('Virtual Staging ($15/room, 2-room minimum). Rooms: '),
@@ -58,6 +58,7 @@ const services = [
         price: '$69',
         unit: 'per listing',
         image: img('exterior'),
+        video: '/images/examples/walkthrough-demo.mp4',
         points: ['30–60 second tour', 'Made from your photos', 'Sized for MLS, Facebook, Reels']
     }
 ];
@@ -70,7 +71,7 @@ const steps = [
 
 const promises = [
     ['Your first listing is free', 'No card, no catch. See the quality first.'],
-    ['Love it or it’s free', 'We redo it free. Still not right? You don’t pay.'],
+    ['On time and loved, or it’s free', 'Late, or not right after a redo? You don’t pay.'],
     ['A real person, every time', 'Text or call and you reach someone who knows your listing.']
 ];
 
@@ -192,7 +193,7 @@ export default function Page() {
                     <div className="container-x">
                         <div className="mx-auto mb-7 max-w-3xl text-center">
                             <h2 className="h-section">Buyers decide in the first three photos.</h2>
-                            <p className="mt-3 text-lg text-neutral-600">Empty rooms and dim phone shots get scrolled past. Drag the slider to see the difference.</p>
+                            <p className="mt-3 text-lg text-neutral-600">73% of buyers’ agents say listing photos are highly important to their clients (NAR, 2025). Drag the slider to see the difference.</p>
                         </div>
                         <div className="mx-auto max-w-4xl">
                             <ComparisonTabs items={comparisons} />
@@ -242,8 +243,8 @@ export default function Page() {
                                 <img src={img('living-staged')} alt="Virtually staged living room" className="col-span-2 h-full min-h-0 w-full rounded-tr-[1.2rem] object-cover" />
                                 <img src={img('kitchen-after')} alt="Enhanced kitchen photo" className="h-full min-h-0 w-full object-cover" />
                                 <div className="relative min-h-0">
-                                    <img src={img('exterior')} alt="Walkthrough video still" className="h-full w-full rounded-br-[1.2rem] object-cover" />
-                                    <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-ink shadow-lg">▶</span>
+                                    <video src="/images/examples/walkthrough-demo.mp4" poster={img('exterior')} autoPlay muted loop playsInline aria-label="Example walkthrough video" className="h-full w-full rounded-br-[1.2rem] object-cover" />
+                                    <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-semibold text-white">▶ Video</span>
                                 </div>
                                 </div>
                             </div>
@@ -253,7 +254,11 @@ export default function Page() {
                         <div className="grid gap-4 md:grid-cols-3">
                             {services.map((s) => (
                                 <article key={s.name} className="flex overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200 md:flex-col">
-                                    <img src={s.image} alt="" className="w-28 flex-none object-cover sm:w-40 md:aspect-[16/9] md:w-full" />
+                                    {s.video ? (
+                                        <video src={s.video} poster={s.image} autoPlay muted loop playsInline aria-label="Example walkthrough video" className="w-28 flex-none object-cover sm:w-40 md:aspect-[16/9] md:w-full" />
+                                    ) : (
+                                        <img src={s.image} alt="" className="w-28 flex-none object-cover sm:w-40 md:aspect-[16/9] md:w-full" />
+                                    )}
                                     <div className="flex grow flex-col p-4 sm:p-5">
                                         <h3 className="text-lg font-semibold">{s.name}</h3>
                                         <p className="mt-1">

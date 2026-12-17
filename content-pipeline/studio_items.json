@@ -1,0 +1,23 @@
+[
+ {"id":"c1-late-session","title":"late session","pillar":"Golf","format":"Reel","date":"2026-12-19","time":"11:00","stage":"Ready for review",
+  "about":"Night range montage: address, impact on the drop, slow-mo replay, driver, ending on the 258.5 screen.",
+  "caption":"late session.","tags":["#golf","#golfswing","#athletelifestyle"],"sound":"a slow, dark melodic track (Gunna or Don Toliver energy). The cut is timed to 140 bpm, so most trap tracks line up.","sources":"IMG_2526, IMG_3048, IMG_3050, d66e1d67"},
+ {"id":"c4-reps","title":"reps","pillar":"Athlete","format":"Reel","date":"2026-12-22","time":"18:30","stage":"Ready for review",
+  "about":"Black and white. Twelve strikes cut on the beat, ending on \"the work nobody sees\".",
+  "caption":"the work nobody sees.","tags":["#athlete","#discipline","#golf"],"sound":"a hard, dark beat with a clear drop around 3.4 s; the cuts hit every half bar.","sources":"all six sim sessions"},
+ {"id":"c2-258","title":"258.5","pillar":"Golf","format":"Reel","date":"2026-12-26","time":"11:00","stage":"Ready for review",
+  "about":"One drive: real time, slow-mo through impact, ball flight, the screen, then the number on black.",
+  "caption":"258.5. road to 270.","tags":["#golf","#driver","#roadto270"],"sound":"a moody track with space in it; the number lands on a downbeat.","sources":"IMG_3050"},
+ {"id":"c3-sound-on","title":"sound on","pillar":"Golf","format":"Reel","date":"2026-12-29","time":"18:30","stage":"Ready for review",
+  "about":"Three iron strikes with their real sound, then one slowed replay. Barely any music: the strike is the song.",
+  "caption":"sound on.","tags":["#golf","#asmr","#pure"],"sound":"keep the original sound. If you add a song, set it to 10–15% so the strikes stay on top.","sources":"IMG_2526"},
+ {"id":"c5-one-swing","title":"tempo","pillar":"Golf","format":"Reel","date":"2027-01-02","time":"11:00","stage":"Ready for review",
+  "about":"One swing at 2.5x slow motion from the 60 fps clip, letterboxed, then once at real speed. Loops cleanly.",
+  "caption":"tempo.","tags":["#golfswing","#slowmotion","#golf"],"sound":"something airy and slow; the swing reads best with soft music.","sources":"IMG_2526"},
+ {"id":"02-asmr-pure-strikes","title":"pure strikes (old cut)","pillar":"Golf","format":"Reel","date":"2026-12-31","time":"11:00","stage":"Ready for review","old":true,
+  "about":"From the first batch. Kept as filler; louder style than the new look.",
+  "caption":"six strikes. sound on.","tags":["#golf","#asmr"],"sound":"original sound.","sources":"IMG_2526"},
+ {"id":"13-perfect-loop","title":"loop (old cut)","pillar":"Golf","format":"Reel","date":"2027-01-04","time":"18:30","stage":"Ready for review","old":true,
+  "about":"From the first batch. A 3-second seamless loop; kept as filler.",
+  "caption":"watch it twice.","tags":["#golf","#golfswing"],"sound":"original sound.","sources":"d66e1d67"}
+]

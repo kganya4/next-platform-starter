@@ -320,3 +320,28 @@ From the founder's second walk-through:
 - **Light and dark:** the page follows the phone's setting. A button by the brand switches between
   automatic, light and dark. In light mode the page goes light, but the 3D stage and photos keep a
   dark frame, so the model reads like a print on a gallery wall and the controls over it stay legible.
+
+## D-030 Apply and sign (UX section 4)
+
+- **Apply** is four short steps with the home and its total monthly price pinned on top: about you,
+  move-in, income, then check and send.
+  - Answers are saved on the visitor's device as they type, so leaving and coming back loses nothing.
+  - Each step says what's missing in plain words.
+  - The review step has Edit links back to each step.
+- **Fair housing:** every applicant gets the same questions. Nothing asks about protected
+  characteristics. The income guideline (about 2.5× the total monthly cost) is shown up front. All
+  lawful income counts, including housing vouchers. Service animals are never treated as pets.
+- **Screening consent** is a plain checkbox. ID is checked on the phone and the images are never
+  kept. The owner sets any application fee, and it is shown before anyone pays.
+- **Sign** starts with the lease in plain terms:
+  - term and start date;
+  - rent and each required fee;
+  - the total every month;
+  - what's due at signing;
+  - utilities, parking, repairs and move-out notice.
+    The visitor then types their name, sees it as a signature, confirms, and gets a "Welcome home"
+    screen with next steps.
+- **Visitors can apply without a tour.** A "Or apply without a tour" link sits under the main
+  button, so the single primary action stays "Book a tour".
+- **Sample only.** Both flows say plainly that nothing was sent or signed. The terms are sample
+  terms. The real lease comes from the owner and is shown in full before signing.

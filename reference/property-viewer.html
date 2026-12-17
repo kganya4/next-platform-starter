@@ -17,6 +17,13 @@
         font-weight: 400;
         font-display: swap;
       }
+      @font-face {
+        font-family: "Instrument Serif";
+        src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2");
+        font-weight: 400;
+        font-style: italic;
+        font-display: swap;
+      }
       :root {
         /* design system: one sans for reading, one serif for names and headings */
         --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -1449,6 +1456,96 @@
         padding: 10px 12px;
         margin: 6px 0 12px;
       }
+      .saved {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .saved span {
+        color: var(--ok);
+      }
+      .linkbtn {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .cta-alt {
+        display: block;
+        margin: 8px auto 0;
+      }
+      .cta-alt[hidden] {
+        display: none;
+      }
+      .kv1 {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 8px;
+      }
+      .kv1 span {
+        color: var(--muted);
+      }
+      .chk {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 14px 0 6px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .chk input {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        margin-top: 1px;
+        accent-color: var(--accent);
+      }
+      .sum .tot {
+        border-top: 1px solid var(--line);
+        font-weight: 700;
+      }
+      .muted {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .terms {
+        margin: 6px 0 12px;
+        padding-left: 18px;
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .sigbox {
+        margin: 12px 0 4px;
+        padding: 18px 16px 10px;
+        border-radius: var(--r-md);
+        border: 1px dashed var(--line);
+        background: var(--raise);
+        display: grid;
+        gap: 4px;
+        min-height: 92px;
+      }
+      .sigbox span {
+        font-family: var(--display);
+        font-style: italic;
+        font-size: 34px;
+        line-height: 1.1;
+        border-bottom: 1px solid var(--muted);
+        padding-bottom: 4px;
+        min-height: 42px;
+      }
+      .sigbox small {
+        color: var(--muted);
+        font-size: 12px;
+      }
       .tmeta {
         display: block;
         font-style: normal;
@@ -2008,7 +2105,7 @@
           border-radius: 4px;
           background: var(--grab);
         }
-        .rail-cta {
+        .rail-cta .btn.primary {
           display: none;
         }
         .scrim {
@@ -2359,6 +2456,7 @@
           <div class="rail-cta">
             <button class="btn primary" id="tourBtn">Book a tour</button>
             <p class="cta-note" id="ctaNote"></p>
+            <button class="linkbtn cta-alt" id="ctaAlt" hidden></button>
           </div>
         </aside>
       </div>
@@ -6891,7 +6989,7 @@
       // --- the journey: Explore → Choose a home → Tour → Apply & sign -------------------------------
       // One primary action, always in the same place (the rail on wide screens, the bottom bar on
       // phones). It moves on as the visitor does: Book a tour → Apply now → Sign lease.
-      const journey = { explored: false, picked: false, toured: false, applied: false };
+      const journey = { explored: false, picked: false, toured: false, applied: false, signed: false };
       const JSTEPS = ["Explore", "Choose a home", "Tour", "Apply & sign"];
       const jIndex = () =>
         journey.applied || journey.toured ? 3 : journey.picked ? 2 : journey.explored ? 1 : 0;
@@ -6908,19 +7006,30 @@
             note: "We'll tell you first when a home opens up.",
             go: () => openBook(),
           };
+        if (journey.signed)
+          return {
+            label: "Move-in details",
+            note: "Your lease is signed. Here's what happens next.",
+            go: () => openFlow("sign", 2),
+          };
         if (journey.applied)
           return {
             label: "Sign lease",
             note: "Review the lease in plain terms, then sign.",
-            go: () => openNext("sign"),
+            go: () => openFlow("sign"),
           };
         if (journey.toured)
           return {
             label: "Apply now",
-            note: "About 10 minutes. Your tour is booked.",
-            go: () => openNext("apply"),
+            note: "About 10 minutes, saved as you go. Your tour is booked.",
+            go: () => openFlow("apply"),
           };
-        return { label: "Book a tour", note: "Free · pick a time in under a minute", go: () => openBook() };
+        return {
+          label: "Book a tour",
+          note: "Free · pick a time in under a minute",
+          alt: "Or apply without a tour",
+          go: () => openBook(),
+        };
       }
       function updateHeader() {
         const h = homeOf(state.home),
@@ -6955,6 +7064,8 @@
         const act = nextAction();
         $("tourBtn").textContent = $("dockCta").textContent = act.label;
         $("ctaNote").textContent = act.note;
+        $("ctaAlt").hidden = !act.alt || leased;
+        $("ctaAlt").textContent = act.alt ?? "";
         $("dockH").textContent = `Home ${h.id}`;
         $("dockM").textContent = leased
           ? "Leased · waitlist open"
@@ -7093,30 +7204,216 @@
         }
         return (d.getDate() * 7 + t.length * 3 + Number(t.split(":")[0])) % 5 === 0;
       };
-      // Apply and sign come in the next pass; until then the button says what it will do, honestly.
-      function openNext(kind) {
-        const h = homeOf(state.home);
-        bk.wait = false;
-        bk.step = 0;
-        $("book").hidden = false;
+      // --- apply and sign: short steps, saved on this device as you go, with the home pinned on top ---
+      // Every applicant answers the same questions; nothing asks about protected characteristics.
+      // There is no server behind this sample page: the last steps say plainly that nothing was sent.
+      const LEASE = { months: 12, deposit: 100000, notice: 60 };
+      const ap = { kind: "apply", step: 0, f: {} };
+      try {
+        Object.assign(ap.f, JSON.parse(localStorage.getItem("linden-apply") || "{}"));
+      } catch {}
+      const apSave = () => {
+        try {
+          localStorage.setItem("linden-apply", JSON.stringify(ap.f));
+        } catch {}
+      };
+      const AP_STEPS = {
+        apply: ["You", "Move-in", "Income", "Review", "Done"],
+        sign: ["Summary", "Sign", "Done"],
+      };
+      const AP_TITLES = {
+        apply: ["About you", "Your move", "Your income", "Check and send", "Application sent"],
+        sign: ["Your lease in plain terms", "Sign your lease", "Welcome home"],
+      };
+      const fmtDay = (iso) =>
+        iso
+          ? new Date(iso + "T12:00").toLocaleDateString(undefined, {
+              weekday: "short",
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })
+          : "";
+      const isoDay = (d) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      function openFlow(kind, step = 0) {
+        bk.mode = kind;
+        ap.kind = kind;
+        ap.step = step;
+        ap.home = state.home;
+        // carry over what the visitor already told us when booking the tour
+        for (const k of ["name", "phone", "email"]) if (!ap.f[k] && bk.f[k]) ap.f[k] = bk.f[k];
         bookLast = document.activeElement;
-        $("bookEy").textContent = `${PROPERTY.name} · Home ${h.id} · ${money(total(h))}/mo`;
-        $("bookH").textContent = kind === "apply" ? "Apply for this home" : "Sign your lease";
-        $("bookSteps").innerHTML = "";
-        $("bookErr").textContent = "";
-        $("bookBody").innerHTML =
-          `<div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Coming next in this sample.</b> ${
-            kind === "apply"
-              ? "The application is a short form in a few steps, saved as you go, with this home and its price pinned at the top."
-              : "You'll review rent, fees, term and move-in date in plain terms, then sign."
-          }</span></div>`;
-        $("bookBack").style.visibility = "hidden";
-        $("bookNext").textContent = "Close";
-        bk.info = true;
+        $("book").hidden = false;
+        renderFlow();
         $("bookX").focus();
       }
+      function renderFlow() {
+        const h = homeOf(ap.home),
+          names = AP_STEPS[ap.kind],
+          last = names.length - 1,
+          f = ap.f,
+          B = $("bookBody");
+        $("bookEy").textContent = `${PROPERTY.name} · Home ${h.id} · ${money(total(h))}/mo`;
+        $("bookH").textContent = AP_TITLES[ap.kind][ap.step];
+        $("bookSteps").innerHTML = names
+          .map(
+            (n, i) =>
+              `<li class="${i <= ap.step ? "on" : ""}" ${i === ap.step ? 'aria-current="step"' : ""}>${n}</li>`,
+          )
+          .join("");
+        $("bookErr").textContent = "";
+        $("bookBack").style.visibility = ap.step > 0 && ap.step < last ? "visible" : "hidden";
+        $("bookNext").textContent =
+          ap.step === last
+            ? "Done"
+            : ap.kind === "apply"
+              ? ap.step === last - 1
+                ? "Send application"
+                : "Continue"
+              : ap.step === last - 1
+                ? "Sign lease"
+                : "Continue";
+        const saved = `<p class="saved" aria-live="polite"><span aria-hidden="true">✓</span> Saved on this device as you type</p>`;
+        const fld = (id, label, attrs = "", val = f[id] ?? "") =>
+          `<label class="fld">${label}<input id="ap_${id}" ${attrs} value="${esc(val)}"></label>`;
+        const sel = (id, label, opts) =>
+          `<label class="fld">${label}<select id="ap_${id}">${opts
+            .map((o) => `<option ${f[id] === o ? "selected" : ""}>${o}</option>`)
+            .join("")}</select></label>`;
+        const minMove = h.from || isoDay(new Date());
+        const key =
+          ap.kind === "apply"
+            ? ["you", "move", "income", "review", "done"][ap.step]
+            : ["summary", "sign", "sdone"][ap.step];
+        if (key === "you") {
+          B.innerHTML = `${fld("name", "Full legal name", 'autocomplete="name" required')}
+            <div class="two">${fld("phone", "Mobile", 'type="tel" autocomplete="tel" inputmode="tel"')}${fld("email", "Email", 'type="email" autocomplete="email"')}</div>
+            ${fld("addr", "Current address", 'autocomplete="street-address"')}
+            ${sel("co", "Anyone else 18 or older signing with you?", ["Just me", "One more person", "Two or more"])}
+            <p class="note">Each adult on the lease fills in their own short application. We ask every applicant the same questions.</p>${saved}`;
+        } else if (key === "move") {
+          f.move ??= minMove;
+          B.innerHTML = `${fld("move", `Move-in date <em class="tmeta">Home ${h.id} is ${h.available.toLowerCase()}</em>`, `type="date" min="${minMove}"`)}
+            <div class="kv1"><span>Lease length</span><b>${LEASE.months} months</b></div>
+            ${sel("pets", "Pets", ["No pets", "Cat", "Dog", "Cat and dog", "Other"])}
+            <p class="note">Service and assistance animals are not pets: no pet fee, always welcome.</p>${saved}`;
+        } else if (key === "income") {
+          const need = Math.round((total(h) * 2.5) / 100);
+          B.innerHTML = `<div class="two">${fld("inc", "Monthly income before tax ($)", 'inputmode="numeric" placeholder="e.g. 5200"')}
+            ${sel("src", "Main source", ["Job", "Self-employed", "Benefits or housing voucher", "Savings", "Other"])}</div>
+            ${fld("emp", "Employer or source (optional)")}
+            <div class="sampleban"><span aria-hidden="true">ⓘ</span><span>The owner's guideline is income of about 2.5× the total monthly cost (<b>$${need.toLocaleString()}/mo</b>). All lawful income counts, including housing vouchers, and every applicant is reviewed the same way.</span></div>${saved}`;
+        } else if (key === "review") {
+          const row = (a, b, st) =>
+            `<div><dt>${a}</dt><dd>${b} <button class="linkbtn" data-goto="${st}">Edit</button></dd></div>`;
+          B.innerHTML = `<dl class="sum">${[
+            row("Name", esc(f.name), 0),
+            row("Contact", esc([f.phone, f.email].filter(Boolean).join(" · ")), 0),
+            row("Move-in", fmtDay(f.move), 1),
+            row("Pets", esc(f.pets || "No pets"), 1),
+            row(
+              "Income",
+              f.inc
+                ? `$${Number(String(f.inc).replace(/\D/g, "")).toLocaleString()}/mo · ${esc(f.src || "Job")}`
+                : "",
+              2,
+            ),
+          ].join("")}<div><dt>Total monthly cost</dt><dd>${money(total(h))}/mo</dd></div></dl>
+            <label class="chk"><input type="checkbox" id="ap_ok" ${f.ok ? "checked" : ""}> I agree to an identity, credit and rental-history check through Pankop's screening partner. My ID is checked on my phone and the images are never kept.</label>
+            <p class="note">Application fee: set by the owner and shown here before you pay. None in this sample.</p>`;
+        } else if (key === "done") {
+          B.innerHTML = `<figure class="done-hero"><img src="assets/hero-street.jpg" alt="Front of The Linden" onerror="this.remove()" />
+              <figcaption><span class="done-mark" aria-hidden="true">✓</span><span><b>Application sent</b><span>${PROPERTY.name} · Home ${h.id} · move in ${fmtDay(f.move)}</span></span></figcaption></figure>
+            <div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Sample property:</b> nothing was sent. In the live product the owner gets your application right away and you get a text and email.</span></div>
+            <ol class="next-steps"><li>Confirm your ID on your phone (about 2 minutes).</li><li>Most decisions come within one business day, by text and email.</li><li>Once approved, you review the lease in plain terms and sign from your phone.</li></ol>`;
+        } else if (key === "summary") {
+          const fees = PROPERTY.requiredFees;
+          const start = f.move || minMove;
+          B.innerHTML = `<dl class="sum">
+              <div><dt>Home</dt><dd>${PROPERTY.name}, Home ${h.id} · 2 bed · 2.5 bath</dd></div>
+              <div><dt>Term</dt><dd>${LEASE.months} months from ${fmtDay(start)}</dd></div>
+              <div><dt>Rent</dt><dd>${money(h.rent)}</dd></div>
+              ${fees.map((x) => `<div><dt>${x.name} (required)</dt><dd>${money(x.cents)}</dd></div>`).join("")}
+              <div class="tot"><dt>Total every month</dt><dd>${money(total(h))}/mo</dd></div>
+              <div><dt>Due when you sign</dt><dd>${money(LEASE.deposit + total(h))} <span class="muted">(${money(LEASE.deposit)} refundable deposit + first month)</span></dd></div>
+            </dl>
+            <h3>What to know</h3>
+            <ul class="terms"><li>Trash, water and sewer are included. You set up electric and gas in your name.</li>
+              <li>Two parking spaces. Pets welcome under the pet policy; service animals are never charged.</li>
+              <li>Repairs: request them from your phone; emergencies are answered 24/7.</li>
+              <li>Moving out: give ${LEASE.notice} days' notice. Your deposit comes back within 30 days, less any itemized damage.</li></ul>
+            <div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Sample terms.</b> The real lease comes from the owner and is shown in full before you sign.</span></div>`;
+        } else if (key === "sign") {
+          if (!f.sig && f.name) f.sig = f.name;
+          B.innerHTML = `${fld("sig", "Type your full legal name to sign", 'autocomplete="name"', f.sig ?? f.name ?? "")}
+            <div class="sigbox" aria-hidden="true"><span id="sigPrev">${esc(f.sig ?? f.name ?? "")}</span><small>Signed ${new Date().toLocaleDateString()}</small></div>
+            <label class="chk"><input type="checkbox" id="ap_agree" ${f.agree ? "checked" : ""}> I have read the lease and agree to sign it electronically.</label>`;
+        } else if (key === "sdone") {
+          B.innerHTML = `<figure class="done-hero"><img src="assets/hero-street.jpg" alt="Front of The Linden" onerror="this.remove()" />
+              <figcaption><span class="done-mark" aria-hidden="true">✓</span><span><b>Welcome home</b><span>${PROPERTY.name} · Home ${h.id} · keys ${fmtDay(f.move || minMove)}</span></span></figcaption></figure>
+            <div class="done-strip" aria-hidden="true">${["living", "kitchen", "primary"].map((v) => `<img src="assets/pano-${v}.jpg" alt="" loading="lazy" onerror="this.remove()" />`).join("")}</div>
+            <div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Sample property:</b> this is not a real lease and nothing was signed. In the live product you and the owner each get the signed lease by email.</span></div>
+            <ol class="next-steps"><li>Pay ${money(LEASE.deposit + total(h))} due at signing from your phone.</li><li>Set up electric and gas in your name before move-in.</li><li>Your door code arrives the morning you move in.</li></ol>`;
+        }
+        // save as you type
+        for (const el of B.querySelectorAll("[id^=ap_]"))
+          el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+            f[el.id.slice(3)] = el.type === "checkbox" ? el.checked : el.value;
+            if (el.id === "ap_sig") $("sigPrev").textContent = el.value;
+            apSave();
+          });
+        for (const b of B.querySelectorAll("[data-goto]"))
+          b.onclick = () => {
+            ap.step = +b.dataset.goto;
+            renderFlow();
+          };
+      }
+      function flowCheck() {
+        const f = ap.f,
+          key =
+            ap.kind === "apply"
+              ? ["you", "move", "income", "review", "done"][ap.step]
+              : ["summary", "sign", "sdone"][ap.step];
+        if (key === "you") {
+          if ((f.name ?? "").trim().length < 2) return ["ap_name", "Please add your full name."];
+          if (!f.phone && !f.email) return ["ap_phone", "Add a mobile number or an email."];
+          if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email))
+            return ["ap_email", "That email doesn't look right."];
+        }
+        if (key === "move" && !f.move) return ["ap_move", "Pick a move-in date."];
+        if (key === "income" && !String(f.inc ?? "").replace(/\D/g, ""))
+          return ["ap_inc", "Add your monthly income before tax."];
+        if (key === "review" && !f.ok)
+          return ["ap_ok", "Please agree to the screening check to send your application."];
+        if (key === "sign") {
+          if ((f.sig ?? "").trim().length < 2) return ["ap_sig", "Type your full legal name to sign."];
+          if (!f.agree) return ["ap_agree", "Please confirm you've read the lease."];
+        }
+        return null;
+      }
+      function flowNext() {
+        const last = AP_STEPS[ap.kind].length - 1;
+        if (ap.step === last) return closeBook();
+        const bad = flowCheck();
+        if (bad) {
+          $("bookErr").textContent = bad[1];
+          $(bad[0])?.focus();
+          return;
+        }
+        ap.step++;
+        if (ap.step === last) {
+          if (ap.kind === "apply") journey.applied = true;
+          else journey.signed = true;
+          journey.toured = journey.picked = journey.explored = true;
+          updateHeader();
+        }
+        renderFlow();
+        $("bookBody").scrollTop = 0;
+        $("bookNext").focus();
+      }
       function openBook(homeId = state.home) {
-        bk.info = false;
+        bk.mode = "tour";
         const h = homeOf(homeId);
         bk.wait = h.status === "leased";
         bk.home = h.id;
@@ -7311,7 +7608,7 @@
         return null;
       }
       function bookNext() {
-        if (bk.info) return closeBook();
+        if (bk.mode !== "tour") return flowNext();
         const names = bk.wait ? 2 : 4,
           key = bk.wait ? ["you", "done"][bk.step] : ["type", "time", "you", "done"][bk.step];
         if (key === "done") return closeBook();
@@ -7368,7 +7665,12 @@
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       }
       $("bookNext").addEventListener("click", bookNext);
+      $("ctaAlt").addEventListener("click", () => openFlow("apply"));
       $("bookBack").addEventListener("click", () => {
+        if (bk.mode !== "tour") {
+          ap.step = Math.max(0, ap.step - 1);
+          return renderFlow();
+        }
         if (bk.step === 2 && !bk.wait) readFields();
         bk.step = Math.max(0, bk.step - 1);
         renderBook();

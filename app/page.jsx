@@ -217,12 +217,12 @@ export default function Page() {
                 </section>
             </main>
 
-            <footer className="border-t border-neutral-200 py-8 pb-28 text-center text-neutral-600 sm:pb-8">
+            <footer className="border-t border-neutral-200 py-8 pb-44 text-center text-neutral-600 sm:pb-8">
                 © {new Date().getFullYear()} {site.name} · {site.serviceArea} · {site.email}
             </footer>
 
             {/* Sticky text button on phones */}
-            <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-white p-3 sm:hidden">
+            <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-white px-3 pt-3 pb-20 sm:hidden">
                 <a href={sms} className="btn w-full">💬 Text us your photos</a>
             </div>
         </>

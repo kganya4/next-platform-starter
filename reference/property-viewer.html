@@ -1060,8 +1060,8 @@
           gap: 6px 26px;
           margin-bottom: 16px;
         }
-        #heroExplore {
-          display: none;
+        .hero .cta .btn {
+          padding: 10px 14px;
         }
         .hero img,
         .hero video {
@@ -1411,6 +1411,554 @@
           max-height: 92dvh;
         }
       }
+      /* ===== UX1: guided layout ===================================================================== */
+      .explore {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 14px;
+        align-items: start;
+      }
+      .explore > .card {
+        overflow: visible;
+        position: relative;
+      }
+      header.top {
+        display: block;
+        padding: 14px 16px 0;
+      }
+      .crumbs {
+        min-height: 22px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .crumbs span[aria-current] {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .crumbs button {
+        text-decoration: none;
+        font-weight: 550;
+      }
+      .crumbs button:hover {
+        text-decoration: underline;
+      }
+      header.top .bar {
+        padding: 8px 0 12px;
+      }
+      .bar-gap {
+        flex: 1;
+      }
+      #filterBtn.active {
+        border-color: var(--accent) !important;
+        color: var(--accent);
+      }
+      .stage {
+        height: min(72vh, 700px);
+        border-radius: 0 0 20px 20px;
+      }
+      /* pop-overs */
+      .pop {
+        position: absolute;
+        right: 14px;
+        top: 96px;
+        z-index: 8;
+        width: 300px;
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgb(15 20 23 / 0.96);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow: 0 18px 50px rgb(0 0 0 / 0.5);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .pop .fld {
+        margin: 0;
+      }
+      .pop-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #optPop {
+        grid-template-columns: 1fr 1fr;
+      }
+      #optPop .time {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #optPop .time input {
+        width: 100%;
+        accent-color: var(--accent);
+      }
+      #optPop #seasonBox {
+        grid-template-columns: auto 1fr;
+      }
+      /* camera controls on the model */
+      .ctl {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        display: grid;
+        grid-template-columns: 40px 40px;
+        gap: 6px;
+        z-index: 3;
+      }
+      .ctl button {
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid rgb(255 255 255 / 0.16);
+        background: var(--glass);
+        color: var(--text);
+        font-size: 18px;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease;
+      }
+      .ctl button:hover {
+        transform: translateY(-1px);
+        background: rgb(22 29 33 / 0.9);
+      }
+      .ctl .reset {
+        grid-column: 1 / -1;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .ctl[data-view="floor"] #rotL,
+      .ctl[data-view="floor"] #rotR {
+        display: none;
+      }
+      .ctl[data-view="walk"] {
+        right: auto;
+        left: 12px;
+        bottom: 60px;
+        grid-template-columns: auto;
+      }
+      .ctl[data-view="walk"] button:not(.reset) {
+        display: none;
+      }
+      .ctl[data-view="walk"] .reset {
+        padding: 0 14px;
+      }
+      .hint {
+        position: absolute;
+        left: 50%;
+        top: 12px;
+        transform: translate(-50%, -6px);
+        margin: 0;
+        max-width: calc(100% - 200px);
+        padding: 7px 12px;
+        border-radius: 99px;
+        background: var(--glass);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        color: #dfe7e4;
+        font-size: 12.5px;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+        z-index: 2;
+      }
+      .hint.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .walking .hint {
+        top: auto;
+        bottom: 150px;
+      }
+      .dimsw {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+      }
+      .tag {
+        transition:
+          opacity 0.25s ease,
+          transform 0.2s ease;
+      }
+      .tag.dim {
+        opacity: 0.35;
+      }
+      .tag.match {
+        box-shadow:
+          0 0 0 2px var(--accent),
+          0 0 22px rgb(143 227 200 / 0.55);
+      }
+      /* the rail */
+      .rail {
+        position: sticky;
+        top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+      }
+      .rail-grab {
+        display: none;
+      }
+      .journey {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .journey li {
+        display: grid;
+        gap: 6px;
+        font-size: 11px;
+        line-height: 1.25;
+        color: var(--muted);
+        padding-top: 8px;
+        border-top: 3px solid var(--line);
+      }
+      .journey li i {
+        display: none;
+      }
+      .journey li.done {
+        border-color: rgb(143 227 200 / 0.45);
+      }
+      .journey li.now {
+        border-color: var(--accent);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .rail-h {
+        margin: 2px 0 -4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+      }
+      .unitpick {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .upick {
+        display: grid;
+        gap: 1px;
+        padding: 8px 4px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--raise);
+        cursor: pointer;
+        transition:
+          border-color 0.15s ease,
+          transform 0.15s ease;
+      }
+      .upick:hover {
+        transform: translateY(-1px);
+      }
+      .upick b {
+        font-size: 16px;
+      }
+      .upick span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .upick[aria-checked="true"] {
+        border-color: var(--accent);
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .upick.leased span {
+        color: #8a9591;
+      }
+      .upick.dim {
+        opacity: 0.4;
+      }
+      .u-price {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .u-price small {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .u-sub {
+        margin-top: 5px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .u-facts {
+        margin: 14px 0 0;
+        display: grid;
+        gap: 8px;
+      }
+      .u-facts div,
+      dl.kv {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .u-facts dt,
+      dl.kv dt {
+        color: var(--muted);
+      }
+      .u-facts dd {
+        margin: 0;
+        font-weight: 550;
+      }
+      dl.kv {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        margin: 8px 0 4px;
+        font-size: 13.5px;
+      }
+      dl.kv dd {
+        margin: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      dl.kv .tot {
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+        color: var(--text);
+        font-weight: 650;
+      }
+      .more details {
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      .more details:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .more summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        font-weight: 550;
+      }
+      .more summary::-webkit-details-marker {
+        display: none;
+      }
+      .more summary::after {
+        content: "+";
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1;
+        transition: transform 0.2s ease;
+      }
+      .more details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      .more h4 {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .more ul.feat {
+        grid-template-columns: 1fr;
+        margin: 8px 0 2px;
+      }
+      .rail-cta .btn {
+        width: 100%;
+        min-height: 52px;
+        font-size: 16px;
+        border-radius: 14px;
+      }
+      .cta-note {
+        margin: 8px 0 0;
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dock,
+      .scrim {
+        display: none;
+      }
+      .btn.ghost.strong {
+        background: rgb(255 255 255 / 0.14);
+        border-color: rgb(255 255 255 / 0.5);
+        font-weight: 650;
+      }
+      @media (max-width: 980px) {
+        .explore {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          height: min(64svh, 560px);
+          min-height: 340px;
+        }
+        /* the rail becomes a sheet that opens from the bottom bar */
+        .rail {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          top: auto;
+          z-index: 15;
+          max-height: 86svh;
+          overflow-y: auto;
+          border-radius: 22px 22px 0 0;
+          padding: 10px 18px calc(92px + env(safe-area-inset-bottom));
+          transform: translateY(105%);
+          transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+          box-shadow: 0 -20px 60px rgb(0 0 0 / 0.5);
+          visibility: hidden;
+        }
+        .rail.open {
+          transform: none;
+          visibility: visible;
+        }
+        .rail-grab {
+          display: block;
+          align-self: center;
+          width: 44px;
+          height: 22px;
+          border: 0;
+          background: none;
+          cursor: pointer;
+          position: relative;
+        }
+        .rail-grab::before {
+          content: "";
+          position: absolute;
+          left: 4px;
+          right: 4px;
+          top: 9px;
+          height: 4px;
+          border-radius: 4px;
+          background: #3a464c;
+        }
+        .rail-cta {
+          display: none;
+        }
+        .scrim {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 14;
+          background: rgb(0 0 0 / 0.45);
+        }
+        .scrim[hidden] {
+          display: none;
+        }
+        .dock {
+          display: flex;
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 16;
+          gap: 10px;
+          align-items: center;
+          padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+          background: rgb(10 14 16 / 0.92);
+          border-top: 1px solid rgb(255 255 255 / 0.1);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+        }
+        .dock-unit {
+          flex: 1;
+          min-width: 0;
+          display: grid;
+          text-align: left;
+          border: 0;
+          background: none;
+          padding: 4px 2px;
+          cursor: pointer;
+        }
+        .dock-unit b {
+          font-size: 15px;
+        }
+        .dock-unit b::after {
+          content: " ⌃";
+          color: var(--muted);
+          font-size: 12px;
+        }
+        .dock-unit span {
+          font-size: 13px;
+          color: var(--muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .dock .btn {
+          min-height: 50px;
+          padding: 0 22px;
+          font-size: 15px;
+          border-radius: 14px;
+          flex: none;
+        }
+        body {
+          padding-bottom: calc(76px + env(safe-area-inset-bottom));
+        }
+        .pop {
+          position: fixed;
+          left: 8px;
+          right: 8px;
+          top: auto;
+          bottom: calc(80px + env(safe-area-inset-bottom));
+          width: auto;
+          z-index: 17;
+        }
+        .optlbl {
+          display: none;
+        }
+        header.top .bar {
+          flex-wrap: nowrap;
+          gap: 6px;
+        }
+        header.top .seg button {
+          padding-inline: 9px;
+          font-size: 13px;
+        }
+        #viewer,
+        header.top {
+          min-width: 0;
+        }
+        header.top .bar {
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        #filterBtn:not(.active) #filterLbl {
+          display: none;
+        }
+        #filterBtn .flw {
+          display: none;
+        }
+        .stage:has(#enter:not([hidden])) .ctl {
+          display: none;
+        }
+        .compact .tag[aria-pressed="true"] {
+          padding: 5px;
+        }
+        .compact .tag[aria-pressed="true"] span:last-child {
+          display: none;
+        }
+        .hint {
+          max-width: calc(100% - 24px);
+        }
+      }
       /* a long press on the viewer or its controls must not pop up the phone's text menu */
       #viewer .stage,
       #viewer .foot,
@@ -1478,113 +2026,138 @@
             </div>
           </dl>
           <div class="cta">
-            <button class="btn primary" id="heroWalk">Step inside</button>
-            <button class="btn ghost" id="heroTour">Book a tour</button>
-            <button class="btn ghost" id="heroExplore">Explore the property</button>
+            <button class="btn ghost strong" id="heroExplore">Explore the homes</button>
+            <button class="btn ghost" id="heroWalk">Step inside</button>
           </div>
         </div>
       </section>
-      <div class="card" id="viewer">
-        <header class="top">
-          <div>
-            <div class="crumbs" id="crumbs"><span>Plaza District, Oklahoma City</span></div>
-            <h2 class="t1" id="title">The Linden</h2>
-            <p class="sub" id="subtitle">
-              Four townhomes · 2 bed · 2.5 bath · 1,380 sq ft each · private patio and parking
-            </p>
+      <div class="explore" id="explore">
+        <div class="card" id="viewer">
+          <header class="top">
+            <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+            <div class="bar">
+              <div class="seg views" role="group" aria-label="View">
+                <button class="tab" data-view="building" aria-pressed="true">Building</button>
+                <button class="tab" data-view="floor" aria-pressed="false">Floor plan</button>
+                <button class="tab" data-view="walk" aria-pressed="false">Walk-through</button>
+              </div>
+              <span class="bar-gap"></span>
+              <button class="pill" id="filterBtn" aria-expanded="false" aria-controls="filterPop">
+                <span aria-hidden="true">⚲</span> <span id="filterLbl">Filter</span>
+              </button>
+              <button class="pill" id="optBtn" aria-expanded="false" aria-controls="optPop">
+                <span aria-hidden="true">☀</span> <span class="optlbl">Light &amp; furniture</span>
+              </button>
+            </div>
+          </header>
+          <div class="pop" id="filterPop" hidden role="dialog" aria-label="Filter homes">
+            <label class="fld">Bedrooms<select id="fBeds"></select></label>
+            <label class="fld">Total monthly cost<select id="fMax"></select></label>
+            <label class="fld">Move in by<select id="fBy"></select></label>
+            <div class="pop-foot">
+              <span id="fCount" aria-live="polite"></span>
+              <button class="pill" id="fClear">Clear</button>
+            </div>
           </div>
-          <div class="price" id="priceBox"></div>
-          <button class="btn primary" id="tourBtn">Book a tour</button>
-        </header>
-        <div class="bar">
-          <div class="seg" role="group" aria-label="View">
-            <button class="tab" data-mode="property" aria-pressed="true">Property</button>
-            <button class="tab" data-mode="plan" aria-pressed="false">Floor plan</button>
-            <button class="tab" data-mode="dollhouse" aria-pressed="false">3D</button>
-            <button class="tab" data-mode="walk" aria-pressed="false">Walk through</button>
+          <div class="pop" id="optPop" hidden role="dialog" aria-label="Light and furniture">
+            <button class="pill" id="tFurn" aria-pressed="true"><span class="dot"></span>Furniture</button>
+            <button class="pill" id="tDims" aria-pressed="true" hidden>
+              <span class="dot"></span>Room sizes
+            </button>
+            <button class="pill" id="tFog" aria-pressed="false"><span class="dot"></span>Fog</button>
+            <label class="time" id="timeBox">
+              <span>Time of day</span>
+              <input
+                type="range"
+                id="hour"
+                min="6"
+                max="23.5"
+                step="0.25"
+                value="15.5"
+                aria-label="Time of day"
+              />
+              <output id="hourOut" for="hour"></output>
+            </label>
+            <label class="time" id="seasonBox">
+              <span>Season</span>
+              <select class="pill" id="season" aria-label="Season">
+                <option value="dec">Winter</option>
+                <option value="jun">Summer</option>
+              </select>
+            </label>
+          </div>
+          <div class="stage" id="stage">
+            <svg id="plan" role="img" aria-label="Floor plan with room sizes" style="display: none"></svg>
+            <div class="labels" id="labels"></div>
+            <div class="seg dimsw" id="dimSw" role="group" aria-label="Show the floor as" hidden>
+              <button class="tab" data-fs="dollhouse" aria-pressed="true">3D</button>
+              <button class="tab" data-fs="plan" aria-pressed="false">2D</button>
+            </div>
+            <div class="floors seg" id="floors" role="group" aria-label="Floor" hidden>
+              <button class="tab" data-floor="0" aria-pressed="true">Ground</button>
+              <button class="tab" data-floor="1" aria-pressed="false">Upper</button>
+            </div>
+            <div class="where" id="where" hidden></div>
+            <canvas
+              class="minimap"
+              id="mini"
+              width="224"
+              height="350"
+              hidden
+              role="img"
+              aria-label="Map of this floor. Tap a spot to walk there."
+            ></canvas>
+            <div class="chips" id="chips" hidden role="group" aria-label="Go to a room"></div>
+            <div
+              class="stick"
+              id="stick"
+              hidden
+              role="application"
+              aria-label="Walk: drag the knob in the direction you want to go. Arrow keys and W A S D also work."
+            >
+              <i></i>
+            </div>
+            <div class="seg viewsw" id="viewsw" role="group" aria-label="What you see" hidden>
+              <button class="tab" data-photo="1" aria-pressed="true">Photo</button>
+              <button class="tab" data-photo="0" aria-pressed="false">3D model</button>
+            </div>
+            <div class="peek" id="peek" hidden></div>
+            <button class="pill mbtn" id="measure" aria-pressed="false" hidden>
+              <span aria-hidden="true">📏</span> Measure
+            </button>
+            <div class="mlabel" id="mlabel" hidden></div>
+            <div class="enter" id="enter" hidden></div>
+            <div class="ctl" id="ctl" role="group" aria-label="Camera">
+              <button id="zIn" aria-label="Zoom in" title="Zoom in">+</button>
+              <button id="zOut" aria-label="Zoom out" title="Zoom out">−</button>
+              <button id="rotL" aria-label="Turn left" title="Turn left">⟲</button>
+              <button id="rotR" aria-label="Turn right" title="Turn right">⟳</button>
+              <button id="resetView" class="reset" title="Reset view">Reset view</button>
+            </div>
+            <p class="hint" id="hint" aria-live="polite"></p>
+            <div class="fade" id="fade"></div>
+            <div class="loading" id="loading">Loading the property…</div>
           </div>
         </div>
-        <div class="stage" id="stage">
-          <svg id="plan" role="img" aria-label="Floor plan with room sizes" style="display: none"></svg>
-          <div class="labels" id="labels"></div>
-          <div class="floors seg" id="floors" role="group" aria-label="Floor" hidden>
-            <button class="tab" data-floor="0" aria-pressed="true">Ground</button>
-            <button class="tab" data-floor="1" aria-pressed="false">Upper</button>
+        <div class="scrim" id="scrim" hidden></div>
+        <aside class="rail" id="rail" aria-labelledby="railH">
+          <button class="rail-grab" id="railClose" aria-label="Close details"></button>
+          <ol class="journey" id="journey" aria-label="Your progress"></ol>
+          <h2 class="rail-h" id="railH">Choose a home</h2>
+          <div class="unitpick" id="unitPick" role="radiogroup" aria-label="Home"></div>
+          <div class="unit" id="unitCard"></div>
+          <div class="more" id="more"></div>
+          <div class="rail-cta">
+            <button class="btn primary" id="tourBtn">Book a tour</button>
+            <p class="cta-note" id="ctaNote"></p>
           </div>
-          <div class="where" id="where" hidden></div>
-          <canvas
-            class="minimap"
-            id="mini"
-            width="224"
-            height="350"
-            hidden
-            role="img"
-            aria-label="Map of this floor. Tap a spot to walk there."
-          ></canvas>
-          <div class="chips" id="chips" hidden role="group" aria-label="Go to a room"></div>
-          <div
-            class="stick"
-            id="stick"
-            hidden
-            role="application"
-            aria-label="Walk: drag the knob in the direction you want to go. Arrow keys and W A S D also work."
-          >
-            <i></i>
-          </div>
-          <div class="seg viewsw" id="viewsw" role="group" aria-label="What you see" hidden>
-            <button class="tab" data-photo="1" aria-pressed="true">360° photo</button>
-            <button class="tab" data-photo="0" aria-pressed="false">Live 3D</button>
-          </div>
-          <div class="peek" id="peek" hidden></div>
-          <button class="pill mbtn" id="measure" aria-pressed="false" hidden>
-            <span aria-hidden="true">📏</span> Measure
-          </button>
-          <div class="mlabel" id="mlabel" hidden></div>
-          <div class="enter" id="enter" hidden></div>
-          <div class="fade" id="fade"></div>
-          <div class="loading" id="loading">Loading the property…</div>
-        </div>
-        <div class="foot">
-          <button class="pill" id="tFurn" aria-pressed="true"><span class="dot"></span>Furniture</button>
-          <button class="pill" id="tDims" aria-pressed="true" hidden>
-            <span class="dot"></span>Dimensions
-          </button>
-          <button class="pill" id="tFog" aria-pressed="false"><span class="dot"></span>Fog</button>
-          <span class="time" id="timeBox">
-            <input
-              type="range"
-              id="hour"
-              min="6"
-              max="23.5"
-              step="0.25"
-              value="15.5"
-              aria-label="Time of day"
-            />
-            <output id="hourOut" for="hour"></output>
-          </span>
-          <select class="pill" id="season" aria-label="Season">
-            <option value="dec">Winter</option>
-            <option value="jun">Summer</option>
-          </select>
-          <span class="step" id="stepper">
-            <button class="pill" id="prev" aria-label="Previous view">‹</button>
-            <output id="stepOut" aria-live="polite"></output>
-            <button class="pill" id="next" aria-label="Next view">›</button>
-          </span>
-          <span class="hint" id="hint"></span>
-          <span class="step" id="zoomBox">
-            <button class="pill" id="zOut" aria-label="Zoom out">−</button>
-            <button class="pill" id="zIn" aria-label="Zoom in">+</button>
-          </span>
-          <button class="pill" id="fs" aria-label="Full screen">⤢</button>
-        </div>
+        </aside>
       </div>
-      <div class="grid">
-        <section class="panel" aria-labelledby="homesH">
-          <h2 id="homesH">Homes at The Linden</h2>
-          <div class="homes" id="homes"></div>
-        </section>
-        <section class="panel" aria-labelledby="detailH" id="detail"></section>
+      <div class="dock" id="dock">
+        <button class="dock-unit" id="dockUnit" aria-expanded="false" aria-controls="rail">
+          <b id="dockH"></b><span id="dockM"></span>
+        </button>
+        <button class="btn primary" id="dockCta">Book a tour</button>
       </div>
       <p class="note">
         Sample property built to show what Pankop Property Management makes for each building it manages: a
@@ -1631,10 +2204,24 @@
         area: "Plaza District, Oklahoma City",
         lat: 35.47,
         homes: [
-          { id: "A", rent: 169500, available: "Available Jan 10", status: "available" },
-          { id: "B", rent: 172500, available: "Available now", status: "available" },
-          { id: "C", rent: 172500, available: "Leased", status: "leased" },
-          { id: "D", rent: 169500, available: "Available Feb 1", status: "available" },
+          {
+            id: "A",
+            beds: 2,
+            rent: 169500,
+            available: "Available Jan 10",
+            from: "2027-01-10",
+            status: "available",
+          },
+          { id: "B", beds: 2, rent: 172500, available: "Available now", status: "available" },
+          { id: "C", beds: 2, rent: 172500, available: "Leased", status: "leased" },
+          {
+            id: "D",
+            beds: 2,
+            rent: 169500,
+            available: "Available Feb 1",
+            from: "2027-02-01",
+            status: "available",
+          },
         ],
         requiredFees: [
           { name: "Trash, water and sewer", cents: 6500 },
@@ -4484,6 +5071,27 @@
         { name: "Patios and parking", cam: [-12, 5, -30], tgt: [0, 2.5, -3] },
       ];
       const uOff = () => homeIndex(state.home) * PITCH;
+      const viewOf = (m) => (m === "property" ? "building" : m === "walk" ? "walk" : "floor");
+      function dollPose() {
+        const tgt = new THREE.Vector3(lx(UW / 2) + uOff(), state.floor * FH, 0);
+        const k = camera.aspect < 1 ? 1.55 : 1;
+        return [tgt.clone().add(new THREE.Vector3(-6.5 * k, 9.5 * k, 9 * k)), tgt];
+      }
+      // the orbit point stays inside a box around what you are looking at, so you can't get lost
+      function clampView() {
+        const t = controls.target;
+        if (state.mode === "property") {
+          t.x = THREE.MathUtils.clamp(t.x, -20, 20);
+          t.y = THREE.MathUtils.clamp(t.y, 0, 9);
+          t.z = THREE.MathUtils.clamp(t.z, -14, 14);
+        } else if (state.mode === "dollhouse") {
+          const cx = lx(UW / 2) + uOff();
+          t.x = THREE.MathUtils.clamp(t.x, cx - 5, cx + 5);
+          t.y = THREE.MathUtils.clamp(t.y, 0, 2 * FH);
+          t.z = THREE.MathUtils.clamp(t.z, -UD / 2 - 2, UD / 2 + 2);
+        }
+        if (camera.position.y < 0.6 && state.mode !== "walk") camera.position.y = 0.6;
+      }
       function fly(pos, tgt, ms = 800) {
         if (reduce || ms === 0) {
           camera.position.copy(pos);
@@ -4521,9 +5129,16 @@
         if (mode === "rooms") mode = "walk";
         const from = state.mode;
         state.mode = mode;
+        const view = viewOf(mode);
         document
-          .querySelectorAll("[data-mode]")
-          .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.mode === mode)));
+          .querySelectorAll("[data-view]")
+          .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
+        document
+          .querySelectorAll("[data-fs]")
+          .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.fs === mode)));
+        if (view === "floor") state.floorStyle = mode;
+        if (from && from !== mode) touchJourney();
+        closePops();
         const plan = mode === "plan",
           prop = mode === "property",
           inside = mode === "walk";
@@ -4531,12 +5146,13 @@
         if (renderer) renderer.domElement.style.visibility = plan ? "hidden" : "";
         stage.classList.toggle("walking", inside);
         $("labels").hidden = !prop;
-        $("floors").hidden = !(plan || mode === "dollhouse");
+        $("floors").hidden = $("dimSw").hidden = view !== "floor";
+        $("filterBtn").hidden = !prop;
+        $("ctl").dataset.view = view;
         $("tDims").hidden = !plan;
         $("tFog").hidden = plan || mode === "dollhouse";
         $("timeBox").hidden = plan;
-        $("season").hidden = plan;
-        $("stepper").hidden = !prop;
+        $("seasonBox").hidden = plan;
         for (const id of ["chips", "stick", "mini", "where", "measure"]) $(id).hidden = !inside;
         clearMeasure();
         meas.on = false;
@@ -4546,8 +5162,8 @@
         photo.alpha = 0;
         hop.legs = null;
         $("enter").hidden = !(prop && enterOpen);
-        $("zoomBox").hidden = inside;
-        $("hint").textContent = HINTS[mode];
+        showHint(HINTS[mode]);
+        applyFilterFx();
         mv.path = null;
         mv.hold = false;
         cine = null;
@@ -4586,16 +5202,14 @@
           controls.maxPolarAngle = Math.PI * 0.46;
           controls.enablePan = true;
           autoSpin = false;
-          const tgt = new THREE.Vector3(lx(UW / 2) + ox, state.floor * FH, 0);
-          const k = camera.aspect < 1 ? 1.55 : 1;
-          const pos = tgt.clone().add(new THREE.Vector3(-6.5 * k, 9.5 * k, 9 * k));
+          const [pos, tgt] = dollPose();
           if (instant) {
             camera.position.copy(pos);
             controls.target.copy(tgt);
           } else {
-            camera.position.copy(tgt.clone().add(new THREE.Vector3(-14, 18, 20)));
-            controls.target.copy(tgt);
-            fly(pos, tgt);
+            // fly on from wherever the camera is: from inside the home, start just above the roof
+            if (from === "walk") camera.position.y = Math.max(camera.position.y, 2 * FH + 3);
+            fly(pos, tgt, 900);
           }
         } else if (inside) {
           const start = enterAt || { p: [0.95, 0.75], look: [3.6, 5.0], fl: 0 };
@@ -4715,8 +5329,7 @@
         if (instant) {
           camera.position.copy(pos);
           controls.target.copy(tgt);
-        } else fly(pos, tgt, 1000);
-        $("stepOut").textContent = v.name;
+        } else fly(pos, tgt, 900);
       }
       function focusHome() {
         if (state.mode !== "property" || !ready) return;
@@ -4730,6 +5343,36 @@
         }
         fly(pos, tgt, 900);
       }
+      // turn the camera around what it is looking at (a one-tap alternative to dragging)
+      function orbitBy(a) {
+        autoSpin = false;
+        const off = (tween ? tween.p1 : camera.position).clone().sub(controls.target);
+        off.applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+        fly(controls.target.clone().add(off), controls.target.clone(), 650);
+      }
+      function resetView() {
+        enterOpen = false;
+        $("enter").hidden = true;
+        if (state.mode === "property") {
+          outIdx = 0;
+          showOutside(false);
+        } else if (state.mode === "dollhouse") {
+          const [pos, tgt] = dollPose();
+          fly(pos, tgt, 800);
+        } else if (state.mode === "plan") {
+          fitPlan();
+          drawPlan();
+        } else if (state.mode === "walk") {
+          const front = spotByKey("front");
+          if (
+            photoNav() &&
+            spotHere() &&
+            hopTo(front, { yaw: yawToward(3.6 - 0.95, 5.0 - 0.75), turn: true })
+          )
+            return;
+          teleport({ p: [0.95, 0.75], look: [3.6, 5.0], fl: 0 });
+        }
+      }
       const roomAt = (fl, x, y) =>
         FLOORS[fl].rooms.find((r) => x >= r.r[0] && x <= r.r[2] && y >= r.r[1] && y <= r.r[3]);
       function updateWhere() {
@@ -4737,7 +5380,12 @@
           F = FLOORS[fl];
         const room = inStair(walker.x, walker.y) ? { name: "Stairs" } : roomAt(fl, walker.x, walker.y);
         $("where").textContent = `Home ${state.home} · ${F.name} floor${room ? " · " + room.name : ""}`;
+        const crumbKey = `${fl}/${room?.name ?? ""}`;
         $("where").dataset.room = room?.name ?? "";
+        if ($("where").dataset.key !== crumbKey) {
+          $("where").dataset.key = crumbKey;
+          updateHeader();
+        }
         let best = null,
           bd = Infinity;
         for (const c of chipEls)
@@ -5748,7 +6396,7 @@
         meas.on = !meas.on;
         $("measure").setAttribute("aria-pressed", String(meas.on));
         if (!meas.on) clearMeasure();
-        $("hint").textContent = meas.on ? "Tap two points to measure between them" : HINTS.walk;
+        showHint(meas.on ? "Tap two points to measure between them" : HINTS.walk);
       });
 
       // --- 3D cutaway: tap a room to step inside it ----------------------------------------------
@@ -5914,9 +6562,8 @@
           <b>Home ${h.id}</b>
           <div class="m">${leased ? "Leased · you can still look around" : `${money(total(h))}/mo total · ${h.available}`}</div>
           <div class="row">
-            <button class="btn primary" data-in="walk">Walk in</button>
-            <button class="btn" data-in="dollhouse">3D</button>
-            <button class="btn" data-in="plan">Plan</button>
+            <button class="btn" data-in="walk">Step inside</button>
+            <button class="btn" data-in="dollhouse">Floor plan</button>
           </div>`;
         $("enterX").addEventListener("click", () => {
           enterOpen = false;
@@ -5981,11 +6628,12 @@
         if (state.mode === "plan" || document.hidden) return;
         if (tween) {
           const k = Math.min(1, (now - tween.t0) / tween.ms),
-            e = 1 - Math.pow(1 - k, 3);
+            e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in and out
           camera.position.lerpVectors(tween.p0, tween.p1, e);
           controls.target.lerpVectors(tween.q0, tween.q1, e);
           if (k === 1) tween = null;
         }
+        if (!tween && controls.enabled) clampView();
         if (state.mode === "property" && autoSpin && !tween) {
           const off = camera.position.clone().sub(controls.target);
           off.applyAxisAngle(new THREE.Vector3(0, 1, 0), dt * 0.04);
@@ -6022,36 +6670,89 @@
       // =============================================================================================
       // Page: header, homes list, details
       // =============================================================================================
-      function updateHeader() {
-        const h = homeOf(state.home);
-        const unitView = state.mode !== "property";
-        $("crumbs").innerHTML = unitView
-          ? `<button id="backProp">${PROPERTY.name}</button><span aria-hidden="true">›</span><span>Home ${h.id}</span>`
-          : `<span>${PROPERTY.area}</span>`;
-        $("backProp")?.addEventListener("click", () => setMode("property"));
-        $("title").textContent = unitView ? `Home ${h.id}` : PROPERTY.name;
-        $("subtitle").textContent = unitView
-          ? `2 bed · 2.5 bath · ${sqft.toLocaleString()} sq ft · two floors · ${h.available}`
-          : `Four townhomes · 2 bed · 2.5 bath · ${sqft.toLocaleString()} sq ft each · private patio and parking`;
-        const avail = PROPERTY.homes.filter((x) => x.status !== "leased");
-        const from = Math.min(...avail.map(total));
-        $("priceBox").innerHTML = unitView
-          ? h.status === "leased"
-            ? `<b>Leased</b><span>Join the waitlist</span>`
-            : `<b>${money(total(h))}/mo</b><span>total with required fees</span>`
-          : `<b>From ${money(from)}/mo</b><span>${avail.length} of ${PROPERTY.homes.length} available · total with required fees</span>`;
+      // --- the journey: Explore → Choose a home → Tour → Apply & sign -------------------------------
+      // One primary action, always in the same place (the rail on wide screens, the bottom bar on
+      // phones). It moves on as the visitor does: Book a tour → Apply now → Sign lease.
+      const journey = { explored: false, picked: false, toured: false, applied: false };
+      const JSTEPS = ["Explore", "Choose a home", "Tour", "Apply & sign"];
+      const jIndex = () =>
+        journey.applied || journey.toured ? 3 : journey.picked ? 2 : journey.explored ? 1 : 0;
+      function touchJourney() {
+        if (journey.explored) return;
+        journey.explored = true;
+        updateHeader();
       }
+      function nextAction() {
+        const h = homeOf(state.home);
+        if (h.status === "leased")
+          return {
+            label: "Join the waitlist",
+            note: "We'll tell you first when a home opens up.",
+            go: () => openBook(),
+          };
+        if (journey.applied)
+          return {
+            label: "Sign lease",
+            note: "Review the lease in plain terms, then sign.",
+            go: () => openNext("sign"),
+          };
+        if (journey.toured)
+          return {
+            label: "Apply now",
+            note: "About 10 minutes. Your tour is booked.",
+            go: () => openNext("apply"),
+          };
+        return { label: "Book a tour", note: "Free · pick a time in under a minute", go: () => openBook() };
+      }
+      function updateHeader() {
+        const h = homeOf(state.home),
+          view = viewOf(state.mode),
+          leased = h.status === "leased";
+        // breadcrumbs: each level goes back up
+        const fl = state.mode === "walk" ? (walker.e > FH / 2 ? 1 : 0) : state.floor;
+        const room = state.mode === "walk" ? $("where").dataset.room : "";
+        const parts = [[PROPERTY.name, view !== "building" ? "building" : null]];
+        if (view !== "building") parts.push([`Home ${h.id}`, view === "walk" ? "floor" : null]);
+        if (view !== "building") parts.push([`${FLOORS[fl].name} floor`, null]);
+        if (room) parts.push([room, null]);
+        $("crumbs").innerHTML = parts
+          .map(
+            ([t, go], i) =>
+              (i ? '<span aria-hidden="true">›</span>' : "") +
+              (go
+                ? `<button data-crumb="${go}">${t}</button>`
+                : `<span ${i === parts.length - 1 ? 'aria-current="location"' : ""}>${t}</span>`),
+          )
+          .join("");
+        for (const c of $("crumbs").querySelectorAll("[data-crumb]"))
+          c.onclick = () =>
+            setMode(c.dataset.crumb === "floor" ? state.floorStyle || "dollhouse" : "property");
+        // the journey
+        const j = jIndex();
+        $("journey").innerHTML = JSTEPS.map(
+          (t, i) =>
+            `<li class="${i < j ? "done" : i === j ? "now" : ""}" ${i === j ? 'aria-current="step"' : ""}><i aria-hidden="true">${i < j ? "✓" : i + 1}</i><span>${t}</span></li>`,
+        ).join("");
+        // the one action
+        const act = nextAction();
+        $("tourBtn").textContent = $("dockCta").textContent = act.label;
+        $("ctaNote").textContent = act.note;
+        $("dockH").textContent = `Home ${h.id}`;
+        $("dockM").textContent = leased
+          ? "Leased · waitlist open"
+          : `${money(total(h))}/mo · ${h.available.replace("Available ", "")}`;
+        $("railH").textContent = journey.picked ? `Home ${h.id}` : "Choose a home";
+      }
+      const sizeOf = (r) => `${ftIn(r.r[2] - r.r[0])} × ${ftIn(r.r[3] - r.r[1])}`;
       function renderHomes() {
-        $("homes").innerHTML = "";
-        for (const h of PROPERTY.homes) {
-          const b = document.createElement("button");
-          b.className = "home";
-          b.setAttribute("aria-pressed", String(h.id === state.home));
-          b.innerHTML = `<span class="l">${h.id}</span><span><span class="t">Home ${h.id}</span><br><span class="m">2 bed · 2.5 bath · ${sqft.toLocaleString()} sq ft</span></span>
-      <span class="p">${h.status === "leased" ? "—" : money(total(h)) + "/mo"}<span class="s ${h.status === "leased" ? "leased" : ""}">${h.available}</span></span>`;
-          b.addEventListener("click", () => selectHome(h.id, true));
-          $("homes").appendChild(b);
-        }
+        $("unitPick").innerHTML = PROPERTY.homes
+          .map((x) => {
+            const m = matchHome(x);
+            return `<button class="upick${x.status === "leased" ? " leased" : ""}${filterOn() && !m ? " dim" : ""}" role="radio" aria-checked="${x.id === state.home}" data-pick="${x.id}" aria-label="Home ${x.id}, ${x.status === "leased" ? "leased" : money(total(x)) + " a month, " + x.available}"><b>${x.id}</b><span>${x.status === "leased" ? "Leased" : money(total(x))}</span></button>`;
+          })
+          .join("");
+        for (const b of $("unitPick").querySelectorAll("[data-pick]"))
+          b.onclick = () => selectHome(b.dataset.pick, true);
         tagEls.forEach((t, i) =>
           t.b.setAttribute("aria-pressed", String(PROPERTY.homes[i].id === state.home)),
         );
@@ -6059,39 +6760,34 @@
       function renderDetail() {
         const h = homeOf(state.home),
           leased = h.status === "leased";
-        $("detail").innerHTML = `
-    <h2 id="detailH">Home ${h.id} · ${leased ? "Leased" : h.available}</h2>
-    ${
-      leased
-        ? `<p class="m" style="color:var(--muted);font-size:14px;margin:0 0 12px">This home is leased. You can still look around, and join the waitlist.</p>`
-        : `
-    <dl class="fees">
-      <dt>Rent</dt><dd>${money(h.rent)}</dd>
-      ${PROPERTY.requiredFees.map((f) => `<dt>${f.name} (required)</dt><dd>${money(f.cents)}</dd>`).join("")}
-      <dt class="tot">Total monthly cost</dt><dd class="tot">${money(total(h))}/mo</dd>
-    </dl>`
-    }
-    <h2 style="margin-top:16px">Inside</h2>
-    <ul class="feat">${PROPERTY.features.map((f) => `<li>${f}</li>`).join("")}</ul>
-    <div class="actions">
-      <button class="btn" data-go="plan">Floor plan</button>
-      <button class="btn" data-go="walk">Walk through</button>
-      <button class="btn primary" data-go="tour">${leased ? "Join waitlist" : "Book a tour"}</button>
-    </div>`;
-        $("detail")
-          .querySelectorAll("[data-go]")
-          .forEach((b) =>
-            b.addEventListener("click", () => {
-              if (b.dataset.go === "tour") openBook();
-              else {
-                setMode(b.dataset.go);
-                stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-              }
-            }),
-          );
+        // the essentials, and nothing else until asked
+        $("unitCard").innerHTML = `
+          <div class="u-price">${leased ? "Leased" : `${money(total(h))}<small>/mo</small>`}</div>
+          <div class="u-sub">${leased ? "Join the waitlist for the next opening" : "Total monthly cost with required fees"}</div>
+          <dl class="u-facts">
+            <div><dt>Home</dt><dd>2 bed · 2.5 bath</dd></div>
+            <div><dt>Size</dt><dd>${sqft.toLocaleString()} sq ft · 2 floors</dd></div>
+            <div><dt>Move in</dt><dd>${leased ? "—" : h.available.replace("Available ", "")}</dd></div>
+          </dl>`;
+        const rooms = FLOORS.map(
+          (F) =>
+            `<h4>${F.name} floor</h4><dl class="kv">${F.rooms.map((r) => `<dt>${r.name}</dt><dd>${sizeOf(r)}</dd>`).join("")}</dl>`,
+        ).join("");
+        $("more").innerHTML = `
+          ${
+            leased
+              ? ""
+              : `<details><summary>Monthly cost breakdown</summary><dl class="kv">
+            <dt>Rent</dt><dd>${money(h.rent)}</dd>
+            ${PROPERTY.requiredFees.map((f) => `<dt>${f.name} (required)</dt><dd>${money(f.cents)}</dd>`).join("")}
+            <dt class="tot">Total</dt><dd class="tot">${money(total(h))}/mo</dd></dl></details>`
+          }
+          <details><summary>What's inside</summary><ul class="feat">${PROPERTY.features.map((f) => `<li>${f}</li>`).join("")}</ul></details>
+          <details><summary>Room sizes</summary>${rooms}</details>`;
       }
       function selectHome(id, fromUser) {
         state.home = id;
+        if (fromUser) journey.picked = journey.explored = true;
         renderHomes();
         renderDetail();
         updateHeader();
@@ -6176,7 +6872,30 @@
         }
         return (d.getDate() * 7 + t.length * 3 + Number(t.split(":")[0])) % 5 === 0;
       };
+      // Apply and sign come in the next pass; until then the button says what it will do, honestly.
+      function openNext(kind) {
+        const h = homeOf(state.home);
+        bk.wait = false;
+        bk.step = 0;
+        $("book").hidden = false;
+        bookLast = document.activeElement;
+        $("bookEy").textContent = `${PROPERTY.name} · Home ${h.id} · ${money(total(h))}/mo`;
+        $("bookH").textContent = kind === "apply" ? "Apply for this home" : "Sign your lease";
+        $("bookSteps").innerHTML = "";
+        $("bookErr").textContent = "";
+        $("bookBody").innerHTML =
+          `<div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Coming next in this sample.</b> ${
+            kind === "apply"
+              ? "The application is a short form in a few steps, saved as you go, with this home and its price pinned at the top."
+              : "You'll review rent, fees, term and move-in date in plain terms, then sign."
+          }</span></div>`;
+        $("bookBack").style.visibility = "hidden";
+        $("bookNext").textContent = "Close";
+        bk.info = true;
+        $("bookX").focus();
+      }
       function openBook(homeId = state.home) {
+        bk.info = false;
         const h = homeOf(homeId);
         bk.wait = h.status === "leased";
         bk.home = h.id;
@@ -6367,6 +7086,7 @@
         return null;
       }
       function bookNext() {
+        if (bk.info) return closeBook();
         const names = bk.wait ? 2 : 4,
           key = bk.wait ? ["you", "done"][bk.step] : ["type", "time", "you", "done"][bk.step];
         if (key === "done") return closeBook();
@@ -6380,6 +7100,10 @@
           }
         }
         bk.step = Math.min(names - 1, bk.step + 1);
+        if (bk.step === names - 1 && !bk.wait) {
+          journey.toured = journey.picked = journey.explored = true;
+          updateHeader();
+        }
         renderBook();
         $("bookBody").scrollTop = 0;
         $("bookNext").focus();
@@ -6448,9 +7172,15 @@
       });
 
       // --- controls wiring --------------------------------------------------------------------------
+      document.querySelectorAll("[data-view]").forEach((t) =>
+        t.addEventListener("click", () => {
+          const v = t.dataset.view;
+          setMode(v === "building" ? "property" : v === "walk" ? "walk" : state.floorStyle || "dollhouse");
+        }),
+      );
       document
-        .querySelectorAll("[data-mode]")
-        .forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+        .querySelectorAll("[data-fs]")
+        .forEach((t) => t.addEventListener("click", () => setMode(t.dataset.fs)));
       document.querySelectorAll("[data-floor]").forEach((t) =>
         t.addEventListener("click", () => {
           state.floor = +t.dataset.floor;
@@ -6461,7 +7191,7 @@
           else if (ready) {
             applyVisibility();
             const tgt = new THREE.Vector3(lx(UW / 2) + uOff(), state.floor * FH, 0);
-            fly(camera.position.clone().add(tgt.clone().sub(controls.target)), tgt, 500);
+            fly(camera.position.clone().add(tgt.clone().sub(controls.target)), tgt, 700);
           }
         }),
       );
@@ -6485,15 +7215,9 @@
         state.season = e.target.value;
         setSun();
       });
-      $("prev").addEventListener("click", () => step(-1));
-      $("next").addEventListener("click", () => step(1));
-      function step(d) {
-        autoSpin = false;
-        enterOpen = false;
-        $("enter").hidden = true;
-        outIdx = (outIdx + d + OUTSIDE.length) % OUTSIDE.length;
-        showOutside(false);
-      }
+      $("rotL").addEventListener("click", () => orbitBy(-0.45));
+      $("rotR").addEventListener("click", () => orbitBy(0.45));
+      $("resetView").addEventListener("click", resetView);
       $("zIn").addEventListener("click", () => (state.mode === "plan" ? zoomPlan(1 / 1.25) : zoom3D(0.75)));
       $("zOut").addEventListener("click", () => (state.mode === "plan" ? zoomPlan(1.25) : zoom3D(1.33)));
       function zoom3D(k) {
@@ -6502,16 +7226,192 @@
         off.setLength(THREE.MathUtils.clamp(off.length(), controls.minDistance, controls.maxDistance));
         fly(controls.target.clone().add(off), controls.target.clone(), 300);
       }
-      $("fs").addEventListener("click", () => {
-        const card = document.querySelector(".card");
-        if (document.fullscreenElement) document.exitFullscreen?.();
-        else card.requestFullscreen?.().catch(() => {});
+      $("tourBtn").addEventListener("click", () => nextAction().go());
+      $("dockCta").addEventListener("click", () => nextAction().go());
+
+      // --- hint line: says how to move, then gets out of the way ------------------------------------
+      let hintT = 0;
+      function showHint(t) {
+        $("hint").textContent = t;
+        $("hint").classList.add("on");
+        clearTimeout(hintT);
+        hintT = setTimeout(() => $("hint").classList.remove("on"), 6000);
+      }
+
+      // --- pop-overs: filters, light & furniture ----------------------------------------------------
+      function closePops(except) {
+        for (const [btn, pop] of [
+          ["filterBtn", "filterPop"],
+          ["optBtn", "optPop"],
+        ])
+          if (pop !== except) {
+            $(pop).hidden = true;
+            $(btn).setAttribute("aria-expanded", "false");
+          }
+      }
+      for (const [btn, pop] of [
+        ["filterBtn", "filterPop"],
+        ["optBtn", "optPop"],
+      ])
+        $(btn).addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = $(pop).hidden;
+          closePops(pop);
+          $(pop).hidden = !open;
+          $(btn).setAttribute("aria-expanded", String(open));
+          if (open) $(pop).querySelector("button, select, input")?.focus();
+        });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".pop, #filterBtn, #optBtn")) closePops();
       });
-      document.addEventListener("fullscreenchange", () => {
-        stage.style.height = document.fullscreenElement ? "calc(100vh - 190px)" : "";
-        resize();
+      addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!$("filterPop").hidden) $("filterBtn").focus();
+        else if (!$("optPop").hidden) $("optBtn").focus();
+        closePops();
+        if ($("rail").classList.contains("open")) closeRail();
       });
-      $("tourBtn").addEventListener("click", () => openBook());
+
+      // --- filters: matching homes glow on the model, the rest dim ----------------------------------
+      const FILTER = { beds: 0, max: 0, by: "" };
+      const filterOn = () => !!(FILTER.beds || FILTER.max || FILTER.by);
+      const availDate = (h) =>
+        h.status === "leased" ? null : h.from ? new Date(h.from + "T00:00") : new Date();
+      function matchHome(h) {
+        if (h.status === "leased") return false;
+        if (FILTER.beds && h.beds < FILTER.beds) return false;
+        if (FILTER.max && total(h) > FILTER.max) return false;
+        if (FILTER.by && availDate(h) > new Date(FILTER.by + "T23:59")) return false;
+        return true;
+      }
+      {
+        const opt = (v, t) => `<option value="${v}">${t}</option>`;
+        $("fBeds").innerHTML =
+          opt(0, "Any") + [1, 2, 3].map((n) => opt(n, `${n}+ bedroom${n > 1 ? "s" : ""}`)).join("");
+        const tots = [...new Set(PROPERTY.homes.filter((h) => h.status !== "leased").map(total))].sort(
+          (a, b) => a - b,
+        );
+        $("fMax").innerHTML = opt(0, "Any") + tots.map((c) => opt(c, `Up to ${money(c)}/mo`)).join("");
+        const d = new Date(),
+          iso = (x) =>
+            `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+        const ends = [0, 1, 2].map((k) => new Date(d.getFullYear(), d.getMonth() + k + 1, 0));
+        $("fBy").innerHTML =
+          opt("", "Any time") +
+          opt(iso(d), "Now") +
+          ends
+            .map((x) =>
+              opt(iso(x), `By ${x.toLocaleDateString(undefined, { month: "long", day: "numeric" })}`),
+            )
+            .join("");
+        for (const [id, k] of [
+          ["fBeds", "beds"],
+          ["fMax", "max"],
+          ["fBy", "by"],
+        ])
+          $(id).addEventListener("change", (e) => {
+            FILTER[k] = k === "by" ? e.target.value : +e.target.value;
+            touchJourney();
+            applyFilter();
+          });
+        $("fClear").addEventListener("click", () => {
+          Object.assign(FILTER, { beds: 0, max: 0, by: "" });
+          $("fBeds").value = $("fMax").value = "0";
+          $("fBy").value = "";
+          applyFilter();
+        });
+      }
+      function applyFilter() {
+        const n = PROPERTY.homes.filter(matchHome).length;
+        $("filterLbl").innerHTML = filterOn()
+          ? `${n}<span class="flw"> ${n === 1 ? "match" : "matches"}</span>`
+          : "Filter";
+        $("filterBtn").setAttribute(
+          "aria-label",
+          filterOn() ? `Filter: ${n} ${n === 1 ? "home matches" : "homes match"}` : "Filter homes",
+        );
+        $("filterBtn").classList.toggle("active", filterOn());
+        $("fCount").textContent = filterOn()
+          ? n
+            ? `${n} of ${PROPERTY.homes.length} homes match`
+            : "No homes match. Try a later date or a higher budget."
+          : `${PROPERTY.homes.filter((h) => h.status !== "leased").length} homes available`;
+        tagEls.forEach((t, i) => {
+          const m = matchHome(PROPERTY.homes[i]);
+          t.b.classList.toggle("match", filterOn() && m);
+          t.b.classList.toggle("dim", filterOn() && !m);
+        });
+        renderHomes();
+        applyFilterFx();
+      }
+      // on the model: a soft glow over matching homes, a shade over the others
+      let filterFx = null;
+      function applyFilterFx() {
+        if (!ready) return;
+        if (!filterFx) {
+          filterFx = PROPERTY.homes.map((h, i) => {
+            const g = new THREE.Group();
+            const w = PITCH - 0.06,
+              hgt = 2 * FH + 2.4,
+              d = UD + 0.5;
+            const box = new THREE.BoxGeometry(w, hgt, d);
+            const glow = new THREE.Mesh(
+              box,
+              new THREE.MeshBasicMaterial({
+                color: 0x8fe3c8,
+                transparent: true,
+                opacity: 0.16,
+                depthWrite: false,
+              }),
+            );
+            const edge = new THREE.LineSegments(
+              new THREE.EdgesGeometry(box),
+              new THREE.LineBasicMaterial({ color: 0x8fe3c8, transparent: true, opacity: 0.9 }),
+            );
+            const shade = new THREE.Mesh(
+              box,
+              new THREE.MeshBasicMaterial({
+                color: 0x05080a,
+                transparent: true,
+                opacity: 0.5,
+                depthWrite: false,
+              }),
+            );
+            g.add(glow, edge, shade);
+            g.position.set(lx(UW / 2) + i * PITCH, hgt / 2 - 0.02, 0);
+            g.userData = { glow, edge, shade };
+            g.visible = false;
+            scene.add(g);
+            return g;
+          });
+        }
+        const on = filterOn() && state.mode === "property";
+        filterFx.forEach((g, i) => {
+          const m = matchHome(PROPERTY.homes[i]);
+          g.visible = on;
+          g.userData.glow.visible = g.userData.edge.visible = m;
+          g.userData.shade.visible = !m;
+        });
+      }
+
+      // --- phone: the rail is a bottom sheet that opens from the bar --------------------------------
+      function openRail() {
+        $("rail").classList.add("open");
+        $("scrim").hidden = false;
+        $("dockUnit").setAttribute("aria-expanded", "true");
+        $("railClose").focus();
+      }
+      function closeRail() {
+        $("rail").classList.remove("open");
+        $("scrim").hidden = true;
+        $("dockUnit").setAttribute("aria-expanded", "false");
+        $("dockUnit").focus();
+      }
+      $("dockUnit").addEventListener("click", () =>
+        $("rail").classList.contains("open") ? closeRail() : openRail(),
+      );
+      $("railClose").addEventListener("click", closeRail);
+      $("scrim").addEventListener("click", closeRail);
 
       {
         const avail = PROPERTY.homes.filter((x) => x.status !== "leased");
@@ -6524,8 +7424,10 @@
           toViewer();
           setTimeout(() => setMode("walk"), reduce ? 0 : 450);
         });
-        $("heroExplore").addEventListener("click", toViewer);
-        $("heroTour").addEventListener("click", () => openBook());
+        $("heroExplore").addEventListener("click", () => {
+          touchJourney();
+          toViewer();
+        });
         // the drone flight: slow, silent and looping; a still image stands in until it can play
         const v = $("heroVid");
         v.addEventListener("playing", () => v.classList.add("on"));

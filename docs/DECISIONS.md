@@ -273,3 +273,22 @@ model between photo spots. So the 3D didn't match the renders. Changes:
   extended to a hazy horizon, leafy trees), with the street rendering as poster and fallback. It
   pauses off-screen and for reduced motion. The hero is shorter so the viewer starts sooner.
 - **Fix:** a long press on the viewer's controls no longer pops up the phone's copy menu.
+
+## D-027 Guided layout: one next step, three views (UX polish, sections 1–2)
+
+The founder found the viewer clunky: too many toggles, everything shown at once. The audit and plan are
+in `docs/plans/UX1.md`. Changes:
+
+- **One next step.** A right rail (desktop) or a bottom bar (phone) always shows the chosen home, its
+  total monthly price and one primary button: "Book a tour", then "Apply now", then "Sign lease".
+  A four-step path (Explore → Choose a home → Tour → Apply & sign) shows where the visitor is.
+  Apply and Sign are placeholders in this sample until the conversion work (section 4).
+- **Less at once.** The rail shows price, size and move-in date; the cost breakdown, what's inside and
+  room sizes open on tap. Lighting, furniture, season and room sizes moved into one
+  "Light & furniture" pop-over.
+- **Three views:** Building, Floor plan (3D or 2D) and Walk-through, one tap apart, with breadcrumbs.
+  Every camera change is an eased flight (650–900 ms). The camera is clamped so it can't be lost, and
+  "Reset view" returns to the starting angle in every view.
+- **Filters** (bedrooms, total monthly cost, move-in by) sit in one compact sheet. Matching homes glow
+  on the model and in the picker; the rest dim. Filters use only home facts, never anything about the
+  visitor.

@@ -1,10 +1,10 @@
 # Words for the Kganya studio page. Edit here, then rebuild with build_studio.py.
 PILLARS = [
-    dict(name='Day in the life', color='#d8c39a', share=35),
-    dict(name='Athlete', color='#8fb8d8', share=25),
-    dict(name='Style', color='#c7a6d9', share=15),
-    dict(name='Building', color='#9fd3a8', share=15),
-    dict(name='Golf', color='#9a958c', share=10),
+    dict(name='Day in the life', color='#ffb547', share=35),
+    dict(name='Athlete', color='#4fc3f7', share=25),
+    dict(name='Style', color='#ff7ab6', share=15),
+    dict(name='Building', color='#a78bfa', share=15),
+    dict(name='Golf', color='#5ee38a', share=10),
 ]
 
 # Film ideas per day (fallback; the nightly run writes ideas/{date} in the database and those win).

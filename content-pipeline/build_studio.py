@@ -23,7 +23,7 @@ seed = dict(items=items, pillars=C.PILLARS, lede=C.LEDE, ideas=C.IDEAS, guide=C.
             plan=dict(name=C.NAME_FIELD, bios=C.BIOS, highlights=C.HIGHLIGHTS, series=C.SERIES, rules=C.PLAN_RULES))
 os.makedirs(f'{OUT}/h', exist_ok=True)
 for w in C.HIGHLIGHTS: shutil.copy(os.path.join(H, 'hl', w + '.png'), f'{OUT}/h/{w}.png')
-html = open(os.path.join(H, 'hub3_template.html')).read()
+html = open(os.path.join(H, 'hub4_template.html')).read()
 html = html.replace('__SEED__', json.dumps(seed, ensure_ascii=False).replace('<', '\\u003c'))
 open(f'{OUT}/index.html', 'w').write(html)
 print('items', len(items), 'MB', round(sum(os.path.getsize(f"{OUT}/v/{i['id']}.mp4") for i in items)/1e6, 1))

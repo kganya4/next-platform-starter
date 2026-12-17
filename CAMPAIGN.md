@@ -78,3 +78,13 @@ Post 3× a week on your Page, then share it into local agent groups (follow each
 **Follow-up, day 9 (last):** "Last note from me. If you ever need photos fixed fast, just text {{phone}}. Good luck with the sale!"
 
 Rules: one follow-up sequence per agent, stop immediately on any reply or "no", keep the mailing address and unsubscribe line in every email.
+
+---
+
+## Founding Agent offer (first 5 agents only)
+
+Use this in emails and Facebook posts during the 2-week test. Stop offering it once 5 agents have claimed it.
+
+> **Founding Agent spots: 5 total.** Your first listing is free, then the Full Listing Package (enhanced photos + 3 staged rooms + walkthrough video) is **$79 instead of $99 for your first 3 months.**
+
+Track who claimed it in the **Clients** sheet (Notes column: "Founding").

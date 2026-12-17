@@ -40,3 +40,41 @@ Then stop. Three texts at most. Don't call unless they reply.
 - **Brokerage offices** in Lawton, Enid and Ardmore: call the office manager and offer a free listing for every agent in a sales meeting.
 - **The local REALTOR® boards** (Lawton, Enid, Ardmore and others) hold monthly meetings. Show up with printed before-and-after shots.
 - **For-sale-by-owner sellers:** same offer at the same price, and they're even less technical.
+
+---
+
+## Channel 1: Facebook + Instagram posts (free)
+
+Post 3× a week on your Page, then share it into local agent groups (follow each group's rules; many allow vendor posts on a set day).
+
+**Post A — before/after (best performer)**
+> Empty rooms don't sell. Same room, 24 hours apart. 👇
+> Virtual staging $15/room · photo touch-up $39 · walkthrough video $69 — or all three for $99.
+> Just text your photos. First listing free: listingready-9yq6.netlify.app
+*(Image: before/after from `public/images/examples/`, later your real client work, with permission.)*
+
+**Post B — the problem**
+> Agents: if your listing photos were taken on a phone on a cloudy day, buyers are scrolling past. We fix them by text, back in 24 hours. Your first listing is on us → listingready-9yq6.netlify.app
+
+**Post C — the video (Reels/Instagram)**
+> Turned 20 listing photos into this walkthrough video. No videographer, no extra trip to the house. $69, back tomorrow. → link in bio
+
+## Channel 2: Cold email (see TODO.md step 8 for setup — never from your main inbox)
+
+**Subject:** quick question about {{address}}
+> Hi {{first_name}},
+>
+> Saw your listing at {{address}} in {{city}}. Would virtually staged rooms or a short walkthrough video help it stand out?
+>
+> We do photo touch-ups, virtual staging and walkthrough videos for Oklahoma agents — you just text us the photos and get them back in 24 hours. Your first listing is free so you can see the quality.
+>
+> Examples and pricing: listingready-9yq6.netlify.app
+>
+> {{your_name}}, ListingReady
+> {{mailing_address}}
+> *Not interested? Reply "no" and I won't email again.*
+
+**Follow-up, day 4:** "Hi {{first_name}}, just bumping this. Happy to stage one room from {{address}} free so you can see it. Want me to?"
+**Follow-up, day 9 (last):** "Last note from me. If you ever need photos fixed fast, just text {{phone}}. Good luck with the sale!"
+
+Rules: one follow-up sequence per agent, stop immediately on any reply or "no", keep the mailing address and unsubscribe line in every email.

@@ -10,7 +10,7 @@ const msg = {
     general: "Hi ListingReady! I'd like to try my free first listing. The address is: ",
     package: order('the Full Listing Package ($99)'),
     enhance: order('Photo Enhancement ($39)'),
-    staging: order('Virtual Staging ($15/room)'),
+    staging: order('Virtual Staging ($15/room, 2-room minimum). Rooms: '),
     video: order('a Walkthrough Video ($69)'),
     rush: order('a rush order (6 hours, +$20)')
 };
@@ -42,15 +42,15 @@ const services = [
         price: '$39',
         unit: 'per listing · up to 30 photos',
         image: img('kitchen-after'),
-        points: ['Bright, true-color, straight lines', 'Works with phone photos']
+        points: ['Bright, true color, straight lines', 'Blue skies, green lawns', 'Phone photos welcome']
     },
     {
         name: 'Virtual Staging',
         order: msg.staging,
         price: '$15',
-        unit: 'per room',
+        unit: 'per room · 2-room min',
         image: img('living-staged'),
-        points: ['Furniture placed to scale', 'Labeled for MLS rules']
+        points: ['Furniture placed to scale', 'Pick a style, or we choose', 'Labeled for MLS rules']
     },
     {
         name: 'Walkthrough Video',
@@ -58,24 +58,31 @@ const services = [
         price: '$69',
         unit: 'per listing',
         image: img('exterior'),
-        points: ['30–60 sec tour from your photos', 'Sized for MLS, Facebook, Reels']
+        points: ['30–60 second tour', 'Made from your photos', 'Sized for MLS, Facebook, Reels']
     }
 ];
 
 const steps = [
-    { n: '01', title: 'Text us your photos', body: 'Phone photos are fine.' },
-    { n: '02', title: 'We edit and check every one', body: 'A real person reviews it all.' },
-    { n: '03', title: 'Back in 24 hours', body: 'Straight to your texts or inbox.' }
+    { n: '01', title: 'Text us your photos', body: 'Phone photos are fine. Tell us what you need in plain words.' },
+    { n: '02', title: 'We edit, stage and check', body: 'A real person works on every photo and checks it before it goes out.' },
+    { n: '03', title: 'Back in 24 hours', body: 'Finished files come straight to your texts or inbox, ready for the MLS.' }
+];
+
+const promises = [
+    ['Your first listing is free', 'No card, no catch. See the quality first.'],
+    ['Love it or it’s free', 'We redo it free. Still not right? You don’t pay.'],
+    ['A real person, every time', 'Text or call and you reach someone who knows your listing.']
 ];
 
 const faqs = [
-    { q: 'Do I need an app or account?', a: 'No. If you can send a text, you can work with us.' },
-    { q: 'Is virtual staging allowed on the MLS?', a: 'Yes, when disclosed. Every staged photo is labeled and we always include the original.' },
+    { q: 'Do I need an app or an account?', a: 'No. If you can send a text, you can work with us.' },
+    { q: 'My photos are from my phone. Is that okay?', a: 'Yes. Most agents we work with shoot on their phones. Send what you have.' },
+    { q: 'Is virtual staging allowed on the MLS?', a: 'Yes, when it’s disclosed. Every staged photo is labeled, and we always send the unstaged original too. We never hide real defects.' },
     { q: 'What if I don’t like it?', a: 'We redo it free. Still not right? You don’t pay.' },
-    { q: 'How do I pay?', a: 'A secure card link comes with your finished files. No contracts. First listing free.' }
+    { q: 'How do I pay?', a: 'A secure card payment link comes with your finished files. No contracts or subscriptions. Your first listing is free.' }
 ];
 
-const trust = ['24-hour turnaround', 'First listing free', 'MLS-compliant staging', 'Satisfaction guaranteed'];
+const trust = ['24-hour turnaround', 'First listing free', 'MLS-compliant staging', 'A real person, not a bot'];
 
 function Check({ className = 'h-5 w-5 text-brand' }) {
     return (
@@ -183,8 +190,11 @@ export default function Page() {
                 {/* Work */}
                 <section id="work" className="bg-paper py-12 sm:py-16">
                     <div className="container-x">
-                        <h2 className="h-section mb-6 text-center">Buyers decide in the first three photos.</h2>
-                        <div className="mx-auto max-w-3xl">
+                        <div className="mx-auto mb-7 max-w-3xl text-center">
+                            <h2 className="h-section">Buyers decide in the first three photos.</h2>
+                            <p className="mt-3 text-lg text-neutral-600">Empty rooms and dim phone shots get scrolled past. Drag the slider to see the difference.</p>
+                        </div>
+                        <div className="mx-auto max-w-4xl">
                             <ComparisonTabs items={comparisons} />
                         </div>
                     </div>
@@ -193,54 +203,76 @@ export default function Page() {
                 {/* Pricing */}
                 <section id="pricing" className="py-12 sm:py-16">
                     <div className="container-x">
-                        <div className="mb-6 text-center">
+                        <div className="mb-8 text-center">
                             <h2 className="h-section">Simple, flat pricing.</h2>
-                            <p className="mt-2 text-neutral-600">Pay per listing. No subscriptions.</p>
+                            <p className="mt-3 text-lg text-neutral-600">Pay per listing. No subscriptions, no contracts.</p>
                         </div>
 
+                        <div className="relative grid overflow-hidden rounded-3xl bg-ink text-white shadow-2xl shadow-ink/20 lg:grid-cols-[1.1fr_1fr]">
+                            <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-brand/40 blur-3xl" />
+                            <div className="relative p-7 sm:p-10">
+                                <p className="inline-flex rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-gold">Best value · Most popular</p>
+                                <h3 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Full Listing Package</h3>
+                                <p className="mt-2 text-lg text-white/75">Everything a listing needs to stand out, in one text.</p>
+                                <ul className="mt-6 space-y-3 text-[17px]">
+                                    {[
+                                        ['Every photo enhanced', 'up to 30', '$39'],
+                                        ['3 rooms virtually staged', '', '$45'],
+                                        ['Walkthrough video', '30–60 sec', '$69']
+                                    ].map(([t, d, v]) => (
+                                        <li key={t} className="flex items-center gap-3">
+                                            <Check className="h-5 w-5 text-emerald-400" />
+                                            <span className="grow">{t} {d && <span className="hidden text-white/50 sm:inline">· {d}</span>}</span>
+                                            <span className="text-white/40 line-through">{v}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+                                    <p className="flex items-baseline gap-3">
+                                        <span className="text-5xl font-semibold tracking-tight">$99</span>
+                                        <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-sm font-semibold text-emerald-300">Save $54</span>
+                                    </p>
+                                    <a href={text(msg.package)} className="btn bg-white text-ink shadow-none hover:bg-white/90">
+                                        Order the package by text →
+                                    </a>
+                                </div>
+                            </div>
+                            <div className="relative hidden lg:block">
+                                <div className="absolute inset-0 grid grid-cols-2 grid-rows-[3fr_2fr] gap-1.5 p-1.5">
+                                <img src={img('living-staged')} alt="Virtually staged living room" className="col-span-2 h-full min-h-0 w-full rounded-tr-[1.2rem] object-cover" />
+                                <img src={img('kitchen-after')} alt="Enhanced kitchen photo" className="h-full min-h-0 w-full object-cover" />
+                                <div className="relative min-h-0">
+                                    <img src={img('exterior')} alt="Walkthrough video still" className="h-full w-full rounded-br-[1.2rem] object-cover" />
+                                    <span className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-ink shadow-lg">▶</span>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p className="mb-4 mt-10 text-center font-semibold text-neutral-500">Or order just what you need</p>
                         <div className="grid gap-4 md:grid-cols-3">
                             {services.map((s) => (
                                 <article key={s.name} className="flex overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-200 md:flex-col">
-                                    <img src={s.image} alt="" className="w-28 flex-none object-cover md:aspect-[16/9] md:w-full" />
+                                    <img src={s.image} alt="" className="w-28 flex-none object-cover sm:w-40 md:aspect-[16/9] md:w-full" />
                                     <div className="flex grow flex-col p-4 sm:p-5">
-                                        <div className="flex items-baseline justify-between gap-2">
-                                            <h3 className="font-semibold">{s.name}</h3>
-                                            <p className="whitespace-nowrap">
-                                                <span className="text-2xl font-semibold tracking-tight">{s.price}</span>
-                                                <span className="text-xs text-neutral-500"> {s.unit}</span>
-                                            </p>
-                                        </div>
-                                        <ul className="mt-2 grow space-y-1 text-sm text-neutral-600">
+                                        <h3 className="text-lg font-semibold">{s.name}</h3>
+                                        <p className="mt-1">
+                                            <span className="text-3xl font-semibold tracking-tight">{s.price}</span>
+                                            <span className="text-sm text-neutral-500"> {s.unit}</span>
+                                        </p>
+                                        <ul className="mt-3 hidden grow space-y-1.5 text-[15px] text-neutral-700 md:block">
                                             {s.points.map((p) => (
-                                                <li key={p} className="flex gap-2"><Check className="h-4 w-4 text-brand" />{p}</li>
+                                                <li key={p} className="flex gap-2"><Check className="h-5 w-5 text-brand" />{p}</li>
                                             ))}
                                         </ul>
-                                        <a href={text(s.order)} className="mt-3 text-sm font-semibold text-brand hover:underline">
+                                        <a href={text(s.order)} className="mt-3 inline-flex items-center justify-center rounded-full bg-paper px-4 py-2.5 font-semibold md:mt-4 md:px-5 md:py-3 text-ink ring-1 ring-neutral-200 transition hover:bg-ink hover:text-white">
                                             Order by text →
                                         </a>
                                     </div>
                                 </article>
                             ))}
                         </div>
-
-                        <div className="relative mt-4 flex flex-col gap-5 overflow-hidden rounded-2xl bg-ink p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-                            <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/40 blur-3xl" />
-                            <div className="relative">
-                                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Most popular</p>
-                                <h3 className="mt-1 text-2xl font-semibold tracking-tight">Full Listing Package</h3>
-                                <p className="mt-1 text-sm text-white/70">All photos enhanced + 3 staged rooms + walkthrough video.</p>
-                            </div>
-                            <div className="relative flex items-center gap-4">
-                                <p>
-                                    <span className="text-4xl font-semibold tracking-tight">$99</span>
-                                    <span className="ml-2 text-white/50 line-through">$153</span>
-                                </p>
-                                <a href={text(msg.package)} className="rounded-full bg-white px-5 py-2.5 font-semibold text-ink transition hover:bg-white/90">
-                                    Order →
-                                </a>
-                            </div>
-                        </div>
-                        <p className="mt-3 text-center text-sm text-neutral-600">
+                        <p className="mt-5 text-center text-neutral-600">
                             Standard delivery is 24 hours. Need it sooner? 12 hours +$10 · 6 hours +$20 ·{' '}
                             <a href={text(msg.rush)} className="font-semibold text-brand hover:underline">Text a rush order</a>
                         </p>
@@ -252,26 +284,44 @@ export default function Page() {
                     <div className="container-x grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
                         <div>
                             <h2 className="h-section">As easy as sending a text.</h2>
-                            <ol className="mt-6 space-y-4">
+                            <ol className="mt-8 space-y-6">
                                 {steps.map((s) => (
-                                    <li key={s.n} className="flex items-baseline gap-4">
-                                        <span className="font-display text-2xl italic text-brand">{s.n}</span>
-                                        <p><span className="font-semibold">{s.title}.</span> <span className="text-neutral-600">{s.body}</span></p>
+                                    <li key={s.n} className="flex gap-5">
+                                        <span className="font-display text-3xl italic text-brand">{s.n}</span>
+                                        <div>
+                                            <h3 className="text-lg font-semibold">{s.title}</h3>
+                                            <p className="mt-0.5 text-neutral-600">{s.body}</p>
+                                        </div>
                                     </li>
                                 ))}
                             </ol>
-                            <div className="mt-6 rounded-xl bg-white p-4 text-sm ring-1 ring-neutral-200">
-                                <p className="font-semibold">Our promise</p>
-                                <p className="mt-1 text-neutral-600">First listing free. Love it or it’s free. A real person every time.</p>
-                            </div>
                         </div>
                         <PhoneMock />
                     </div>
                 </section>
 
+                {/* Promise */}
+                <section className="py-12 sm:py-14">
+                    <div className="container-x">
+                        <div className="grid gap-px overflow-hidden rounded-2xl bg-neutral-200 ring-1 ring-neutral-200 md:grid-cols-3">
+                            {promises.map(([t, b]) => (
+                                <div key={t} className="flex gap-4 bg-white p-6">
+                                    <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-brand/10">
+                                        <Check className="h-5 w-5 text-brand" />
+                                    </span>
+                                    <div>
+                                        <h3 className="text-lg font-semibold tracking-tight">{t}</h3>
+                                        <p className="mt-1 text-neutral-600">{b}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* Reviews — only real ones, from site.config.js */}
                 {site.reviews.length > 0 && (
-                    <section className="py-12 sm:py-16">
+                    <section className="pb-12 sm:pb-16">
                         <div className="container-x">
                             <h2 className="h-section mb-6 text-center">What agents say</h2>
                             <div className="grid gap-4 md:grid-cols-3">
@@ -293,14 +343,14 @@ export default function Page() {
                 )}
 
                 {/* FAQ + form */}
-                <section id="order" className={`${site.reviews.length > 0 ? 'bg-paper' : ''} py-12 sm:py-16`}>
+                <section id="order" className="bg-paper py-12 sm:py-16">
                     <div className="container-x grid gap-10 lg:grid-cols-2">
                         <div id="faq">
                             <h2 className="h-section">Questions</h2>
                             <div className="mt-5 divide-y divide-neutral-200 border-y border-neutral-200">
                                 {faqs.map((f) => (
                                     <details key={f.q} className="group py-4">
-                                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-medium">
                                             {f.q}
                                             <span className="text-xl font-light text-neutral-400 transition group-open:rotate-45">+</span>
                                         </summary>
@@ -311,7 +361,7 @@ export default function Page() {
                         </div>
                         <div className="rounded-2xl bg-white p-5 shadow-xl shadow-neutral-900/5 ring-1 ring-neutral-200 sm:p-7">
                             <h2 className="text-xl font-semibold tracking-tight">Prefer a form?</h2>
-                            <p className="mb-5 mt-1 text-sm text-neutral-600">We’ll text you back within the hour.</p>
+                            <p className="mb-5 mt-1 text-neutral-600">Start your free first listing. We’ll text you back within the hour.</p>
                             <OrderForm />
                         </div>
                     </div>

@@ -53,7 +53,7 @@ export function OrderForm() {
                     <label className="label" htmlFor="service">What do you need?</label>
                     <select id="service" name="service" className="field" defaultValue="Full package ($99)">
                         <option>Photos ($39)</option>
-                        <option>Staging ($15/room)</option>
+                        <option>Staging ($15/room, 2+)</option>
                         <option>Video ($69)</option>
                         <option>Full package ($99)</option>
                         <option>Not sure yet</option>

@@ -856,6 +856,18 @@
           transform: scale(1);
         }
       }
+      /* second shot: a slow pan along the front lawns */
+      .hero img.pan {
+        animation: pan 12s linear forwards;
+      }
+      @keyframes pan {
+        from {
+          transform: scale(1.32) translateX(9%);
+        }
+        to {
+          transform: scale(1.32) translateX(-9%);
+        }
+      }
       .hero-in {
         padding: clamp(20px, 4vw, 48px);
         max-width: 760px;
@@ -1022,6 +1034,12 @@
         border: 1px solid rgb(255 255 255 / 0.16) !important;
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
+      }
+      .stairbtn {
+        bottom: 108px;
+        font-weight: 650;
+        color: var(--accent) !important;
+        border-color: rgb(124 227 196 / 0.5) !important;
       }
       .mbtn[aria-pressed="true"] {
         background: var(--accent) !important;
@@ -1363,6 +1381,69 @@
         padding: 10px 12px;
         margin: 6px 0 12px;
       }
+      .tmeta {
+        display: block;
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        margin: 2px 0 4px;
+      }
+      .done-hero {
+        position: relative;
+        margin: 0 0 8px;
+        border-radius: 16px;
+        overflow: hidden;
+        aspect-ratio: 16 / 8;
+        background: #1a2226;
+      }
+      .done-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+        display: block;
+      }
+      .done-hero figcaption {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 28px 14px 12px;
+        background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+      }
+      .done-hero figcaption > span:last-child {
+        display: grid;
+      }
+      .done-hero figcaption b {
+        font-size: 18px;
+      }
+      .done-hero figcaption span span {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .done-hero .done-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        margin: 0;
+        flex: none;
+      }
+      .done-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .done-strip img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: 50% 50%;
+        border-radius: 10px;
+        display: block;
+      }
       .done-mark {
         width: 56px;
         height: 56px;
@@ -1447,6 +1528,11 @@
       }
       .bar-gap {
         flex: 1;
+      }
+      #filterBtn {
+        border-color: rgb(124 227 196 / 0.45) !important;
+        color: var(--accent);
+        font-weight: 600;
       }
       #filterBtn.active {
         border-color: var(--accent) !important;
@@ -1610,6 +1696,9 @@
         border-radius: 20px;
         background: var(--card);
         border: 1px solid var(--line);
+      }
+      .rail-x {
+        display: none;
       }
       .rail-grab {
         display: none;
@@ -1831,9 +1920,11 @@
         }
         .rail-grab {
           display: block;
-          align-self: center;
-          width: 44px;
-          height: 22px;
+          align-self: stretch;
+          width: auto;
+          margin: -10px 40px 0;
+          height: 34px;
+          touch-action: none;
           border: 0;
           background: none;
           cursor: pointer;
@@ -1842,9 +1933,9 @@
         .rail-grab::before {
           content: "";
           position: absolute;
-          left: 4px;
-          right: 4px;
-          top: 9px;
+          left: calc(50% - 20px);
+          width: 40px;
+          top: 13px;
           height: 4px;
           border-radius: 4px;
           background: #3a464c;
@@ -1891,9 +1982,49 @@
           font-size: 15px;
         }
         .dock-unit b::after {
-          content: " ⌃";
-          color: var(--muted);
-          font-size: 12px;
+          content: "Details ⌃";
+          margin-left: 8px;
+          padding: 2px 8px;
+          border-radius: 99px;
+          background: rgb(124 227 196 / 0.14);
+          color: var(--accent);
+          font-size: 11.5px;
+          font-weight: 600;
+          vertical-align: 2px;
+        }
+        .dock::before {
+          content: "";
+          position: absolute;
+          top: 5px;
+          left: 50%;
+          width: 38px;
+          height: 4px;
+          margin-left: -19px;
+          border-radius: 4px;
+          background: #3a464c;
+        }
+        .dock {
+          touch-action: none;
+        }
+        .rail.drag {
+          transition: none;
+          visibility: visible;
+        }
+        .rail-x {
+          display: grid;
+          place-items: center;
+          position: absolute;
+          top: 10px;
+          right: 12px;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 1px solid var(--line);
+          background: #1a2226;
+          color: var(--fg);
+          font-size: 20px;
+          line-height: 1;
+          cursor: pointer;
         }
         .dock-unit span {
           font-size: 13px;
@@ -1946,6 +2077,12 @@
         #filterBtn .flw {
           display: none;
         }
+        .stairbtn {
+          left: auto;
+          right: 12px;
+          bottom: auto;
+          top: 96px;
+        }
         .stage:has(#enter:not([hidden])) .ctl {
           display: none;
         }
@@ -1989,7 +2126,6 @@
         <video
           id="heroVid"
           muted
-          loop
           playsinline
           preload="auto"
           poster="assets/hero-drone.jpg"
@@ -2122,6 +2258,7 @@
               <button class="tab" data-photo="0" aria-pressed="false">3D model</button>
             </div>
             <div class="peek" id="peek" hidden></div>
+            <button class="pill mbtn stairbtn" id="stairBtn" hidden>Go upstairs ↑</button>
             <button class="pill mbtn" id="measure" aria-pressed="false" hidden>
               <span aria-hidden="true">📏</span> Measure
             </button>
@@ -2142,6 +2279,7 @@
         <div class="scrim" id="scrim" hidden></div>
         <aside class="rail" id="rail" aria-labelledby="railH">
           <button class="rail-grab" id="railClose" aria-label="Close details"></button>
+          <button class="rail-x" id="railX" aria-label="Close details">×</button>
           <ol class="journey" id="journey" aria-label="Your progress"></ol>
           <h2 class="rail-h" id="railH">Choose a home</h2>
           <div class="unitpick" id="unitPick" role="radiogroup" aria-label="Home"></div>
@@ -2295,7 +2433,7 @@
             { name: "Living room", p: [0.95, 0.55], look: [4.6, 3.1] },
             { name: "Kitchen", p: [4.0, 4.4], look: [0.7, 8.9] },
             { name: "Dining", p: [4.85, 6.35], look: [0.8, 4.6] },
-            { name: "Powder room", p: [4.55, 8.15], look: [6.0, 9.6] },
+            { name: "Half bath", p: [4.55, 8.15], look: [6.0, 9.6] },
           ],
         },
         {
@@ -2334,9 +2472,9 @@
           ],
           views: [
             { name: "Primary bedroom", p: [0.85, 3.55], look: [5.8, 1.7] },
-            { name: "Primary bath", p: [1.95, 4.2], look: [0.5, 5.7] },
+            { name: "Primary bath · tub", p: [1.95, 4.2], look: [0.5, 5.7] },
             { name: "Bedroom 2", p: [3.3, 6.75], look: [0.9, 9.0] },
-            { name: "Bath 2", p: [4.45, 8.5], look: [5.9, 9.75] },
+            { name: "Bath 2 · shower", p: [4.45, 8.5], look: [5.9, 9.75] },
           ],
         },
       ];
@@ -5153,7 +5291,7 @@
         $("tFog").hidden = plan || mode === "dollhouse";
         $("timeBox").hidden = plan;
         $("seasonBox").hidden = plan;
-        for (const id of ["chips", "stick", "mini", "where", "measure"]) $(id).hidden = !inside;
+        for (const id of ["chips", "stick", "mini", "where", "measure", "stairBtn"]) $(id).hidden = !inside;
         clearMeasure();
         meas.on = false;
         $("measure").setAttribute("aria-pressed", "false");
@@ -5394,6 +5532,7 @@
             if (d < bd) [best, bd] = [c, d];
           }
         for (const c of chipEls) c.b.setAttribute("aria-current", String(c === best));
+        $("stairBtn").textContent = fl ? "Go downstairs ↓" : "Go upstairs ↑";
       }
 
       // --- walking: a navigation grid with stairs, so taps and room buttons walk you there ---------
@@ -5960,11 +6099,11 @@
         "Living room": "living",
         Kitchen: "kitchen",
         Dining: "dining",
-        "Powder room": "powder",
+        "Half bath": "powder",
         "Primary bedroom": "primary",
-        "Primary bath": "pbath",
+        "Primary bath · tub": "pbath",
         "Bedroom 2": "bed2",
-        "Bath 2": "bath2",
+        "Bath 2 · shower": "bath2",
       };
       const PANO_YAW = -Math.PI / 2; // Blender's panorama faces plan north at the image centre
       const spotByKey = (k) => PHOTO_SPOTS.find((s) => s.key === k);
@@ -6392,6 +6531,14 @@
         $("mlabel").style.left = `${((mid.x + 1) / 2) * stage.clientWidth}px`;
         $("mlabel").style.top = `${((1 - mid.y) / 2) * stage.clientHeight - 18}px`;
       }
+      $("stairBtn").addEventListener("click", () => {
+        const up = walker.e <= FH / 2;
+        const sp = spotByKey(up ? "landing" : "foot");
+        const look = up ? [2.0, 5.0] : [3.2, 1.0];
+        const yaw = yawToward(look[0] - sp.p[0], look[1] - sp.p[1]);
+        if (photo.on && photo.avail !== false && photoNav() && hopTo(sp, { yaw, turn: true })) return;
+        goTo(up ? 1 : 0, sp.p[0], sp.p[1], { yaw, fast: true });
+      });
       $("measure").addEventListener("click", () => {
         meas.on = !meas.on;
         $("measure").setAttribute("aria-pressed", String(meas.on));
@@ -6809,23 +6956,26 @@
         {
           k: "self",
           ic: "🔑",
-          name: "Self-guided",
+          name: "On your own, in person",
+          meta: "Free · 30 min · any day 8 am – 8 pm",
           dur: 30,
-          text: "Let yourself in with a one-time smart-lock code. 30 minutes, any day 8 am – 8 pm. You confirm your ID on your phone first; ID images are checked and never kept.",
+          text: "Go when it suits you and let yourself in with a one-time door code. You confirm your ID on your phone first; ID images are checked and never kept.",
         },
         {
           k: "agent",
           ic: "👋",
-          name: "With a leasing agent",
+          name: "With an agent, in person",
+          meta: "Free · 30 min",
           dur: 30,
           text: "A Pankop agent meets you at the door, shows you around and answers questions about the lease.",
         },
         {
           k: "video",
           ic: "📱",
-          name: "Live video tour",
+          name: "Video call with an agent",
+          meta: "Free · 20 min · from anywhere",
           dur: 20,
-          text: "An agent walks the home on a video call while you watch from anywhere and ask for close-ups.",
+          text: "Can't get there? An agent walks the real home on a live video call and shows you anything up close: closets, water pressure, the view. To look around on your own right now, use the Walk-through on this page.",
         },
       ];
       const SLOTS = {
@@ -6953,7 +7103,7 @@
             )
             .join("")}</div><h3>Tour type</h3><div role="radiogroup" aria-label="Tour type">${TOUR_TYPES.map(
             (t) =>
-              `<button class="opt" role="radio" aria-checked="${t.k === bk.type}" data-type="${t.k}"><span class="ic" aria-hidden="true">${t.ic}</span><span><b>${t.name}</b><span>${t.text}</span></span></button>`,
+              `<button class="opt" role="radio" aria-checked="${t.k === bk.type}" data-type="${t.k}"><span class="ic" aria-hidden="true">${t.ic}</span><span><b>${t.name}</b><em class="tmeta">${t.meta}</em><span>${t.text}</span></span></button>`,
           ).join("")}</div>`;
         } else if (stepKey === "time") {
           const days = tourDays();
@@ -7007,7 +7157,11 @@
           const when = bk.wait
             ? ""
             : `${bk.day.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })} at ${fmtT(bk.time)}`;
-          B.innerHTML = `<div class="done-mark" aria-hidden="true">✓</div>
+          B.innerHTML = `<figure class="done-hero">
+              <img src="assets/hero-street.jpg" alt="Front of The Linden" onerror="this.remove()" />
+              <figcaption><span class="done-mark" aria-hidden="true">✓</span><span><b>${bk.wait ? "You're on the list" : "See you " + (bk.day ? bk.day.toLocaleDateString(undefined, { weekday: "long" }) : "soon")}</b><span>${PROPERTY.name} · Home ${h.id}${bk.wait ? "" : " · " + t.name.toLowerCase()}</span></span></figcaption>
+            </figure>
+            <div class="done-strip" aria-hidden="true">${["living", "kitchen", "primary"].map((v) => `<img src="assets/pano-${v}.jpg" alt="" loading="lazy" onerror="this.remove()" />`).join("")}</div>
             <div class="sampleban"><span aria-hidden="true">ⓘ</span><span><b>Sample property:</b> this request was not sent anywhere. In the live product it goes straight to the owner's leasing inbox and you get a text and email confirmation.</span></div>
             <dl class="sum">${[
               ["Home", `${PROPERTY.name}, Home ${h.id}`],
@@ -7411,6 +7565,72 @@
         $("rail").classList.contains("open") ? closeRail() : openRail(),
       );
       $("railClose").addEventListener("click", closeRail);
+      $("railX").addEventListener("click", closeRail);
+      // swipe: drag the bar up to pull the sheet open; drag the sheet's top down to close it
+      (() => {
+        const rail = $("rail");
+        let y0 = 0,
+          t0 = 0,
+          from = 0,
+          dy = 0,
+          on = false,
+          moved = false;
+        const H = () => rail.offsetHeight || innerHeight * 0.8;
+        const start = (e, open) => {
+          on = true;
+          moved = false;
+          y0 = e.clientY;
+          t0 = performance.now();
+          from = open ? 0 : H();
+          dy = 0;
+        };
+        const move = (e) => {
+          if (!on) return;
+          dy = e.clientY - y0;
+          if (!moved && Math.abs(dy) < 8) return;
+          if (!moved) {
+            moved = true;
+            rail.classList.add("drag");
+            $("scrim").hidden = false;
+          }
+          const y = Math.min(H(), Math.max(0, from + dy));
+          rail.style.transform = `translateY(${y}px)`;
+          $("scrim").style.opacity = String(1 - y / H());
+        };
+        const end = () => {
+          if (!on) return;
+          on = false;
+          if (!moved) return;
+          const v = dy / Math.max(1, performance.now() - t0); // px per ms, + is down
+          const y = Math.min(H(), Math.max(0, from + dy));
+          rail.classList.remove("drag");
+          rail.style.transform = "";
+          $("scrim").style.opacity = "";
+          if (v < -0.4 || (v <= 0.4 && y < H() * 0.6)) openRail();
+          else closeRail();
+          moved = true;
+          setTimeout(() => (moved = false), 0);
+        };
+        const dock = $("dock");
+        dock.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("#dockCta") || matchMedia("(min-width: 981px)").matches) return;
+          start(e, false);
+        });
+        rail.addEventListener("pointerdown", (e) => {
+          if (rail.classList.contains("open") && e.target.closest(".rail-grab")) start(e, true);
+        });
+        addEventListener("pointermove", move, { passive: true });
+        addEventListener("pointerup", end);
+        addEventListener("pointercancel", end);
+        // a drag that opened the sheet must not also count as a tap on the bar
+        $("dockUnit").addEventListener(
+          "click",
+          (e) => {
+            if (moved) e.stopImmediatePropagation();
+          },
+          true,
+        );
+      })();
       $("scrim").addEventListener("click", closeRail);
 
       {
@@ -7431,12 +7651,30 @@
         // the drone flight: slow, silent and looping; a still image stands in until it can play
         const v = $("heroVid");
         v.addEventListener("playing", () => v.classList.add("on"));
+        // shots alternate: the drone flight there and back, then a slow pan along the front lawns
+        const still = document.querySelector(".hero img");
+        let heroSeen = true;
+        v.loop = false;
+        v.addEventListener("ended", () => {
+          if (!still) return v.play().catch(() => {});
+          still.classList.remove("pan");
+          void still.offsetWidth;
+          still.classList.add("pan");
+          v.classList.remove("on");
+          setTimeout(() => {
+            v.currentTime = 0;
+            v.classList.add("on");
+            if (heroSeen) v.play().catch(() => {});
+          }, 11000);
+        });
         v.addEventListener("error", () => v.remove(), true);
         if (!reduce) {
           v.play().catch(() => {});
-          new IntersectionObserver(([e]) =>
-            e.isIntersecting ? v.play().catch(() => {}) : v.pause(),
-          ).observe(v);
+          new IntersectionObserver(([e]) => {
+            heroSeen = e.isIntersecting;
+            if (!heroSeen) v.pause();
+            else if (v.classList.contains("on") || !v.played.length) v.play().catch(() => {});
+          }).observe(v);
         }
       }
       setSun();

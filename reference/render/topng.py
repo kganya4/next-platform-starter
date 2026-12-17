@@ -10,5 +10,5 @@ sc.view_settings.exposure = float(a[2])
 jpg = a[1].lower().endswith(".jpg")
 sc.render.image_settings.file_format = "JPEG" if jpg else "PNG"
 if jpg:
-    sc.render.image_settings.quality = 86
+    sc.render.image_settings.quality = 90
 bpy.data.images.load(a[0]).save_render(a[1], scene=sc)

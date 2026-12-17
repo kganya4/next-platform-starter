@@ -292,3 +292,20 @@ in `docs/plans/UX1.md`. Changes:
 - **Filters** (bedrooms, total monthly cost, move-in by) sit in one compact sheet. Matching homes glow
   on the model and in the picker; the rest dim. Filters use only home facts, never anything about the
   visitor.
+
+## D-028 Founder walk-through fixes; tours stay free
+
+From the founder's second walk-through:
+
+- **Intro:** the drone flight now alternates with a slow pan along the front lawns.
+- **Phone details sheet:** swipe the bottom bar up to open it, drag its handle down or tap × to close
+  it. The bar shows a "Details" label so the sheet is easy to find.
+- **Walk-through:** a "Go upstairs" / "Go downstairs" button. Rooms are named for what they hold
+  ("Half bath", "Primary bath · tub", "Bath 2 · shower"), so it's clear where the shower is.
+- **Tour types** are renamed by what actually happens: on your own in person, with an agent in
+  person, or a video call with an agent. Each is labelled Free with its length. The confirmation
+  shows photos of the home.
+- **No tour deposit.** We weighed a $100 refundable deposit for self-guided tours. We chose free tours
+  with ID checked on the phone instead. Self-guided tour services commonly rely on ID checks, and a
+  charge before a first look loses prospects. The owner can still choose to require a card hold
+  later. That would be an owner setting, applied the same to every visitor.

@@ -47,7 +47,7 @@ _Last updated: M0 (Foundation)._
 
 ## Reference prototype
 
-- `reference/property-viewer.html` (current, D-023 to D-027): "The Linden", a sample fourplex of
+- `reference/property-viewer.html` (current, D-023 to D-028): "The Linden", a sample fourplex of
   townhomes in Oklahoma City.
   - Opens on an intro with a looping drone flight (rendered) and key facts, then the viewer.
   - Guided layout (D-027): one next-step button in a rail or phone bar, a four-step path,

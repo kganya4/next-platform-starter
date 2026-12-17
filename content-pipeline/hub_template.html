@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bay 9 content hub</title>
-<meta name="claude:search" content="A content CRM for an indoor golf simulator venue holding 20 edited vertical short-form videos. You review each video, copy its caption and hashtags, drag it through a Ready, Approved, Scheduled and Posted pipeline, see it on a posting calendar, and log views and bookings. Dark green and lime board, like a Trello or Notion content calendar for TikTok and Reels.">
+<title>Kganya content hub</title>
+<meta name="claude:search" content="A personal content CRM for a creator's golf, tennis and lifestyle brand, holding 20 edited vertical short-form videos. You review each video, copy its caption and hashtags, drag it through a Ready, Approved, Scheduled and Posted pipeline, see it on a posting calendar, and log views and bookings. Dark green and lime board, like a Trello or Notion content calendar for TikTok and Reels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -116,16 +116,16 @@ dialog::backdrop{background:#020c08c0}
 <header class="top">
  <div class="wrap">
   <div class="bar">
-   <div class="logo" aria-hidden="true">9</div>
-   <div class="brand"><b>Bay 9 content hub</b><span>Indoor golf · short-form pipeline</span></div>
+   <div class="logo" aria-hidden="true">K</div>
+   <div class="brand"><b>Kganya content hub</b><span>@kganya.za · golf, tennis &amp; life</span></div>
    <nav class="tabs" aria-label="Views">
     <a href="#board">Pipeline</a><a href="#calendar">Calendar</a><a href="#library">Library</a><a href="#strategy">Strategy</a>
    </nav>
   </div>
   <div class="hero">
    <div>
-    <h1>20 edited videos, one a day from 17 Dec to 5 Jan</h1>
-    <p>Each one is cut from the six simulator clips, with captions, sound design and the real launch-monitor numbers. Open a card to watch it, copy the caption and hashtags, and move it to Posted.</p>
+    <h1>20 Reels ready, one a day from 18 Dec to 6 Jan</h1>
+    <p>Cut from your six sim sessions with captions, sound design and your real launch-monitor numbers. Open a card to watch, copy the caption and move it to Posted. The Strategy tab has the brand plan from your profile and the creators you follow.</p>
    </div>
    <div class="kpis" id="kpis"></div>
   </div>
@@ -151,11 +151,11 @@ dialog::backdrop{background:#020c08c0}
 const SEED = JSON.parse(document.getElementById('seed').textContent);
 let state = JSON.parse(document.getElementById('state').textContent);
 const STAGES = ['Ready for review', 'Approved', 'Scheduled', 'Posted'];
-const PCOL = {'Promo':'#c6ff3d','ASMR':'#7fd3ff','Data reveal':'#ffcf4a','Education':'#9cf2c4','Engagement':'#ff9ec4','Humor':'#ffb36b','Behind the scenes':'#c9b6ff'};
+const PCOL = {'Series':'#c6ff3d','Personal story':'#ffe36b','Lifestyle':'#b8f5ff','Promo':'#c6ff3d','ASMR':'#7fd3ff','Data reveal':'#ffcf4a','Education':'#9cf2c4','Engagement':'#ff9ec4','Humor':'#ffb36b','Behind the scenes':'#c9b6ff'};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let artifact = null, dirty = false, filter = 'All', q = '', month = null, openId = null;
-try { const ls = localStorage.getItem('bay9hub'); if (ls) { const o = JSON.parse(ls); if (o && o.rev > (state.rev||0)) state = o; } } catch (e) {}
+try { const ls = localStorage.getItem('kganyahub'); if (ls) { const o = JSON.parse(ls); if (o && o.rev > (state.rev||0)) state = o; } } catch (e) {}
 const st = id => state.items[id] || (state.items[id] = {});
 const fmtDur = s => `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
 const parseD = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd); };
@@ -211,13 +211,11 @@ function library() {
 function strategy() {
   const S = SEED.strategy;
   const pill = {}; SEED.items.forEach(i=>pill[i.pillar]=(pill[i.pillar]||0)+1); const mx = Math.max(...Object.values(pill));
-  const goal = {}; SEED.items.forEach(i=>goal[i.goal]=(goal[i.goal]||0)+1); const gx = Math.max(...Object.values(goal));
-  $('strat').innerHTML = `
-   <div class="box"><h2>Lead with data and sound: they are what this footage does best</h2>${S.why.map(p=>`<p>${p}</p>`).join('')}</div>
-   <div class="box"><h2>Content mix</h2><div class="rows">${Object.entries(pill).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${c/mx*100}%;background:${PCOL[p]}"></i></div><b>${c}</b></div>`).join('')}</div>
-     <h2 style="margin-top:18px">What each post is for</h2><div class="rows">${Object.entries(goal).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${c/gx*100}%;background:var(--accent)"></i></div><b>${c}</b></div>`).join('')}</div></div>
-   <div class="box"><h2>House rules used in every edit</h2><ul>${S.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div>
-   <div class="box"><h2>Posting plan</h2><ul>${S.plan.map(r=>`<li>${r}</li>`).join('')}</ul><p class="src">Research: ${S.sources.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</p></div>`;
+  const box = x => `<div class="box"${x.wide?' style="grid-column:1/-1"':''}><h2>${x.h}</h2>${(x.p||[]).map(p=>`<p>${p}</p>`).join('')}${x.li?`<ul>${x.li.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}${x.ol?`<ol>${x.ol.map(r=>`<li>${r}</li>`).join('')}</ol>`:''}</div>`;
+  const cr = `<div class="box" style="grid-column:1/-1"><h2>${S.creators.h}</h2><p>${S.creators.p}</p><div class="scroll"><table class="stack" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>${['Creator','What they do','What to take'].map(x=>`<th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">${x}</th>`).join('')}</tr></thead><tbody>${S.creators.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top${i==0?';font-weight:700':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  const mix = `<div class="box"><h2>Mix of the 20 Reels</h2><div class="rows">${Object.entries(pill).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`<div class="r"><span>${esc(p)}</span><div class="t"><i style="width:${c/mx*100}%;background:${PCOL[p]}"></i></div><b>${c}</b></div>`).join('')}</div></div>`;
+  $('strat').innerHTML = S.sections.slice(0,2).map(box).join('') + cr + S.sections.slice(2).map(box).join('') + mix +
+   `<div class="box"><h2>Research</h2><p class="src">${S.sources.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</p></div>`;
 }
 function renderAll() { kpis(); filters(); board(); calendar(); library(); if (!$('strat').innerHTML) strategy(); syncNote(); }
 function syncNote() { $('sync').textContent = dirty ? 'Saving…' : (artifact ? 'Changes are saved to this page for everyone' : 'Changes are saved in this browser'); }
@@ -234,7 +232,7 @@ addEventListener('hashchange', route);
 let saveT = null;
 function commit(msg) {
   state.rev = (state.rev||0) + 1;
-  try { localStorage.setItem('bay9hub', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem('kganyahub', JSON.stringify(state)); } catch (e) {}
   renderAll(); if (msg) toast(msg);
   if (!artifact) return;
   dirty = true; syncNote(); clearTimeout(saveT);

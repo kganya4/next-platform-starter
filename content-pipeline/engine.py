@@ -166,23 +166,23 @@ def brand_bug():
     im = Image.new('RGBA', (520, 90), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, 76, 76], 20, fill=LIME)
-    d.text((14, 6), '9', font=font('black', 62), fill=INK)
-    d.text((92, 2), 'BAY 9', font=font('black', 40), fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
-    d.text((92, 46), 'INDOOR GOLF', font=font('bold', 24), fill=(235, 240, 235), stroke_width=2, stroke_fill=(0, 0, 0))
+    d.text((17, 4), 'K', font=font('black', 62), fill=INK)
+    d.text((92, 2), 'KGANYA', font=font('black', 40), fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
+    d.text((92, 46), '@kganya.za', font=font('bold', 26), fill=(235, 240, 235), stroke_width=2, stroke_fill=(0, 0, 0))
     return im.crop(im.getbbox())
 
 
-def end_card(line1='Book a bay', line2='Link in bio', sub='@bay9golf'):
+def end_card(line1='Follow for more', line2='New one tomorrow', sub='@kganya.za'):
     im = Image.new('RGBA', (W, H), (4, 20, 14, 150))
     d = ImageDraw.Draw(im)
     cx = W // 2
     d.rounded_rectangle([cx - 110, 560, cx + 110, 780], 56, fill=LIME)
-    f9 = font('black', 190)
-    d.text((cx - f9.getlength('9') / 2, 555), '9', font=f9, fill=INK)
+    fk = font('black', 180)
+    d.text((cx - fk.getlength('K') / 2, 568), 'K', font=fk, fill=INK)
     f = font('black', 110)
-    d.text((cx - f.getlength('BAY 9') / 2, 820), 'BAY 9', font=f, fill=(255, 255, 255))
+    d.text((cx - f.getlength('KGANYA') / 2, 820), 'KGANYA', font=f, fill=(255, 255, 255))
     f2 = font('bold', 40)
-    t = 'I N D O O R   G O L F'
+    t = 'G O L F   \u00b7   T E N N I S   \u00b7   L I F E'
     d.text((cx - f2.getlength(t) / 2, 950), t, font=f2, fill=(220, 230, 220))
     blk = text_block(line1, 'lime', size=66)
     im.alpha_composite(blk, (cx - blk.width // 2, 1080))
@@ -387,6 +387,8 @@ def build(spec, outdir):
                 img = gift_card()
             elif img == 'BOARD':
                 img = leaderboard()
+            elif img == 'GOAL':
+                img = goal_card()
         elif 'card' in ov:
             img = stat_card(*ov['card'])
         else:
@@ -523,4 +525,23 @@ def leaderboard():
         d.text((140, y + 24), n, font=font('xbold', 48), fill=fill)
         fv = font('black', 56)
         d.text((w - 60 - fv.getlength(v), y + 18), v, font=fv, fill=fill)
+    return im
+
+
+def goal_card(best=258.5, goal=270.0, start=200.0):
+    w, h = 900, 430
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], 40, fill=(8, 18, 14, 235), outline=LIME, width=5)
+    d.text((44, 36), 'ROAD TO 270', font=font('black', 64), fill=(255, 255, 255))
+    d.text((44, 116), 'Driver carry + roll, launch monitor', font=font('semi', 30), fill=(180, 200, 185))
+    x0, x1, y = 44, w - 44, 210
+    d.rounded_rectangle([x0, y, x1, y + 46], 23, fill=(255, 255, 255, 30))
+    k = (best - start) / (goal - start)
+    d.rounded_rectangle([x0, y, x0 + (x1 - x0) * k, y + 46], 23, fill=LIME)
+    d.text((44, 284), 'BEST', font=font('bold', 30), fill=(180, 200, 185))
+    d.text((44, 320), f'{best}', font=font('black', 72), fill=LIME)
+    fr = font('black', 72); t = f'{goal - best:.1f}'
+    d.text((w - 44 - font('bold', 30).getlength('TO GO'), 284), 'TO GO', font=font('bold', 30), fill=(180, 200, 185))
+    d.text((w - 44 - fr.getlength(t), 320), t, font=fr, fill=(255, 255, 255))
     return im
